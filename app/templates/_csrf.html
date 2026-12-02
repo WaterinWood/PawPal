@@ -1,6 +1,6 @@
 {# CSRF protection for every form and same-origin fetch on the page (Flask-WTF checks it server-side). #}
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<script>
+<script nonce="{{ csp_nonce }}">
 (function () {
     const token = document.querySelector('meta[name="csrf-token"]').content;
     const origFetch = window.fetch.bind(window);

@@ -268,7 +268,7 @@
 
                             <!-- Actions -->
                             <div class="clinic-actions">
-                                <button type="button" class="btn btn-primary" data-clinic-id="{{ clinic.id }}" data-lat="{{ clinic.lat }}" data-lng="{{ clinic.lng }}" onclick="viewClinicOnMapBtn(this)">View on Map</button>
+                                <button type="button" class="btn btn-primary" data-clinic-id="{{ clinic.id }}" data-lat="{{ clinic.lat }}" data-lng="{{ clinic.lng }}" data-action="view-on-map">View on Map</button>
                                 <a href="tel:{{ clinic.phone }}" class="btn btn-success">📞 Call</a>
                             </div>
                         </div>
@@ -300,8 +300,8 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
+<script nonce="{{ csp_nonce }}" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script nonce="{{ csp_nonce }}">
     // Initialize map
     let map = L.map('map').setView([40.7128, -74.0060], 13);
     
@@ -360,6 +360,10 @@
         highlightClinic(clinicId);
     }
     
+    document.addEventListener('click', e => {
+        const b = e.target.closest('[data-action="view-on-map"]');
+        if (b) viewClinicOnMapBtn(b);
+    });
     function viewClinicOnMapBtn(btn) {
         const clinicId = btn.getAttribute('data-clinic-id');
         const lat = parseFloat(btn.getAttribute('data-lat'));

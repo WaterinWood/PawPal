@@ -248,7 +248,7 @@
                     </form>
                     {% endif %}
                     
-                    <form method="POST" action="{{ url_for('reminder.delete_reminder', reminder_id=reminder.id) }}" style="flex: 1;" onsubmit="return confirm('Delete this reminder?');">
+                    <form method="POST" action="{{ url_for('reminder.delete_reminder', reminder_id=reminder.id) }}" style="flex: 1;" data-confirm="{{ _('Delete this reminder?') }}">
                         <button type="submit" class="btn btn-outline-danger w-100">🗑️ Delete</button>
                     </form>
                 </div>
@@ -301,7 +301,7 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
+<script nonce="{{ csp_nonce }}">
     // Show/hide unread badge
     document.addEventListener('DOMContentLoaded', function() {
         const badge = document.getElementById('unreadBadge');

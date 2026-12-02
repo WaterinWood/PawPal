@@ -6,7 +6,7 @@ import time
 from collections import defaultdict, deque
 from urllib.parse import urlparse
 
-from flask import request, redirect, url_for, flash, jsonify
+from flask import request, redirect, url_for, flash, jsonify, g
 from flask_wtf.csrf import CSRFProtect, CSRFError
 
 csrf = CSRFProtect()
@@ -61,17 +61,28 @@ def init_security(app):
         flash(msg, 'warning')
         return redirect(safe_back(url_for('care.today')))
 
+    @app.before_request
+    def _nonce():
+        g.csp_nonce = secrets.token_urlsafe(16)
+
+    @app.context_processor
+    def _nonce_ctx():
+        return {'csp_nonce': getattr(g, 'csp_nonce', '')}
+
     @app.after_request
     def _headers(resp):
         resp.headers.setdefault('X-Content-Type-Options', 'nosniff')
         resp.headers.setdefault('X-Frame-Options', 'SAMEORIGIN')
         resp.headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
         resp.headers.setdefault('Permissions-Policy', 'geolocation=(self), camera=(self), microphone=()')
-        # A policy that is safe for every page (the clinic map loads scripts/tiles from several CDNs, so
-        # script sources are not restricted here): no plugins, no <base> hijacking, no framing by other
-        # sites, and forms may only submit to PawPal itself.
+        # Scripts run only from PawPal itself, the two CDNs it uses (Bootstrap, Leaflet), or inline
+        # blocks carrying this response's nonce. Injected <script> tags and inline event handlers
+        # (onclick=...) are refused by the browser. Also: no plugins, no <base> hijacking, no framing
+        # by other sites, and forms may only submit to PawPal itself.
+        nonce = getattr(g, 'csp_nonce', None)
+        script_src = "script-src 'self' https://cdn.jsdelivr.net https://unpkg.com" + (f" 'nonce-{nonce}'" if nonce else '')
         resp.headers.setdefault('Content-Security-Policy',
-                                "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'")
+                                f"{script_src}; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'")
         return resp
 
 

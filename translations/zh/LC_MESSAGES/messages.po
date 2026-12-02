@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PawPal VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-02 10:44+0800\n"
+"POT-Creation-Date: 2026-12-02 11:12+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh\n"
@@ -3182,6 +3182,91 @@ msgstr "平时约 %(usual)s 公斤；%(date)s 为 %(latest)s 公斤，%(pct)s。
 
 msgid "Not eating / no droppings"
 msgstr "不吃东西 / 没有粪便"
+
+msgid "Changes around then (worth telling your vet)"
+msgstr "那段时间的变化（值得告诉兽医）"
+
+msgid "Changes around then"
+msgstr "那段时间的变化"
+
+#, python-format
+msgid "Only %(n)s check-ins in the last 7 days, so PawPal can't compare this week with %(name)s's normal. Check in on the Today page to keep watching."
+msgstr "过去 7 天只有 %(n)s 次打卡，PawPal 无法把本周与 %(name)s 的日常状态比较。请在“今天”页面打卡以继续观察。"
+
+#, python-format
+msgid "Started %(name)s"
+msgstr "开始使用 %(name)s"
+
+#, python-format
+msgid "Stopped %(name)s"
+msgstr "停用 %(name)s"
+
+#, python-format
+msgid "New meal plan: %(food)s"
+msgstr "新饮食计划：%(food)s"
+
+#, python-format
+msgid "%(name)s vaccine"
+msgstr "%(name)s 疫苗"
+
+#, python-format
+msgid "%(kind)s recorded"
+msgstr "记录了%(kind)s"
+
+#, python-format
+msgid "Vet visit: %(title)s"
+msgstr "看兽医：%(title)s"
+
+msgid "Vet record"
+msgstr "兽医记录"
+
+#, python-format
+msgid "🔥 %(n)s-day check-in streak"
+msgstr "🔥 连续打卡 %(n)s 天"
+
+msgid "No streak yet"
+msgstr "还没有连续打卡"
+
+msgid "Stop"
+msgstr "停用"
+
+msgid "Resume"
+msgstr "恢复"
+
+msgid "Share"
+msgstr "分享"
+
+msgid "General"
+msgstr "通用"
+
+msgid "Unknown brand"
+msgstr "未知品牌"
+
+#, python-format
+msgid "LOST %(species)s: %(name)s near %(area)s. Please share and call if seen:"
+msgstr "寻%(species)s：%(name)s，在 %(area)s 附近走失。请帮忙转发，看到请致电："
+
+#, python-format
+msgid "LOST %(species)s: %(name)s. Please share and call if seen:"
+msgstr "寻%(species)s：%(name)s。请帮忙转发，看到请致电："
+
+msgid "Archive this goal?"
+msgstr "归档这个目标？"
+
+msgid "Delete this activity?"
+msgstr "删除这条活动？"
+
+msgid "Are you sure?"
+msgstr "确定吗？"
+
+msgid "Delete this reminder?"
+msgstr "删除这条提醒？"
+
+msgid "Delete this post?"
+msgstr "删除这篇帖子？"
+
+msgid "Delete this comment?"
+msgstr "删除这条评论？"
 
 msgid "Chocolate"
 msgstr "巧克力"

@@ -2,7 +2,7 @@
 
 {% block title %}Add a pet · PawPal{% endblock %}
 {% block extra_js %}
-<script>
+<script nonce="{{ csp_nonce }}">
     const sp = document.getElementById('species'), sw = document.getElementById('sizeWrap');
     sp.addEventListener('change', () => sw.style.display = sp.value === 'Dog' ? '' : 'none');
 </script>

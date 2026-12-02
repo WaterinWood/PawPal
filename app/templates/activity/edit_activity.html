@@ -138,7 +138,7 @@
     </div>
 </div>
 
-<script>
+<script nonce="{{ csp_nonce }}">
     document.getElementById('energy_level').addEventListener('input', function() {
         document.getElementById('energyValue').textContent = this.value;
     });

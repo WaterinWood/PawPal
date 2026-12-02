@@ -77,7 +77,7 @@
                             <td>{{ expense.category }}</td>
                             <td>{{ expense.description }}</td>
                             <td><strong>${{ "%.2f"|format(expense.amount) }}</strong></td>
-                            <td>{{ expense.pet.name if expense.pet else 'General' }}</td>
+                            <td>{{ expense.pet.name if expense.pet else _('General') }}</td>
                             <td><span class="badge bg-info">{{ expense.expense_type }}</span></td>
                         </tr>
                         {% endfor %}
@@ -181,7 +181,7 @@
                     <button type="submit" class="btn btn-primary">Add Expense</button>
                 </div>
             </form>
-            <script>
+            <script nonce="{{ csp_nonce }}">
                 // Set default date to today
                 document.getElementById('expenseDate').valueAsDate = new Date();
             </script>

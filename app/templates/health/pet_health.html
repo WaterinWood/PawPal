@@ -26,7 +26,7 @@
                     {% if record.description %}<strong>Description:</strong> {{ record.description }}<br>{% endif %}
                     {% if record.notes %}<strong>Notes:</strong> {{ record.notes }}{% endif %}
                 </p>
-                <form method="POST" action="{{ url_for('health.delete_health_record', record_id=record.id) }}" style="display:inline;" onsubmit="return confirm('Are you sure?');">
+                <form method="POST" action="{{ url_for('health.delete_health_record', record_id=record.id) }}" style="display:inline;" data-confirm="{{ _('Are you sure?') }}">
                     <button type="submit" class="btn btn-sm btn-danger">Delete</button>
                 </form>
             </div>

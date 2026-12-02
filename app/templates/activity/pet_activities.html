@@ -149,7 +149,7 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
+<script nonce="{{ csp_nonce }}">
     document.querySelectorAll('.progress-bar').forEach(bar => {
         const progress = bar.getAttribute('data-progress');
         bar.style.width = progress + '%';
@@ -304,7 +304,7 @@
 
                 <div class="activity-actions">
                     <a href="{{ url_for('activity.edit_activity', activity_id=activity.id) }}" class="btn btn-sm btn-warning">Edit</a>
-                    <form method="POST" action="{{ url_for('activity.delete_activity', activity_id=activity.id) }}" style="display:inline;" onsubmit="return confirm('Delete this activity?');">
+                    <form method="POST" action="{{ url_for('activity.delete_activity', activity_id=activity.id) }}" style="display:inline;" data-confirm="{{ _('Delete this activity?') }}">
                         <button type="submit" class="btn btn-sm btn-danger">Delete</button>
                     </form>
                 </div>

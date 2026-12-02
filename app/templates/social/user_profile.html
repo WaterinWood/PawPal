@@ -43,7 +43,7 @@
                     <button class="btn btn-sm btn-light" type="button" data-bs-toggle="dropdown">⋮</button>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="{{ url_for('social.edit_post', post_id=post.id) }}">Edit</a></li>
-                        <li><form method="POST" action="{{ url_for('social.delete_post', post_id=post.id) }}" style="display:inline;" onsubmit="return confirm('Delete this post?');"><button type="submit" class="dropdown-item text-danger">Delete</button></form></li>
+                        <li><form method="POST" action="{{ url_for('social.delete_post', post_id=post.id) }}" style="display:inline;" data-confirm="{{ _('Delete this post?') }}"><button type="submit" class="dropdown-item text-danger">Delete</button></form></li>
                     </ul>
                 </div>
                 {% endif %}

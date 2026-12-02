@@ -168,17 +168,19 @@
             </div>
         </div>
     </div>
+    {% set lost_text = (_('LOST %(species)s: %(name)s near %(area)s. Please share and call if seen:', species=_(pet.species)|upper, name=pet.name, area=pet.lost_area) if pet.lost_area else _('LOST %(species)s: %(name)s. Please share and call if seen:', species=_(pet.species)|upper, name=pet.name)) if pet.lost_mode else '' %}
     <div class="toolbar">
-        <button class="btn btn-ghost" style="background:#0f766e;color:#fff;border-color:#0f766e" data-share-url="{{ passport_url }}" data-share-heading="{{ 'Spread the word' if pet.lost_mode else 'Share' }}" data-share-title="{{ ('LOST ' ~ pet.species|upper ~ ': ' ~ pet.name) if pet.lost_mode else pet.name ~ '\'s Pet Passport' }}" data-share-text="{{ ('LOST ' ~ pet.species|upper ~ ': ' ~ pet.name ~ (' near ' ~ pet.lost_area if pet.lost_area else '') ~ '. Please share and call if seen:') if pet.lost_mode else 'Meet ' ~ pet.name ~ '!' }}" data-share-square="{{ url_for('share.passport_card', token=pet.share_token) }}" data-share-story="{{ url_for('share.passport_card', token=pet.share_token, fmt='story') }}" data-share-file="{{ pet.name|lower }}">{{ _('📤 Share') }}</button>
-        <button class="btn btn-ghost" onclick="window.print()">🖨️ {{ _('Print poster') if pet.lost_mode else _('Print / save PDF') }}</button>
+        <button class="btn btn-ghost" style="background:#0f766e;color:#fff;border-color:#0f766e" data-share-url="{{ passport_url }}" data-share-heading="{{ _('Spread the word') if pet.lost_mode else _('Share') }}" data-share-title="{{ _('LOST %(species)s: %(name)s', species=_(pet.species)|upper, name=pet.name) if pet.lost_mode else _("%(name)s's Pet Passport", name=pet.name) }}" data-share-text="{{ lost_text if pet.lost_mode else _('Meet %(name)s!', name=pet.name) }}" data-share-square="{{ url_for('share.passport_card', token=pet.share_token) }}" data-share-story="{{ url_for('share.passport_card', token=pet.share_token, fmt='story') }}" data-share-file="{{ pet.name|lower }}">{{ _('📤 Share') }}</button>
+        <button class="btn btn-ghost" data-print>🖨️ {{ _('Print poster') if pet.lost_mode else _('Print / save PDF') }}</button>
         {% if pet.lost_mode %}
-        <a class="btn btn-ghost" href="https://wa.me/?text={{ ('LOST ' ~ pet.species ~ ': ' ~ pet.name ~ (' near ' ~ pet.lost_area if pet.lost_area else '') ~ '. Please share & call if seen: ' ~ passport_url)|urlencode }}" target="_blank">{{ _('Share on WhatsApp') }}</a>
+        <a class="btn btn-ghost" href="https://wa.me/?text={{ (lost_text ~ ' ' ~ passport_url)|urlencode }}" target="_blank">{{ _('Share on WhatsApp') }}</a>
         {% endif %}
         <a class="btn btn-ghost" href="{{ url_for('care.safety') }}">{{ _('🛟 Pet emergency guide') }}</a>
     </div>
     <div class="foot">{{ _('Made with') }} <a href="/">PawPal</a> · {{ _('updated %(date)s', date=pet.updated_at.strftime('%d %b %Y')) if pet.updated_at }}</div>
 </div>
 {% include "share/_sheet.html" %}
-{% if poster and pet.lost_mode %}<script>window.addEventListener('load', () => setTimeout(() => window.print(), 400));</script>{% endif %}
+{% if poster and pet.lost_mode %}<script nonce="{{ csp_nonce }}">window.addEventListener('load', () => setTimeout(() => window.print(), 400));</script>{% endif %}
+<script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/ui.js') }}"></script>
 </body>
 </html>

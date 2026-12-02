@@ -55,7 +55,7 @@
 
     {% if allergies %}<div class="alert">⚠️ <strong>{{ _('Allergies:') }}</strong> {% for a in allergies %}{{ a.allergen_name }} ({{ a.severity|lower }}{% if a.symptoms %}: {{ a.symptoms }}{% endif %}){{ '; ' if not loop.last }}{% endfor %}</div>{% endif %}
     {% for al in alerts %}<div class="alert warn">{{ al.icon }} <strong>{{ al.title }}</strong></div>{% endfor %}
-    {% for s in base.signals %}<div class="alert warn">{{ s.icon }} <strong>{{ s.title }}</strong> · {{ s.why }}</div>{% endfor %}
+    {% for s in base.signals %}<div class="alert warn">{{ s.icon }} <strong>{{ s.title }}</strong> · {{ s.why }}{% if s.changes %}<br><span style="font-size:.8rem">{{ _('Changes around then') }}: {% for c in s.changes %}{{ c.text }} ({{ c.date.strftime('%d %b') }}){{ '; ' if not loop.last }}{% endfor %}</span>{% endif %}</div>{% endfor %}
     {% if base.normal %}
     <div class="usual"><strong>{{ _("Usual for %(name)s", name=pet.name) }}</strong> <span style="color:#6b7280">({{ _('learned from %(start)s to %(end)s', start=base.learn_from.strftime('%d %b'), end=base.learn_to.strftime('%d %b')) }})</span>:
         {% if base.normal.appetite %}{{ _('Appetite') }} {{ base.normal.appetite.word|lower }} ({{ base.normal.appetite.share }}/100) · {% endif %}
@@ -126,8 +126,9 @@
     <div class="lines"></div><div class="lines"></div><div class="lines"></div>
 </div>
 <div class="toolbar">
-    <button class="btn primary" onclick="window.print()">{{ _('🖨️ Print / save as PDF') }}</button>
+    <button class="btn primary" data-print>{{ _('🖨️ Print / save as PDF') }}</button>
     <a class="btn" href="{{ url_for('care.hub', pet_id=pet.id, tab='checkins') }}">← {{ _('Back to %(name)s', name=pet.name) }}</a>
 </div>
+<script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/ui.js') }}"></script>
 </body>
 </html>

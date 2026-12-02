@@ -158,6 +158,8 @@ def analyse(name, checkins, weights, today):
     recent = [c for c in checkins if recent_start <= c.checkin_date <= today]
     answered = len({c.checkin_date for c in learn
                     if c.appetite is not None or c.energy is not None or c.stool is not None})
+    recent_answered = len({c.checkin_date for c in recent
+                           if c.appetite is not None or c.energy is not None or c.stool is not None})
     noisy = _is_noisy(recent)
     normal, signals = {}, []
 
@@ -208,6 +210,7 @@ def analyse(name, checkins, weights, today):
 
     return {
         'ready': answered >= MIN_DAYS, 'answered': answered, 'need': MIN_DAYS,
+        'recent_answered': recent_answered, 'recent_need': MIN_RECENT,
         'learn_from': learn_start, 'learn_to': learn_end, 'noisy': noisy,
         'normal': normal, 'signals': signals,
     }
@@ -248,8 +251,54 @@ def for_pet(pet, today=None):
         s['outcome_label'] = labels.get(o.outcome) if o else None
         s['note'] = o.note if o else None
         (handled if o and o.outcome in CLOSING else active).append(s)
+    for s in active:
+        s['changes'] = recent_changes(pet, s['since'], today)
     out['signals'], out['handled'] = active, handled
     return out
+
+
+CHANGE_LOOKBACK_DAYS = 14
+
+
+def recent_changes(pet, since, today=None):
+    """Things that changed in the 2 weeks before a signal started (and since): new or stopped
+    medicines, a new meal plan, vaccines, vet records and visits. Shown next to the signal so the
+    owner and vet can judge it. PawPal states the facts and doesn't guess the cause."""
+    from app.models.medication import Medication, FeedingSchedule
+    from app.models.vaccination import Vaccination
+    from app.models.health import HealthRecord
+    from app.models.appointment import Appointment
+    from app.timeutil import utc_to_local_date
+    today = today or local_today()
+    start = since - timedelta(days=CHANGE_LOOKBACK_DAYS)
+
+    def within(d):
+        return d is not None and start <= d <= today
+
+    out = []
+    for m in Medication.query.filter_by(pet_id=pet.id).all():
+        if within(m.start_date):
+            out.append((m.start_date, '💊', _t('Started %(name)s', name=m.name)))
+        ended = m.stopped_on or (m.end_date if m.end_date and m.end_date < today else None)
+        if within(ended):
+            out.append((ended, '💊', _t('Stopped %(name)s', name=m.name)))
+    for f in FeedingSchedule.query.filter_by(pet_id=pet.id).all():
+        d = utc_to_local_date(f.created_at) if f.created_at else None
+        if within(d):
+            out.append((d, '🍽️', _t('New meal plan: %(food)s', food=f.food_name)))
+    for v in Vaccination.query.filter_by(pet_id=pet.id).all():
+        if within(v.administered_date):
+            out.append((v.administered_date, '💉', _t('%(name)s vaccine', name=v.vaccine_name)))
+    for h in HealthRecord.query.filter_by(pet_id=pet.id).all():
+        d = h.date.date() if h.date else None
+        if within(d) and (h.record_type or '').lower() != 'vaccination':
+            out.append((d, '🩺', _t('%(kind)s recorded', kind=_t(h.record_type) if h.record_type else _t('Vet record'))))
+    for a in Appointment.query.filter_by(pet_id=pet.id).all():
+        d = a.date.date() if a.date else None
+        if within(d) and d <= today and a.status != 'cancelled':
+            out.append((d, '🏥', _t('Vet visit: %(title)s', title=a.title)))
+    out.sort(key=lambda x: x[0], reverse=True)
+    return [{'date': d, 'icon': icon, 'text': text} for d, icon, text in out[:5]]
 
 
 def alerts_for_today(pet, today=None):

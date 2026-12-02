@@ -90,7 +90,7 @@
         <a href="{{ url_for('care.safety', species=pet.species|lower) ~ ('' if pet.species in ('Dog', 'Cat') else '#triage') }}" style="font-size:.9rem;font-weight:600">{{ _('🛟 Ate something odd or seems unwell? Check the Safety Center →') }}</a>
     </div>
 </div>
-<script>
+<script nonce="{{ csp_nonce }}">
 (function () {
     const whoInput = document.getElementById('who');
     whoInput.value = localStorage.getItem('pawpal-sitter-name') || '';

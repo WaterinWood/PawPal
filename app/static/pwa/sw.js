@@ -1,8 +1,8 @@
 /* PawPal service worker.
    Privacy: only public, non-personal pages are cached (Safety Center + offline page),
    so nothing private stays on a shared device after logout. */
-const VERSION = 'pawpal-v2';
-const PRECACHE = ['/safety', '/offline', '/static/pwa/icon-192.png',
+const VERSION = 'pawpal-v3';
+const PRECACHE = ['/safety', '/offline', '/static/pwa/icon-192.png', '/static/js/ui.js',
   'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css',
   'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js'];
 const CACHEABLE_PAGES = ['/safety', '/offline'];

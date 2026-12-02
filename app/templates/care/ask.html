@@ -52,7 +52,7 @@
                 <div class="text-muted" style="font-size:.78rem">{{ _('AI assistant · not a vet · for emergencies call your clinic') }}</div>
             </div>
             {% if history %}
-            <form method="post" action="{{ url_for('care.ask_clear', pet_id=pet.id) }}" onsubmit="return confirm('{{ _('Clear this conversation?') }}')"><button class="btn btn-sm btn-ghost">{{ _('Clear') }}</button></form>
+            <form method="post" action="{{ url_for('care.ask_clear', pet_id=pet.id) }}" data-confirm="{{ _('Clear this conversation?') }}"><button class="btn btn-sm btn-ghost">{{ _('Clear') }}</button></form>
             {% endif %}
         </div>
 
@@ -96,7 +96,7 @@
 {% endblock %}
 {% block extra_js %}
 {% if configured %}
-<script>
+<script nonce="{{ csp_nonce }}">
 (function () {
     const msgs = document.getElementById('msgs'), q = document.getElementById('q'), form = document.getElementById('composer');
     const sendUrl = "{{ url_for('care.ask_send', pet_id=pet.id) }}";

@@ -57,7 +57,7 @@
                         </small>
                     </div>
 
-                    <form method="POST" action="{{ url_for('activity.delete_goal', goal_id=goal.id) }}" style="display:inline;" onsubmit="return confirm('Archive this goal?');">
+                    <form method="POST" action="{{ url_for('activity.delete_goal', goal_id=goal.id) }}" style="display:inline;" data-confirm="{{ _('Archive this goal?') }}">
                         <button type="submit" class="btn btn-sm btn-danger w-100 mt-2">Archive Goal</button>
                     </form>
                 </div>
@@ -78,7 +78,7 @@
     </div>
 </div>
 
-<script>
+<script nonce="{{ csp_nonce }}">
     document.querySelectorAll('.progress-bar').forEach(bar => {
         const progress = bar.getAttribute('data-progress');
         bar.style.width = progress + '%';

@@ -49,4 +49,33 @@ ZH_SIGNALS = {
     'Usually about %(usual)s kg; %(latest)s kg on %(date)s, %(pct)s.': '平时约 %(usual)s 公斤；%(date)s 为 %(latest)s 公斤，%(pct)s。',
     # signal names (shown via SIGNAL_NAMES)
     'Not eating / no droppings': '不吃东西 / 没有粪便',
+    # recent changes next to signals, and coverage
+    'Changes around then (worth telling your vet)': '那段时间的变化（值得告诉兽医）',
+    'Changes around then': '那段时间的变化',
+    "Only %(n)s check-ins in the last 7 days, so PawPal can't compare this week with %(name)s's normal. Check in on the Today page to keep watching.":
+        '过去 7 天只有 %(n)s 次打卡，PawPal 无法把本周与 %(name)s 的日常状态比较。请在“今天”页面打卡以继续观察。',
+    'Started %(name)s': '开始使用 %(name)s',
+    'Stopped %(name)s': '停用 %(name)s',
+    'New meal plan: %(food)s': '新饮食计划：%(food)s',
+    '%(name)s vaccine': '%(name)s 疫苗',
+    '%(kind)s recorded': '记录了%(kind)s',
+    'Vet visit: %(title)s': '看兽医：%(title)s',
+    'Vet record': '兽医记录',
+    # strings that used to skip translation
+    '🔥 %(n)s-day check-in streak': '🔥 连续打卡 %(n)s 天',
+    'No streak yet': '还没有连续打卡',
+    'Stop': '停用',
+    'Resume': '恢复',
+    'Share': '分享',
+    'General': '通用',
+    'Unknown brand': '未知品牌',
+    'LOST %(species)s: %(name)s near %(area)s. Please share and call if seen:': '寻%(species)s：%(name)s，在 %(area)s 附近走失。请帮忙转发，看到请致电：',
+    'LOST %(species)s: %(name)s. Please share and call if seen:': '寻%(species)s：%(name)s。请帮忙转发，看到请致电：',
+    # confirm dialogs (now translated)
+    'Archive this goal?': '归档这个目标？',
+    'Delete this activity?': '删除这条活动？',
+    'Are you sure?': '确定吗？',
+    'Delete this reminder?': '删除这条提醒？',
+    'Delete this post?': '删除这篇帖子？',
+    'Delete this comment?': '删除这条评论？',
 }

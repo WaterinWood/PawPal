@@ -158,7 +158,7 @@
                                 {{ insight.created_at.strftime('%Y-%m-%d %H:%M') }}
                             </small>
                         </div>
-                        <button class="btn btn-sm btn-outline-danger" data-insight-id="{{ insight.id }}" onclick="resolveInsight(this)">
+                        <button class="btn btn-sm btn-outline-danger" data-insight-id="{{ insight.id }}" data-action="resolve-insight">
                             ✓ Resolve
                         </button>
                     </div>
@@ -195,7 +195,7 @@
                                 {{ insight.created_at.strftime('%Y-%m-%d %H:%M') }}
                             </small>
                         </div>
-                        <button class="btn btn-sm btn-outline-warning" data-insight-id="{{ insight.id }}" onclick="resolveInsight(this)">
+                        <button class="btn btn-sm btn-outline-warning" data-insight-id="{{ insight.id }}" data-action="resolve-insight">
                             ✓ Resolve
                         </button>
                     </div>
@@ -247,7 +247,11 @@
     {% endif %}
 </div>
 
-<script>
+<script nonce="{{ csp_nonce }}">
+document.addEventListener('click', e => {
+    const b = e.target.closest('[data-action="resolve-insight"]');
+    if (b) resolveInsight(b);
+});
 function resolveInsight(button) {
     const insightId = button.getAttribute('data-insight-id');
     fetch(`/health-monitor/insight/${insightId}/resolve`, {

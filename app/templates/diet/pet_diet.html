@@ -83,11 +83,11 @@
                                         {% if diet.is_supplement %}<span class="badge bg-info">Supplement</span>{% endif %}
                                         {{ diet.food_name }}
                                     </h5>
-                                    <small class="text-muted">{{ diet.brand if diet.brand else 'Unknown brand' }} • {{ diet.food_type }}</small>
+                                    <small class="text-muted">{{ diet.brand if diet.brand else _('Unknown brand') }} • {{ diet.food_type }}</small>
                                 </div>
                                 <div class="col-md-4 text-end">
                                     <a href="{{ url_for('diet.edit_diet', diet_id=diet.id) }}" class="btn btn-sm btn-warning">Edit</a>
-                                    <form method="POST" action="{{ url_for('diet.delete_diet', diet_id=diet.id) }}" style="display:inline;" onsubmit="return confirm('Are you sure?');">
+                                    <form method="POST" action="{{ url_for('diet.delete_diet', diet_id=diet.id) }}" style="display:inline;" data-confirm="{{ _('Are you sure?') }}">
                                         <button type="submit" class="btn btn-sm btn-danger">Delete</button>
                                     </form>
                                 </div>
