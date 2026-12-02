@@ -44,14 +44,12 @@
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label for="clinic_select" class="form-label">📍 Select Clinic</label>
-                        <select class="form-select" id="clinic_select" name="clinic_select">
-                            <option value="">-- Manual Entry --</option>
-                            {% for clinic in clinics %}
-                            <option value="{{ clinic.id }}">{{ clinic.name }}</option>
-                            {% endfor %}
+                        <label for="clinic_select" class="form-label">📍 {{ _('Clinic') }}</label>
+                        <select class="form-select" id="clinic_select">
+                            <option value="">{{ _('Type the details below, or pick one of your clinics') }}</option>
+                            {% for c in clinics %}<option value="{{ loop.index }}" data-name="{{ c.name }}" data-phone="{{ c.phone }}" data-address="{{ c.address }}" data-vet="{{ c.vet }}">{{ c.name }}</option>{% endfor %}
                         </select>
-                        <small class="form-text text-muted">Select a clinic to auto-fill clinic details</small>
+                        <small class="text-muted"><a href="{{ url_for('services.find_clinics') }}">🔎 {{ _('Find a clinic near you') }}</a> {{ _('and tap Book to fill this in.') }}</small>
                     </div>
                     <div class="row">
                         <div class="col-md-6 mb-3">
@@ -92,27 +90,15 @@
 </div>
 
 <script nonce="{{ csp_nonce }}">
-    // Handle clinic selection
-    document.getElementById('clinic_select').addEventListener('change', function() {
-        const clinicId = this.value;
-        
-        if (!clinicId) {
-            // Clear fields if manual entry selected
-            document.getElementById('clinic_name').value = '';
-            document.getElementById('clinic_phone').value = '';
-            document.getElementById('clinic_address').value = '';
-            return;
-        }
-        
-        // Fetch clinic details
-        fetch('{{ url_for("appointments.get_clinic", clinic_id=999999) }}'.replace('999999', clinicId))
-            .then(response => response.json())
-            .then(clinic => {
-                document.getElementById('clinic_name').value = clinic.name;
-                document.getElementById('clinic_phone').value = clinic.phone;
-                document.getElementById('clinic_address').value = clinic.address;
-            })
-            .catch(error => console.log('Error fetching clinic details:', error));
+    // Picking one of your clinics fills in its details (nothing you typed is cleared otherwise)
+    document.getElementById('clinic_select').addEventListener('change', function () {
+        const o = this.selectedOptions[0];
+        if (!o || !o.dataset.name) return;
+        document.getElementById('clinic_name').value = o.dataset.name;
+        document.getElementById('clinic_phone').value = o.dataset.phone || '';
+        document.getElementById('clinic_address').value = o.dataset.address || '';
+        const vet = document.getElementById('veterinarian');
+        if (vet && !vet.value && o.dataset.vet) vet.value = o.dataset.vet;
     });
 </script>
 {% endblock %}

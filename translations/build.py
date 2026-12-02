@@ -19,6 +19,7 @@ from zh_strings import ZH as _UI  # noqa: E402
 from safety_zh import SAFETY_ZH  # noqa: E402
 from zh_more import ZH_MORE  # noqa: E402
 from zh_signals import ZH_SIGNALS  # noqa: E402
+from zh_clinics import ZH_CLINICS  # noqa: E402
 
 
 def _merged():
@@ -27,6 +28,7 @@ def _merged():
     out = dict(_UI)
     out.update(ZH_MORE)
     out.update(ZH_SIGNALS)
+    out.update(ZH_CLINICS)
     for item in ITEMS:
         if item['name'] not in SAFETY_ZH:
             continue

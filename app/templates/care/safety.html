@@ -78,7 +78,7 @@
                 {% for l in poison_lines %}
                 <a href="tel:{{ l.phone|replace(' ', '') }}"><span><strong style="font-size:.88rem">{{ l.name }}</strong><br><span class="text-muted" style="font-size:.76rem">{{ l.note }}</span></span><span style="white-space:nowrap;font-size:.85rem">📞</span></a>
                 {% endfor %}
-                <a href="{{ url_for('services.find_clinics') }}" style="background:var(--brand-soft);border-color:var(--brand-soft)"><strong>🏥 {{ _('Find the nearest clinic') }}</strong><span>→</span></a>
+                <a href="{{ url_for('services.find_clinics', emergency=1) }}" style="background:var(--brand-soft);border-color:var(--brand-soft)"><strong>🏥 {{ _('Find the nearest clinic') }}</strong><span>→</span></a>
                 <div class="text-muted mt-2" style="font-size:.78rem">{{ _('The poison lines above are in the USA and may charge a fee. Elsewhere, call your own vet or the nearest 24-hour emergency clinic first.') }}</div>
             </div>
         </div>
@@ -192,7 +192,7 @@
         body.innerHTML = `<div style="font-size:2.2rem;line-height:1">${A.icon}</div><h3 style="color:${A.color}">${A.title}</h3>
             <div style="font-size:.86rem;color:var(--ink-2)">${I18N.because}: ${top.map(s => esc(s.label.toLowerCase())).join('; ')}${why.length ? ' · ' + why.join(' · ') : ''}</div>
             <ol>${A.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-            ${level === 3 ? `<a class="btn btn-danger mt-2 w-100" href="{{ url_for('services.find_clinics') }}">🏥 ${I18N.clinic}</a>` : ''}`;
+            ${level === 3 ? `<a class="btn btn-danger mt-2 w-100" href="{{ url_for('services.find_clinics', emergency=1) }}">🏥 ${I18N.clinic}</a>` : ''}`;
     }
     box.addEventListener('change', triage);
     document.getElementById('tSpecies').addEventListener('change', triage);

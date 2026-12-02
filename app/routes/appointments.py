@@ -4,47 +4,10 @@ from app import db
 from app.models.pet import Pet
 from app.models.appointment import Appointment
 from datetime import datetime
+from app.services.vet_finder import known_clinics
 
 appointments_bp = Blueprint('appointments', __name__, url_prefix='/appointments')
 
-# Sample clinics data (same as in services.py)
-SAMPLE_CLINICS = [
-    {
-        'id': 1,
-        'name': 'Downtown Pet Clinic',
-        'address': '123 Main Street',
-        'phone': '(555) 123-4567',
-        'email': 'info@downtownpetclinic.com'
-    },
-    {
-        'id': 2,
-        'name': 'Westside Animal Hospital',
-        'address': '456 Oak Avenue',
-        'phone': '(555) 234-5678',
-        'email': 'contact@westsideah.com'
-    },
-    {
-        'id': 3,
-        'name': 'Eastside Emergency Vet',
-        'address': '789 Elm Street',
-        'phone': '(555) 345-6789',
-        'email': 'emergency@eastside-vet.com'
-    },
-    {
-        'id': 4,
-        'name': 'North Park Veterinary Center',
-        'address': '321 Park Road',
-        'phone': '(555) 456-7890',
-        'email': 'info@northparkvet.com'
-    },
-    {
-        'id': 5,
-        'name': 'South Animal Care Clinic',
-        'address': '654 Beach Boulevard',
-        'phone': '(555) 567-8901',
-        'email': 'care@southanimal.com'
-    }
-]
 
 @appointments_bp.route('/pet/<int:pet_id>')
 @login_required
@@ -109,7 +72,10 @@ def add_appointment(pet_id):
         flash(f'Appointment added successfully!', 'success')
         return redirect(url_for('appointments.pet_appointments', pet_id=pet_id))
     
-    return render_template('appointments/add_appointment.html', pet=pet, clinics=SAMPLE_CLINICS)
+    # Fields can arrive pre-filled from the clinic finder's "Book" button
+    prefill = {k: (request.args.get(k) or '')[:200] for k in ('clinic_name', 'clinic_phone', 'clinic_address')}
+    return render_template('appointments/add_appointment.html', pet=pet,
+                           clinics=known_clinics(current_user.id), prefill=prefill)
 
 @appointments_bp.route('/<int:appointment_id>/edit', methods=['GET', 'POST'])
 @login_required
@@ -144,7 +110,8 @@ def edit_appointment(appointment_id):
         flash('Appointment updated successfully!', 'success')
         return redirect(url_for('appointments.pet_appointments', pet_id=pet.id))
     
-    return render_template('appointments/edit_appointment.html', appointment=appointment, pet=pet, clinics=SAMPLE_CLINICS)
+    return render_template('appointments/edit_appointment.html', appointment=appointment, pet=pet,
+                           clinics=known_clinics(current_user.id))
 
 @appointments_bp.route('/<int:appointment_id>/delete', methods=['POST'])
 @login_required
@@ -161,12 +128,3 @@ def delete_appointment(appointment_id):
     
     flash('Appointment deleted successfully!', 'success')
     return redirect(url_for('appointments.pet_appointments', pet_id=pet.id))
-
-@appointments_bp.route('/api/clinic/<int:clinic_id>', methods=['GET'])
-@login_required
-def get_clinic(clinic_id):
-    """Get clinic details by ID"""
-    clinic = next((c for c in SAMPLE_CLINICS if c['id'] == clinic_id), None)
-    if clinic:
-        return jsonify(clinic)
-    return jsonify({'error': 'Clinic not found'}), 404

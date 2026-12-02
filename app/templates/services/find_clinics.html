@@ -1,385 +1,232 @@
 {% extends "base.html" %}
-
-{% block title %}Find Pet Clinics · PawPal{% endblock %}
+{% block title %}{{ _('Find a vet') }} · PawPal{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 <style>
-    #map {
-        height: 500px;
-        border-radius: 8px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        margin-bottom: 20px;
-    }
-    
-    .clinic-card {
-        border: none;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        border-radius: 8px;
-        margin-bottom: 20px;
-        transition: transform 0.2s, box-shadow 0.2s;
-    }
-    
-    .clinic-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-    
-    .clinic-header {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 20px;
-        border-radius: 8px 8px 0 0;
-    }
-    
-    .clinic-name {
-        font-size: 1.3rem;
-        font-weight: bold;
-        margin-bottom: 5px;
-    }
-    
-    .clinic-rating {
-        font-size: 0.95rem;
-    }
-    
-    .star {
-        color: #ffc107;
-    }
-    
-    .clinic-body {
-        padding: 20px;
-    }
-    
-    .clinic-info-row {
-        display: flex;
-        align-items: center;
-        margin-bottom: 12px;
-        padding-bottom: 12px;
-        border-bottom: 1px solid #eee;
-    }
-    
-    .clinic-info-row:last-child {
-        border-bottom: none;
-        margin-bottom: 0;
-        padding-bottom: 0;
-    }
-    
-    .clinic-icon {
-        width: 30px;
-        margin-right: 15px;
-        color: #667eea;
-        font-size: 1.1rem;
-    }
-    
-    .clinic-info-content {
-        flex: 1;
-    }
-    
-    .clinic-info-label {
-        font-size: 0.85rem;
-        color: #666;
-        text-transform: uppercase;
-    }
-    
-    .clinic-info-value {
-        font-size: 0.95rem;
-        color: #333;
-        font-weight: 500;
-    }
-    
-    .services-badges {
-        margin-top: 15px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-    
-    .service-badge {
-        display: inline-block;
-        background-color: #e8f1ff;
-        color: #667eea;
-        padding: 5px 12px;
-        border-radius: 20px;
-        font-size: 0.85rem;
-        font-weight: 500;
-    }
-    
-    .distance-badge {
-        background-color: #fff3cd;
-        color: #856404;
-        padding: 5px 10px;
-        border-radius: 4px;
-        font-size: 0.9rem;
-    }
-    
-    .clinic-actions {
-        display: flex;
-        gap: 10px;
-        margin-top: 15px;
-    }
-    
-    .clinic-actions .btn {
-        flex: 1;
-        font-size: 0.9rem;
-    }
-    
-    .search-box {
-        background: white;
-        padding: 20px;
-        border-radius: 8px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        margin-bottom: 20px;
-    }
-    
-    .no-results {
-        text-align: center;
-        padding: 40px 20px;
-        color: #666;
-    }
-    
-    .filters-row {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin-bottom: 20px;
-    }
-    
-    .filters-row .form-control,
-    .filters-row .form-select {
-        flex: 1;
-        min-width: 200px;
-    }
-    
-    @media (max-width: 768px) {
-        #map {
-            height: 350px;
-        }
-        
-        .filters-row {
-            flex-direction: column;
-        }
-        
-        .filters-row .form-control,
-        .filters-row .form-select {
-            min-width: 100%;
-        }
-        
-        .clinic-actions {
-            flex-direction: column;
-        }
-    }
+    .c-hero { background: linear-gradient(150deg, #134e4a 0%, #0f766e 60%, #14917f 100%); color: #fff; border-radius: 26px; padding: 26px; margin-bottom: 18px; position: relative; overflow: hidden; }
+    .c-hero::after { content: '🏥'; position: absolute; right: 24px; top: 8px; font-size: 6.5rem; opacity: .12; }
+    .c-hero h1 { margin: 0 0 6px; }
+    .c-hero p { opacity: .9; max-width: 600px; margin-bottom: 16px; }
+    .c-search { display: flex; gap: 8px; flex-wrap: wrap; max-width: 760px; }
+    .c-search input { flex: 1; min-width: 200px; border: 0; border-radius: 14px; padding: 13px 15px; font-size: 1rem; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+    .c-search select { width: auto; border: 0; border-radius: 14px; }
+    .c-search .btn { border-radius: 14px; font-weight: 700; }
+    .emerg { background: #fee2e2; color: #7f1d1d; border: 1px solid #fecaca; border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; font-weight: 600; }
+    #map { height: 520px; border-radius: 18px; border: 1px solid var(--line); z-index: 0; }
+    .status { font-size: .88rem; color: var(--muted); margin: 8px 2px; min-height: 1.3em; }
+    .status.err { color: #b91c1c; font-weight: 600; }
+    .clist { max-height: 620px; overflow: auto; padding-right: 2px; }
+    .clinic { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; transition: box-shadow .15s; }
+    .clinic:hover, .clinic.on { box-shadow: 0 8px 22px rgba(28,37,48,.1); border-color: var(--brand); }
+    .clinic .nm { font-weight: 800; line-height: 1.25; }
+    .clinic .meta { font-size: .84rem; color: var(--ink-2); margin-top: 3px; }
+    .clinic .acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .clinic .acts .btn { font-size: .8rem; padding: 4px 10px; }
+    .badge24 { background: #dc2626; color: #fff; border-radius: 999px; font-size: .7rem; font-weight: 800; padding: 2px 8px; margin-left: 6px; white-space: nowrap; }
+    .km { float: right; font-weight: 800; color: var(--brand); font-size: .85rem; }
+    .mine .row-item { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .mine .row-item:last-child { border-bottom: 0; }
+    .src { font-size: .76rem; color: var(--faint); margin-top: 10px; }
+    .filter24 { display: inline-flex; gap: 6px; align-items: center; font-size: .86rem; font-weight: 600; }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="container-fluid mt-4">
-    <h1 class="mb-4">🏥 Find Pet Clinics Near You</h1>
-    
-    <!-- Search & Filter Box -->
-    <div class="search-box">
-        <form method="GET" id="searchForm">
-            <div class="filters-row">
-                <input type="text" class="form-control" name="q" placeholder="Search by clinic name or address..." value="{{ search_query }}">
-                <select class="form-select" name="service">
-                    <option value="">All Services</option>
-                    {% for service in all_services %}
-                    <option value="{{ service }}" {% if service_filter == service %}selected{% endif %}>{{ service }}</option>
-                    {% endfor %}
-                </select>
-                <button type="submit" class="btn btn-primary">🔍 Search</button>
-                {% if search_query or service_filter %}
-                <a href="{{ url_for('services.find_clinics') }}" class="btn btn-secondary">Clear Filters</a>
-                {% endif %}
-            </div>
-        </form>
+<div class="c-hero">
+    <h1>{{ _('Find a vet near you') }}</h1>
+    <p>{{ _('Real clinics from OpenStreetMap. Use your location or type an area, street or postcode.') }}</p>
+    <form class="c-search" id="searchForm">
+        <input id="q" maxlength="120" autocomplete="off" placeholder="{{ _('Area, street or postcode') }}" aria-label="{{ _('Area, street or postcode') }}">
+        <select id="radius" class="form-select" aria-label="{{ _('Distance') }}">
+            {% for km in (2, 5, 10, 20) %}<option value="{{ km * 1000 }}" {{ 'selected' if km == 5 }}>{{ _('%(km)s km', km=km) }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-warning" type="submit">🔎 {{ _('Search') }}</button>
+        <button class="btn btn-light" type="button" id="nearMe">📍 {{ _('Near me') }}</button>
+    </form>
+</div>
+
+{% if emergency %}
+<div class="emerg">🚨 {{ _('Emergency? Call your vet or the nearest 24-hour clinic now, and tell them you are on your way. Clinics listed as open 24 hours are marked in red.') }}</div>
+{% endif %}
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div id="map"></div>
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div class="status" id="status" role="status" aria-live="polite"></div>
+            <button class="btn btn-sm btn-secondary" id="here" type="button" style="display:none">🔄 {{ _('Search this area') }}</button>
+        </div>
     </div>
-
-    <!-- Map Display -->
-    <div id="map"></div>
-
-    <!-- Results Section -->
-    <div class="row mt-4">
-        <div class="col-md-12">
-            {% if clinics %}
-            <h3 class="mb-3">📍 {{ clinics|length }} Clinic{{ "s" if clinics|length != 1 else "" }} Found</h3>
-            
-            <div class="row">
-                {% for clinic in clinics %}
-                <div class="col-md-6 col-lg-4">
-                    <div class="clinic-card" data-clinic-id="{{ clinic.id }}">
-                        <div class="clinic-header">
-                            <div class="clinic-name">{{ clinic.name }}</div>
-                            <div class="clinic-rating">
-                                <span class="star">{% for i in range(clinic.rating|int) %}★{% endfor %}</span>
-                                <span style="color: #ddd;">{% for i in range(5 - clinic.rating|int) %}★{% endfor %}</span>
-                                {{ "%.1f"|format(clinic.rating) }} ({{ clinic.reviews }} reviews)
-                            </div>
-                        </div>
-                        
-                        <div class="clinic-body">
-                            <!-- Address -->
-                            <div class="clinic-info-row">
-                                <div class="clinic-icon">📍</div>
-                                <div class="clinic-info-content">
-                                    <div class="clinic-info-label">Address</div>
-                                    <div class="clinic-info-value">{{ clinic.address }}</div>
-                                </div>
-                                <div class="distance-badge">{{ "%.1f"|format(clinic.distance_km) }} km</div>
-                            </div>
-
-                            <!-- Phone -->
-                            <div class="clinic-info-row">
-                                <div class="clinic-icon">📞</div>
-                                <div class="clinic-info-content">
-                                    <div class="clinic-info-label">Phone</div>
-                                    <div class="clinic-info-value">
-                                        <a href="tel:{{ clinic.phone }}" style="text-decoration: none; color: inherit;">{{ clinic.phone }}</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Email -->
-                            <div class="clinic-info-row">
-                                <div class="clinic-icon">✉️</div>
-                                <div class="clinic-info-content">
-                                    <div class="clinic-info-label">Email</div>
-                                    <div class="clinic-info-value">
-                                        <a href="mailto:{{ clinic.email }}" style="text-decoration: none; color: inherit;">{{ clinic.email }}</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Hours -->
-                            <div class="clinic-info-row">
-                                <div class="clinic-icon">🕐</div>
-                                <div class="clinic-info-content">
-                                    <div class="clinic-info-label">Hours</div>
-                                    <div class="clinic-info-value">{{ clinic.hours }}</div>
-                                </div>
-                            </div>
-
-                            <!-- Services -->
-                            <div class="services-badges">
-                                {% for service in clinic.services %}
-                                <span class="service-badge">{{ service }}</span>
-                                {% endfor %}
-                            </div>
-
-                            <!-- Actions -->
-                            <div class="clinic-actions">
-                                <button type="button" class="btn btn-primary" data-clinic-id="{{ clinic.id }}" data-lat="{{ clinic.lat }}" data-lng="{{ clinic.lng }}" data-action="view-on-map">View on Map</button>
-                                <a href="tel:{{ clinic.phone }}" class="btn btn-success">📞 Call</a>
-                            </div>
-                        </div>
-                    </div>
+    <div class="col-lg-5">
+        {% if your_clinics %}
+        <div class="card mine mb-3">
+            <div class="card-header"><h5>⭐ {{ _('Your clinics') }}</h5></div>
+            <div class="card-body py-1">
+                {% for c in your_clinics %}
+                <div class="row-item">
+                    <div class="flex-grow-1"><div style="font-weight:700">{{ c.name }}</div>
+                        <div class="text-muted" style="font-size:.8rem">{{ c.vet }}{% if c.vet and c.source %} · {% endif %}{% if c.source %}{{ _("%(name)s's vet", name=c.source) }}{% endif %}{% if c.address %} · {{ c.address }}{% endif %}</div></div>
+                    {% if c.phone %}<a class="btn btn-sm btn-primary" href="tel:{{ c.phone|replace(' ', '') }}">📞 {{ _('Call') }}</a>{% endif %}
                 </div>
                 {% endfor %}
             </div>
-            {% else %}
-            <div class="alert alert-info">
-                <h5>No clinics found</h5>
-                <p>Try adjusting your search or filters to find nearby pet clinics.</p>
-                <a href="{{ url_for('services.find_clinics') }}" class="btn btn-primary mt-2">Clear Filters</a>
-            </div>
-            {% endif %}
         </div>
+        {% endif %}
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="m-0">{{ _('Clinics nearby') }}</h5>
+            <label class="filter24"><input type="checkbox" id="only24" {{ 'checked' if emergency }}> {{ _('Open 24 hours only') }}</label>
+        </div>
+        <div class="clist" id="list"></div>
+        <div class="src">{{ _('Clinic data © OpenStreetMap contributors. Listings are kept up by volunteers, so call ahead to check opening hours. "Near me" rounds your location to about 100 m and sends it to PawPal and public OpenStreetMap search services only to find clinics; it is not stored.') }}</div>
     </div>
 </div>
-
-<!-- Info Window Template (hidden) -->
-<div id="infoWindowTemplate" style="display: none;">
-    <div style="padding: 10px; font-size: 0.9rem;">
-        <strong><span class="clinic-name-info"></span></strong><br>
-        📍 <span class="clinic-address-info"></span><br>
-        ⭐ <span class="clinic-rating-info"></span><br>
-        📞 <a href="tel:" class="clinic-phone-info" style="text-decoration: none;"></a>
-    </div>
-</div>
-
 {% endblock %}
 
 {% block extra_js %}
-<script nonce="{{ csp_nonce }}" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script nonce="{{ csp_nonce }}" src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
 <script nonce="{{ csp_nonce }}">
-    // Initialize map
-    let map = L.map('map').setView([40.7128, -74.0060], 13);
-    
-    // Add OpenStreetMap tiles
+(function () {
+    const T = {{ {
+        'searching': _('Searching…'),
+        'locating': _('Finding your location…'),
+        'found': _('%(n)s clinics within %(km)s km of %(place)s'),
+        'found1': _('1 clinic within %(km)s km of %(place)s'),
+        'none': _('No clinics found within %(km)s km. Try a larger distance.'),
+        'none24': _('No clinic nearby is listed as open 24 hours. Call the clinics below to ask, or try a larger distance.'),
+        'here': _('this area'), 'you': _('your location'), 'centre': _('the map centre'),
+        'denied': _('Location is off for this site. Type your area instead.'),
+        'noloc': _("Couldn't get your location. Type your area instead."),
+        'notfound': _('Place not found. Try a postcode or a nearby MRT station.'),
+        'unavailable': _("OpenStreetMap isn't answering right now. Please try again in a minute."),
+        'toomany': _('Too many searches in a row. Please wait a minute.'),
+        'call': _('Call'), 'directions': _('Directions'), 'book': _('Book'), 'website': _('Website'),
+        'h24': _('24 hours'), 'unnamed': _('Vet clinic (no name listed)'), 'fix': _('Fix this listing'),
+        'partial': _("The main OpenStreetMap server is busy, so this list may be incomplete. Search again in a few minutes for the full list."),
+        'nophone': _('No phone listed'), 'bookfor': _('Book for %(name)s'), 'km': _('km'),
+    }|tojson }};
+    const PETS = {{ pets|tojson }};
+    const BOOK_URL = {{ url_for('appointments.add_appointment', pet_id=999999)|tojson }};
+    const API = {{ url_for('services.vets_near')|tojson }}, GEO = {{ url_for('services.geocode')|tojson }};
+    const LANG = {{ CURRENT_LANG|tojson }};
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const fmt = (s, o) => s.replace(/%\((\w+)\)s/g, (_, k) => o[k]);
+
+    const $ = id => document.getElementById(id);
+    const map = L.map('map').setView([{{ center.lat }}, {{ center.lng }}], 12);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap contributors',
-        maxZoom: 19
+        maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
-    
-    // Create markers for clinics
-    let markers = {};
-    let clinicMarkers = {};
-    
-    function initializeMarkers() {
-        fetch('{{ url_for("services.get_clinics_api") }}')
-            .then(response => response.json())
-            .then(clinics => {
-                clinics.forEach(clinic => {
-                    // Create marker
-                    let marker = L.marker([clinic.lat, clinic.lng])
-                        .addTo(map)
-                        .bindPopup(`
-                            <div style="min-width: 200px;">
-                                <strong>${clinic.name}</strong><br>
-                                📍 ${clinic.address}<br>
-                                ⭐ ${clinic.rating} (${clinic.distance_km} km)
-                            </div>
-                        `);
-                    
-                    clinicMarkers[clinic.id] = marker;
-                    
-                    // Add click event
-                    marker.on('click', function() {
-                        highlightClinic(clinic.id);
-                    });
-                });
-            });
+    const layer = L.layerGroup().addTo(map);
+    let results = [], markers = {}, last = null, moved = false, programmatic = false;
+
+    function status(text, err) { const s = $('status'); s.textContent = text || ''; s.classList.toggle('err', !!err); }
+
+    function bookLinks(c) {
+        const qs = new URLSearchParams({clinic_name: c.name || '', clinic_phone: c.phone || '', clinic_address: c.address || ''}).toString();
+        if (!PETS.length) return '';
+        if (PETS.length === 1) return `<a class="btn btn-secondary" href="${esc(BOOK_URL.replace('999999', PETS[0].id))}?${esc(qs)}">📅 ${esc(T.book)}</a>`;
+        return `<div class="dropdown d-inline-block"><button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">📅 ${esc(T.book)}</button><ul class="dropdown-menu">` +
+            PETS.map(p => `<li><a class="dropdown-item" href="${esc(BOOK_URL.replace('999999', p.id))}?${esc(qs)}">${esc(fmt(T.bookfor, {name: p.name}))}</a></li>`).join('') + '</ul></div>';
     }
-    
-    function highlightClinic(clinicId) {
-        // Scroll to clinic card
-        const card = document.querySelector(`[data-clinic-id="${clinicId}"]`);
-        if (card) {
-            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            card.style.borderLeft = '4px solid #667eea';
-        }
-        
-        // Open marker popup
-        if (clinicMarkers[clinicId]) {
-            clinicMarkers[clinicId].openPopup();
-        }
-    }
-    
-    function viewClinicOnMap(clinicId, lat, lng) {
-        map.setView([lat, lng], 15);
-        highlightClinic(clinicId);
-    }
-    
-    document.addEventListener('click', e => {
-        const b = e.target.closest('[data-action="view-on-map"]');
-        if (b) viewClinicOnMapBtn(b);
-    });
-    function viewClinicOnMapBtn(btn) {
-        const clinicId = btn.getAttribute('data-clinic-id');
-        const lat = parseFloat(btn.getAttribute('data-lat'));
-        const lng = parseFloat(btn.getAttribute('data-lng'));
-        viewClinicOnMap(clinicId, lat, lng);
-    }
-    
-    // Initialize markers on page load
-    document.addEventListener('DOMContentLoaded', initializeMarkers);
-    
-    // Click handlers for clinic cards
-    document.querySelectorAll('.clinic-card').forEach(card => {
-        card.addEventListener('click', function() {
-            const clinicId = this.getAttribute('data-clinic-id');
-            highlightClinic(clinicId);
+
+    function render() {
+        const only24 = $('only24').checked;
+        const shown = results.filter(c => !only24 || c.emergency);
+        layer.clearLayers(); markers = {};
+        if (last) L.circleMarker([last.lat, last.lng], {radius: 7, color: '#0f766e', fillColor: '#14b8a6', fillOpacity: .9}).addTo(layer);
+        $('list').innerHTML = shown.map(c => `
+            <div class="clinic" data-id="${esc(c.id)}">
+                <span class="km">${c.distance_km.toFixed(1)} ${esc(T.km)}</span>
+                <div class="nm">${esc(c.name || T.unnamed)}${c.emergency ? `<span class="badge24">${esc(T.h24)}</span>` : ''}</div>
+                ${c.address ? `<div class="meta">📍 ${esc(c.address)}</div>` : ''}
+                ${c.hours ? `<div class="meta">🕘 ${esc(c.hours)}</div>` : ''}
+                <div class="meta">📞 ${c.phone ? esc(c.phone) : esc(T.nophone)}</div>
+                <div class="acts">
+                    ${c.phone ? `<a class="btn btn-primary" href="tel:${esc(c.phone.split(';')[0].replace(/\s/g, ''))}">📞 ${esc(T.call)}</a>` : ''}
+                    <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}">🧭 ${esc(T.directions)}</a>
+                    ${bookLinks(c)}
+                    ${c.website && /^https?:\/\//i.test(c.website) ? `<a class="btn btn-ghost" target="_blank" rel="noopener" href="${esc(c.website)}">${esc(T.website)}</a>` : ''}
+                    <a class="btn btn-ghost" target="_blank" rel="noopener" href="${esc(c.osm_url)}" title="OpenStreetMap">${esc(T.fix)}</a>
+                </div>
+            </div>`).join('');
+        shown.forEach(c => {
+            const m = L.circleMarker([c.lat, c.lng], {radius: 9, color: c.emergency ? '#b91c1c' : '#0f766e',
+                fillColor: c.emergency ? '#ef4444' : '#2dd4bf', fillOpacity: .85, weight: 2}).addTo(layer);
+            const pop = document.createElement('div');
+            const b = document.createElement('strong'); b.textContent = c.name || T.unnamed; pop.appendChild(b);
+            if (c.phone) { pop.appendChild(document.createElement('br')); pop.appendChild(document.createTextNode('📞 ' + c.phone)); }
+            m.bindPopup(pop);
+            m.on('click', () => highlight(c.id, false));
+            markers[c.id] = m;
         });
+        return shown;
+    }
+
+    function highlight(id, pan) {
+        document.querySelectorAll('.clinic').forEach(el => el.classList.toggle('on', el.dataset.id === id));
+        const el = document.querySelector(`.clinic[data-id="${CSS.escape(id)}"]`);
+        if (el && !pan) el.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+        const m = markers[id];
+        if (m && pan) { programmatic = true; map.setView(m.getLatLng(), Math.max(map.getZoom(), 15)); m.openPopup(); }
+    }
+
+    async function search(lat, lng, place) {
+        const radius = +$('radius').value;
+        status(T.searching); $('here').style.display = 'none';
+        try {
+            const r = await fetch(`${API}?lat=${lat}&lng=${lng}&radius=${radius}`);
+            const d = await r.json();
+            if (!d.ok) { status(d.error === 'too_many' ? T.toomany : T.unavailable, true); return; }
+            results = d.clinics; last = d.center; moved = false;
+            const shown = render();
+            const km = radius / 1000;
+            if (!results.length) status(fmt(T.none, {km}));
+            else if (!shown.length) status(T.none24);
+            else status(fmt(shown.length === 1 ? T.found1 : T.found, {n: shown.length, km, place}) + (d.partial ? ' ' + T.partial : ''));
+            const pts = shown.map(c => [c.lat, c.lng]).concat([[d.center.lat, d.center.lng]]);
+            programmatic = true;
+            if (pts.length > 1) map.fitBounds(pts, {padding: [30, 30], maxZoom: 15}); else map.setView([d.center.lat, d.center.lng], 14);
+        } catch (e) { status(T.unavailable, true); }
+    }
+
+    $('searchForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const q = $('q').value.trim();
+        if (!q) return;
+        status(T.searching);
+        try {
+            const r = await fetch(`${GEO}?q=${encodeURIComponent(q)}&lang=${encodeURIComponent(LANG)}`);
+            const d = await r.json();
+            if (!d.ok) { status({not_found: T.notfound, too_many: T.toomany}[d.error] || T.unavailable, true); return; }
+            search(d.lat, d.lng, q);
+        } catch (err) { status(T.unavailable, true); }
     });
+    $('nearMe').addEventListener('click', () => {
+        if (!navigator.geolocation) { status(T.noloc, true); return; }
+        status(T.locating);
+        navigator.geolocation.getCurrentPosition(
+            p => search(p.coords.latitude, p.coords.longitude, T.you),
+            err => status(err.code === 1 ? T.denied : T.noloc, true),
+            {enableHighAccuracy: false, timeout: 10000, maximumAge: 300000});
+    });
+    $('here').addEventListener('click', () => { const c = map.getCenter(); search(c.lat, c.lng, T.here); });
+    $('radius').addEventListener('change', () => { if (last) search(last.lat, last.lng, T.here); });
+    $('only24').addEventListener('change', () => {
+        const shown = render();
+        if (results.length && !shown.length) status(T.none24);
+    });
+    $('list').addEventListener('click', e => {
+        if (e.target.closest('a, button')) return;
+        const card = e.target.closest('.clinic');
+        if (card) highlight(card.dataset.id, true);
+    });
+    map.on('moveend', () => {
+        if (programmatic) { programmatic = false; return; }
+        if (last) $('here').style.display = '';
+    });
+
+    search({{ center.lat }}, {{ center.lng }}, T.centre);
+})();
 </script>
 {% endblock %}

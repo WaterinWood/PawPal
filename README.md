@@ -27,6 +27,7 @@ household with Mochi the Shiba Inu, Luna the senior cat (on thyroid meds and los
 |---|---|---|
 | 🩺 | **10-second daily check-in** | Three taps on Today (appetite, energy, poop) build a 4-week heatmap. Alerts appear only for *repeated* patterns ("appetite low 2 of the last 3 days"; a rabbit not eating is urgent straight away). One odd answer never alarms anyone. Answers that swing wildly day to day are treated as unreliable and get a "tap only what you saw" note instead of health alerts. |
 | 🧭 | **Each pet's own normal** | After two weeks of check-ins PawPal learns what is normal for *this* pet (a bouncy Shiba's normal is not a senior cat's) and flags a week that is unusual for them, with the numbers behind it ("Normally about 1 day in 6; this week 5 of 6 days"). Weight is compared with the pet's own usual wobble. Each alert asks **What happened?** (vet found a problem, nothing serious, got better, I tapped wrong), so over time you can see which alerts were real. No risk scores, nothing shared between users, and emergency rules always run first. |
+| 🏥 | **Find a vet** | Real clinics from OpenStreetMap near you ("Near me") or any area or postcode, with distance, phone, hours, directions and a **Book** button that fills in the appointment form. From the Safety Center it opens in emergency mode, showing clinics listed as open 24 hours. Your own vets are listed first. No API key needed. |
 | 🖨️ | **Vet visit report** | A one-page printable summary: 30 days of check-ins, weight chart, meds, allergies, vaccines, history and your **questions for the vet**. |
 | 💊 | **Refill tracker** | Enter how many doses you have (one dose = what you give each time) and PawPal works out when they run out, following the real schedule. It warns you on Today, in Coming up and in your calendar. |
 | 🥣 | **Nutrition calculator** | Daily calories from the standard formula (RER × life-stage factor) and body-condition score, a treat budget, and grams or cups per meal from your food's calories. |
@@ -119,6 +120,7 @@ Environment variables for production:
 | `ANTHROPIC_API_KEY` | Optional; switches on Ask PawPal and photo scanning |
 | `DATABASE_URL` | Defaults to SQLite in `instance/` — fine for a family or a pilot |
 | `APP_TIMEZONE` | The household's timezone (e.g. `Asia/Singapore`). Cloud hosts run in UTC; without this, "today" would flip at the wrong hour |
+| `CLINIC_SEARCH_COUNTRY`, `PAWPAL_MAP_CENTER`, `OVERPASS_URLS` | Clinic finder: country for place search (default `sg`; empty = anywhere), where the map starts (default central Singapore), and which OpenStreetMap Overpass servers to ask, in order |
 | `PAWPAL_DEMO` | `0` turns off the public `/demo` account |
 | `PAWPAL_DEMO_AI` | `1` allows AI features in the shared demo (off by default) |
 | `PAWPAL_ASSISTANT_DAILY_LIMIT`, `PAWPAL_SCAN_DAILY_LIMIT`, `PAWPAL_GLOBAL_DAILY_LIMIT` | AI budget: questions and scans per user per day, and all AI requests per day (defaults 30 / 10 / 500) |
