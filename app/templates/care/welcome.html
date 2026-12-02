@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Welcome · PawPal{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 text-center" style="padding-top:30px">
+        <div style="font-size:4rem">🐕🐈🐇</div>
+        <h1 class="mt-2">{{ _('Welcome to PawPal') }}, {{ current_user.username }}!</h1>
+        <p class="text-muted" style="font-size:1.05rem;max-width:560px;margin:8px auto 24px">{{ _('Add your first pet and PawPal builds a daily care routine, keeps a wellness score, reminds you before vaccines run out, and gives you a shareable pet passport.') }}</p>
+        <a href="{{ url_for('pets.create_pet') }}" class="btn btn-primary btn-lg">+ {{ _('Add your first pet') }}</a>
+        <div class="row g-3 text-start mt-4">
+            {% for icon, t, d in [('☀️','Today checklist','Meals, meds and walks at the right time — with a streak to keep you going.'),
+                                  ('🌟','Wellness score','Five clear factors, plus the next best thing to do.'),
+                                  ('🪪','Pet passport & lost mode','A QR profile for vets and sitters that turns into a LOST poster in one tap.'),
+                                  ('🛟','Safety Center','“Can my dog eat this?” and an emergency symptom checker.')] %}
+            <div class="col-md-6"><div class="card h-100 mb-0"><div class="card-body"><div style="font-size:1.6rem">{{ icon }}</div><div style="font-weight:700">{{ _(t) }}</div><div class="text-muted" style="font-size:.88rem">{{ _(d) }}</div></div></div></div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

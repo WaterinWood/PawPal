@@ -1,0 +1,738 @@
+{% extends "base.html" %}
+{% from "care/_ui.html" import avatar, ring, score_color %}
+{% block title %}{{ pet.name }} · {{ _('Care Hub') }} · PawPal{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile { display: flex; gap: 20px; align-items: center; padding: 22px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); margin-bottom: 18px; position: relative; overflow: hidden; }
+    .profile::after { content: ''; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: {{ pet.accent }}; opacity: .07; }
+    .profile .name { font-family: 'Nunito'; font-weight: 900; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1; }
+    .profile .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .profile .acts { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; position: relative; z-index: 1; }
+    @media (max-width: 767px) { .profile { flex-wrap: wrap; } .profile .acts { margin-left: 0; justify-content: flex-start; } }
+    .tabs { display: flex; gap: 4px; overflow-x: auto; margin-bottom: 18px; padding: 4px; background: var(--soft); border-radius: 14px; width: fit-content; max-width: 100%; }
+    .tabs button { border: 0; background: none; padding: 8px 16px; border-radius: 10px; font-weight: 600; font-size: .92rem; color: var(--ink-2); white-space: nowrap; }
+    .tabs button.active { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+    .pane { display: none; } .pane.active { display: block; animation: fade .2s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } }
+    .part { margin-bottom: 14px; }
+    .part .top { display: flex; justify-content: space-between; font-size: .88rem; font-weight: 600; }
+    .part .track { height: 8px; background: var(--soft); border-radius: 8px; overflow: hidden; margin: 5px 0 3px; }
+    .part .track span { display: block; height: 100%; border-radius: 8px; }
+    .part .note { font-size: .78rem; color: var(--muted); }
+    .week { display: flex; gap: 6px; align-items: flex-end; height: 70px; }
+    .week .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .week .b { width: 100%; max-width: 26px; border-radius: 6px 6px 3px 3px; background: var(--brand); min-height: 4px; }
+    .week .b.low { background: #f1c27d; } .week .b.zero { background: var(--line); }
+    .week .dl { font-size: .68rem; color: var(--muted); font-weight: 600; }
+    .row-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .row-item:last-child { border-bottom: 0; }
+    .row-item .ic { width: 38px; height: 38px; border-radius: 12px; background: var(--soft); display: grid; place-items: center; font-size: 1.1rem; flex: none; }
+    .row-item .t { font-weight: 600; }
+    .row-item .s { font-size: .8rem; color: var(--muted); }
+    .row-item form { margin: 0; }
+    .inactive { opacity: .55; }
+    .add-box { background: var(--soft); border-radius: 14px; padding: 14px; margin-top: 12px; }
+    .add-box summary { font-weight: 700; cursor: pointer; list-style: none; color: var(--brand-ink); }
+    .add-box summary::-webkit-details-marker { display: none; }
+    .add-box[open] summary { margin-bottom: 12px; }
+    .allergy { border-left: 4px solid #f59e0b; }
+    .allergy.severe { border-left-color: #dc2626; }
+    .chart-wrap svg { width: 100%; height: auto; display: block; }
+    .copyrow { display: flex; gap: 6px; }
+    .copyrow input { font-size: .82rem; background: var(--soft); }
+    .lost-card { border: 2px solid #fca5a5; background: #fff7f7; }
+    .lost-card.on { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+    .heat { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .heat .cell { aspect-ratio: 1; border-radius: 9px; display: grid; place-items: center; font-size: .7rem; font-weight: 700; color: rgba(28,37,48,.55); position: relative; }
+    .heat .good { background: #bbe5d4; } .heat .partial { background: #dbe7f3; } .heat .meh { background: #fde68a; } .heat .bad { background: #fca5a5; } .heat .empty { background: var(--soft); color: var(--faint); }
+    .heat .today { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .legend { display: flex; gap: 12px; font-size: .75rem; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
+    .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; vertical-align: -2px; margin-right: 4px; }
+    .kcal { font-family: 'Nunito'; font-weight: 900; font-size: 3rem; line-height: 1; color: var(--brand-ink); }
+    .refill { display: inline-flex; gap: 4px; align-items: center; }
+    .refill input { width: 72px; padding: .25rem .5rem; font-size: .8rem; border-radius: 8px; }
+    .scan-card { background: linear-gradient(160deg, #ffffff, #f2faf8); border-color: #c4e5df; }
+    .scan-img { width: 96px; height: 96px; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); }
+    .flag { display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; margin-bottom: 8px; font-size: .88rem; }
+    .flag.w { background: #fee2e2; color: #7f1d1d; } .flag.i { background: var(--sun-soft); color: #713f12; } .flag.g { background: #e8f6ee; color: #14532d; }
+    .ing { display: inline-block; padding: 3px 9px; border-radius: 999px; background: var(--soft); font-size: .76rem; margin: 0 4px 4px 0; }
+    .ing.bad { background: #fecaca; color: #7f1d1d; font-weight: 700; }
+    .qr { width: 140px; height: 140px; border-radius: 12px; border: 1px solid var(--line); background: #fff; padding: 4px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="mb-2"><a href="{{ url_for('pets.dashboard') }}" class="text-muted" style="font-size:.88rem">← {{ _('All pets') }}</a></div>
+
+<section class="profile">
+    {{ avatar(pet, 92) }}
+    <div style="position:relative;z-index:1">
+        <div class="name">{{ pet.name }} {% if pet.lost_mode %}<span class="chip chip-bad" style="font-size:.8rem;vertical-align:middle">LOST</span>{% endif %}</div>
+        <div class="text-muted mt-1">{{ pet.breed or '' }} {{ _(pet.species) }}{% if pet.sex %} · {{ _(pet.sex) }}{% endif %}{% if pet.neutered %} · {{ _('neutered') if pet.sex == 'Male' else _('spayed') if pet.sex == 'Female' else _('desexed') }}{% endif %}</div>
+        <div class="chips">
+            {% if pet.age_label %}<span class="chip">🎂 {{ pet.age_label }}</span>{% endif %}
+            {% if human_age %}<span class="chip chip-brand" title="Approximate — based on species{{ ' and size' if pet.species == 'Dog' }}">≈ {{ human_age }} {{ _('in human years') }}</span>{% endif %}
+            {% if stage %}<span class="chip {{ 'chip-sun' if stage == 'Senior' else '' }}">{{ _(stage) }}</span>{% endif %}
+            {% if pet.weight %}<span class="chip">⚖️ {{ pet.weight|round(2) }} kg</span>{% endif %}
+            {% for a in allergies %}<span class="chip chip-accent">⚠️ {{ a.allergen_name }}</span>{% endfor %}
+        </div>
+    </div>
+    <div class="acts">
+        <a href="{{ url_for('pets.edit_pet', pet_id=pet.id) }}" class="btn btn-sm btn-secondary">✏️ {{ _('Edit') }}</a>
+        <a href="{{ url_for('care.passport', token=pet.share_token) }}" target="_blank" class="btn btn-sm btn-secondary">🪪 {{ _('Passport') }}</a>
+        <a href="{{ url_for('care.ask_page', pet=pet.id) }}" class="btn btn-sm btn-secondary">✨ {{ _('Ask about') }} {{ pet.name }}</a>
+        <a href="{{ url_for('care.vet_report', pet_id=pet.id) }}" target="_blank" class="btn btn-sm btn-secondary">🖨️ {{ _('Vet report') }}</a>
+        <a href="{{ url_for('activity.log_activity', pet_id=pet.id) }}" class="btn btn-sm btn-primary">+ {{ _('Log activity') }}</a>
+    </div>
+</section>
+
+<div class="tabs" role="tablist">
+    {% for key, label in [('overview','🌟 Overview'),('checkins','🩺 Check-ins'),('routine','🍽️ Routine & meds'),('health','💉 Vaccines & allergies'),('weight','⚖️ Weight'),('nutrition','🥣 Nutrition'),('passport','🪪 Passport & sitter')] %}
+    <button type="button" data-tab="{{ key }}" class="{{ 'active' if tab == key }}">{{ _(label) }}</button>
+    {% endfor %}
+</div>
+
+{# ================================================================ OVERVIEW #}
+<div class="pane {{ 'active' if tab == 'overview' }}" id="pane-overview">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        {{ ring(well.score, 104, 10, color=score_color(well.score), inner='<div style="font-family:Nunito;font-weight:900;font-size:1.9rem;line-height:1">' ~ well.score ~ '</div>', sub=_('of 100')) }}
+                        <div>
+                            <div class="eyebrow">{{ _('Wellness score') }}</div>
+                            <div style="font-family:Nunito;font-weight:900;font-size:1.45rem">{{ well.mood }} {{ _(well.grade) }}</div>
+                            <div class="text-muted" style="font-size:.82rem">{{ _('Built from five things you control. No magic, no guesswork.') }}</div>
+                        </div>
+                    </div>
+                    {% for p in well.parts %}
+                    {% if p.get('applicable', true) %}
+                    {% set pc = (100 * p.score / p.max)|round|int %}
+                    <div class="part">
+                        <div class="top"><span>{{ _(p.label) }}</span><span class="text-muted">{{ p.score }}/{{ p.max }}</span></div>
+                        <div class="track"><span style="width:{{ pc }}%;background:{{ '#15803d' if pc >= 80 else '#d97706' if pc >= 45 else '#dc2626' }}"></span></div>
+                        <div class="note">{{ _(p.note) }}</div>
+                    </div>
+                    {% else %}
+                    <div class="part"><div class="top"><span>{{ _(p.label) }}</span><span class="text-muted">{{ _('not scored') }}</span></div><div class="note">{{ _(p.note) }}</div></div>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center"><h5>✨ {{ _('Next best actions') }}</h5></div>
+                <div class="card-body py-2">
+                    {% for a in well.actions %}
+                    <div class="row-item">
+                        <div class="ic">{{ a[0] }}</div>
+                        <div class="flex-grow-1"><div class="t">{{ _(a[1]) }}</div><div class="s">{{ _(a[2]) }}</div></div>
+                        {% set target = {'health':'health','weight':'weight','passport':'passport','today':'routine','routine':'routine','checkin':'checkins'}.get(a[3]) %}
+                        {% if target %}<button class="btn btn-sm btn-info" data-goto="{{ target }}">{{ _('Do it') }}</button>
+                        {% elif a[3] == 'activity' %}<a class="btn btn-sm btn-info" href="{{ url_for('activity.log_activity', pet_id=pet.id) }}">{{ _('Log') }}</a>
+                        {% elif a[3] == 'appointments' %}<a class="btn btn-sm btn-info" href="{{ url_for('appointments.add_appointment', pet_id=pet.id) }}">{{ _('Book') }}</a>{% endif %}
+                    </div>
+                    {% else %}
+                    <div class="empty"><div class="big">🌟</div>{{ pet.name }}: {{ _('in great shape. Keep doing what you\'re doing.') }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header"><h5>📈 {{ _('Routine, last 7 days') }}</h5></div>
+                        <div class="card-body">
+                            <div class="week">
+                                {% for d, pc in well.history %}
+                                <div class="col" title="{{ d.strftime('%a %d %b') }}: {{ (pc ~ '%') if pc is not none else '—' }}">
+                                    {% if pc is none %}<div class="b zero" style="height:6%;opacity:.4"></div>
+                                    {% else %}<div class="b {{ 'zero' if pc == 0 else 'low' if pc < 80 }}" style="height:{{ [pc, 6]|max }}%"></div>{% endif %}
+                                    <div class="dl">{{ 'Today' if d == today else d.strftime('%a')[:2] }}</div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <div class="text-muted mt-2" style="font-size:.8rem">{{ _('Today: %(done)s/%(total)s done', done=plan.done, total=plan.total) }} · <a href="{{ url_for('care.today') }}">{{ _('open Today') }}</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header"><h5>🧭 {{ _(stage) if stage else _('Life stage') }} · {{ _('tips') }}</h5></div>
+                        <div class="card-body" style="font-size:.88rem">
+                            {% for t in stage_tips %}<div class="d-flex gap-2 mb-2"><span>•</span><span>{{ _(t) }}</span></div>
+                            {% else %}<div class="text-muted">{{ _("Add a birthdate in the Passport tab to get advice for %(name)s's life stage.", name=pet.name) }}</div>{% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-1">
+                <a class="btn btn-sm btn-secondary" href="{{ url_for('health.pet_health', pet_id=pet.id) }}">{{ _('📋 Health records') }}</a>
+                <a class="btn btn-sm btn-secondary" href="{{ url_for('appointments.pet_appointments', pet_id=pet.id) }}">{{ _('📅 Appointments') }}</a>
+                <a class="btn btn-sm btn-secondary" href="{{ url_for('activity.pet_activities', pet_id=pet.id) }}">{{ _('🏃 Activities') }}</a>
+                <a class="btn btn-sm btn-secondary" href="{{ url_for('diet.pet_diet', pet_id=pet.id) }}">{{ _('🥗 Diet log') }}</a>
+                <a class="btn btn-sm btn-secondary" href="{{ url_for('health_monitor.pet_health_monitor', pet_id=pet.id) }}">{{ _('🩺 Health monitor') }}</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ================================================================ CHECK-INS #}
+<div class="pane {{ 'active' if tab == 'checkins' }}" id="pane-checkins">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            {% for al in alerts %}
+            <div class="alert {{ 'alert-danger' if al.level == 'urgent' else 'alert-warning' }} d-flex gap-2"><span style="font-size:1.2rem">{{ al.icon }}</span><div><strong>{{ _(al.title) }}</strong><div style="font-size:.88rem">{{ _(al.detail) }}</div></div></div>
+            {% endfor %}
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5>🩺 {{ _('Last 4 weeks') }}</h5>
+                    <span class="chip {{ 'chip-brand' if checkin_streak }}">{{ '🔥 ' ~ checkin_streak ~ '-day check-in streak' if checkin_streak else 'No streak yet' }}</span>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex mb-1" style="font-size:.68rem;color:var(--faint);font-weight:700">{% for d, c in grid[:7] %}<div style="flex:1;text-align:center">{{ d.strftime('%a')[:2] }}</div>{% endfor %}</div>
+                    <div class="heat">
+                        {% for d, c in grid %}
+                        <div class="cell {{ tone(c) }} {{ 'today' if d == today }}"
+                             title="{{ d.strftime('%a %d %b') }}{% if c %} — {{ _('Appetite') }}: {{ _(APPETITE[c.appetite][1]) if c.appetite else '?' }}, {{ _('Energy') }}: {{ _(ENERGY[c.energy][1]) if c.energy else '?' }}, {{ _('Poop') }}: {{ _(STOOL[c.stool][1]) if c.stool else '?' }}{{ ', ' ~ _('Vomited') if c.vomited }}{{ ' · ' ~ c.note if c.note }}{% else %} — {{ _('No check-in') }}{% endif %}">{{ d.day }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="legend"><span><i style="background:#bbe5d4"></i>{{ _('All normal') }}</span><span><i style="background:#fde68a"></i>{{ _('One thing off') }}</span><span><i style="background:#fca5a5"></i>{{ _('Several things off') }}</span><span><i style="background:#dbe7f3"></i>{{ _('Partly filled in') }}</span><span><i style="background:var(--soft)"></i>{{ _('No check-in') }}</span></div>
+                    <div class="text-muted mt-3" style="font-size:.82rem">{{ _('Check in from the') }} <a href="{{ url_for('care.today') }}">{{ _('Today') }}</a> {{ _('page in three taps. Alerts only appear when something repeats, so one odd day — or one mis-tap — won\'t raise a false alarm.') }}</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h5>✍️ {{ _('Add or fix a day') }}</h5></div>
+                <div class="card-body">
+                    <form method="post" action="{{ url_for('care.checkin', pet_id=pet.id) }}" class="row g-2">
+                        <div class="col-md-3 col-6"><label class="form-label">{{ _('Date') }}</label><input type="date" class="form-control" name="date" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}"></div>
+                        <div class="col-md-3 col-6"><label class="form-label">{{ _('Appetite') }}</label><select class="form-select" name="appetite"><option value="">—</option>{% for v,(e,l) in APPETITE.items() %}<option value="{{ v }}" {{ 'selected' if checkin and checkin.appetite == v }}>{{ e }} {{ l }}</option>{% endfor %}</select></div>
+                        <div class="col-md-3 col-6"><label class="form-label">{{ _('Energy') }}</label><select class="form-select" name="energy"><option value="">—</option>{% for v,(e,l) in ENERGY.items() %}<option value="{{ v }}" {{ 'selected' if checkin and checkin.energy == v }}>{{ e }} {{ l }}</option>{% endfor %}</select></div>
+                        <div class="col-md-3 col-6"><label class="form-label">{{ _('Poop') }}</label><select class="form-select" name="stool"><option value="">—</option>{% for v,(e,l) in STOOL.items() %}<option value="{{ v }}" {{ 'selected' if checkin and checkin.stool == v }}>{{ e }} {{ l }}</option>{% endfor %}</select></div>
+                        <div class="col-md-9"><label class="form-label">{{ _('Note (optional)') }}</label><input class="form-control" name="note" maxlength="300" placeholder="{{ _('e.g. scratching left ear, ate grass') }}" value="{{ checkin.note if checkin and checkin.note else '' }}"></div>
+                        <div class="col-md-3 d-flex align-items-end"><label class="d-flex gap-2 align-items-center mb-2"><input type="hidden" name="vomited" value="0"><input type="checkbox" name="vomited" value="1" {{ 'checked' if checkin and checkin.vomited }}> {{ _('🤢 Vomited') }}</label></div>
+                        <div class="col-12"><button class="btn btn-primary">{{ _('Save check-in') }}</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card" style="background:linear-gradient(160deg,#134e4a,#0f766e);color:#fff;border:0">
+                <div class="card-body">
+                    <div style="font-family:Nunito;font-weight:900;font-size:1.2rem">🖨️ {{ _('Vet visit report') }}</div>
+                    <div style="opacity:.88;font-size:.88rem" class="mb-3">{{ _('One printable page with the last 30 days of check-ins, weight trend, meds, allergies, vaccines and your questions. Hand it over or show it on your phone — vets love this.') }}</div>
+                    <a class="btn btn-warning" target="_blank" href="{{ url_for('care.vet_report', pet_id=pet.id) }}">{{ _('Open report') }}</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h5>📝 {{ _('Questions for the vet') }}</h5></div>
+                <div class="card-body py-2">
+                    <form method="post" action="{{ url_for('care.add_question', pet_id=pet.id) }}" class="d-flex gap-2 my-2">
+                        <input class="form-control" name="text" maxlength="300" placeholder="{{ _('e.g. Is her weight loss from the thyroid meds?') }}" required>
+                        <button class="btn btn-primary">{{ _('Add') }}</button>
+                    </form>
+                    {% for q in questions %}
+                    <div class="row-item {{ 'inactive' if q.is_done }}">
+                        <form method="post" action="{{ url_for('care.toggle_question', pet_id=pet.id, qid=q.id) }}"><button class="btn btn-sm {{ 'btn-primary' if q.is_done else 'btn-secondary' }}" title="{{ _('Mark asked') }}">{{ '✓' if q.is_done else '○' }}</button></form>
+                        <div class="flex-grow-1"><div class="t" style="font-weight:500;{{ 'text-decoration:line-through' if q.is_done }}">{{ q.text }}</div>{% if q.answer %}<div class="s">↳ {{ q.answer }}</div>{% endif %}</div>
+                        <form method="post" action="{{ url_for('care.delete_item', pet_id=pet.id, kind='question', item_id=q.id) }}"><button class="btn btn-sm btn-ghost">✕</button></form>
+                    </div>
+                    {% else %}
+                    <div class="empty" style="padding:14px">{{ _('Jot questions down as you think of them — they\'ll be printed on the vet report.') }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ================================================================ ROUTINE #}
+<div class="pane {{ 'active' if tab == 'routine' }}" id="pane-routine">
+    <div class="alert alert-info">{{ _('Everything here becomes a checkbox on') }} <a href="{{ url_for('care.today') }}"><strong>{{ _('Today') }}</strong></a> {{ _('at the right time of day — for you and for your sitter.') }}</div>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header"><h5>🍽️ {{ _('Meal plan') }}</h5></div>
+                <div class="card-body py-2">
+                    {% for f in feedings %}
+                    <div class="row-item">
+                        <div class="ic">🍽️</div>
+                        <div class="flex-grow-1">
+                            <div class="t">{{ f.amount }} {{ f.food_name }} {% if f.food_type %}<span class="chip ms-1">{{ f.food_type }}</span>{% endif %}</div>
+                            <div class="s">{{ [f.time_1, f.time_2, f.time_3]|select|join(' · ') or 'Any time' }}{% if f.dietary_restrictions %} · {{ f.dietary_restrictions }}{% endif %}</div>
+                        </div>
+                        <form method="post" action="{{ url_for('care.delete_item', pet_id=pet.id, kind='feeding', item_id=f.id) }}" onsubmit="return confirm({{ _('Remove this meal plan?')|tojson|forceescape }})"><button class="btn btn-sm btn-ghost" title="{{ _('Remove') }}">✕</button></form>
+                    </div>
+                    {% else %}
+                    <div class="empty"><div class="big">🥣</div>{{ _('No meals planned yet.') }}</div>
+                    {% endfor %}
+                    <button type="button" class="btn btn-sm btn-info mt-2" data-goto="nutrition">{{ _('📸 Scan a food label or diet sheet instead') }}</button>
+                    <details class="add-box" {{ 'open' if not feedings }}>
+                        <summary>+ {{ _('Add a meal plan') }}</summary>
+                        <form method="post" action="{{ url_for('care.add_feeding', pet_id=pet.id) }}" class="row g-2">
+                            <div class="col-7"><label class="form-label">{{ _('Food') }}</label><input class="form-control" name="food_name" placeholder="{{ _('e.g. Royal Canin Adult') }}" required></div>
+                            <div class="col-5"><label class="form-label">{{ _('Amount per meal') }}</label><input class="form-control" name="amount" placeholder="{{ _('e.g. 90g') }}" required></div>
+                            <div class="col-4"><label class="form-label">{{ _('Meal 1') }}</label><input type="time" class="form-control" name="time_1" value="08:00"></div>
+                            <div class="col-4"><label class="form-label">{{ _('Meal 2') }}</label><input type="time" class="form-control" name="time_2" value="18:00"></div>
+                            <div class="col-4"><label class="form-label">{{ _('Meal 3') }}</label><input type="time" class="form-control" name="time_3"></div>
+                            <div class="col-6"><label class="form-label">{{ _('Type') }}</label><select class="form-select" name="food_type"><option value="Dry">{{ _('Dry') }}</option><option value="Wet">{{ _('Wet') }}</option><option value="Raw">{{ _('Raw') }}</option><option value="Fresh/cooked">{{ _('Fresh/cooked') }}</option><option value="Pellets">{{ _('Pellets') }}</option><option value="Other">{{ _('Other') }}</option></select></div>
+                            <div class="col-6"><label class="form-label">{{ _('Notes for feeder') }}</label><input class="form-control" name="dietary_restrictions" placeholder="{{ _('e.g. no chicken treats') }}"></div>
+                            <div class="col-12"><button class="btn btn-primary w-100">{{ _('Save meal plan') }}</button></div>
+                        </form>
+                    </details>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header"><h5>💊 {{ _('Medications & preventatives') }}</h5></div>
+                <div class="card-body py-2">
+                    {% for m in meds %}
+                    {% set live = m.is_active and (not m.end_date or m.end_date >= today) %}
+                    <div class="row-item {{ 'inactive' if not live }}">
+                        <div class="ic">💊</div>
+                        <div class="flex-grow-1">
+                            <div class="t">{{ m.name }} <span class="text-muted" style="font-weight:500">{{ m.dosage }}</span></div>
+                            <div class="s">{{ m.frequency }}{% if m.reason %} · {{ m.reason }}{% endif %}{% if m.stopped_on %} · {{ _('stopped %(date)s', date=m.stopped_on.strftime('%d %b')) }}{% endif %}{% if m.end_date %} · {{ _('until %(date)s', date=m.end_date.strftime('%d %b')) if live else _('course ended %(date)s', date=m.end_date.strftime('%d %b')) if not m.stopped_on else _('planned until %(date)s', date=m.end_date.strftime('%d %b')) }}{% endif %}</div>
+                            {% set rs = refill(m) if live else none %}
+                            {% if rs %}
+                            <div class="mt-1"><span class="chip {{ 'chip-bad' if rs.level == 'urgent' else 'chip-sun' if rs.level == 'soon' else 'chip-brand' }}">📦 {{ _('%(n)s doses left', n=rs.remaining) }}{% if rs.covers_course %} · {{ _('enough for the course') }}{% elif rs.runs_out %} · {{ _('runs out %(date)s', date=rs.runs_out.strftime('%d %b')) }}{% endif %}</span></div>
+                            {% endif %}
+                            {% if live %}
+                            <form method="post" action="{{ url_for('care.med_supply', pet_id=pet.id, med_id=m.id) }}" class="refill mt-1">
+                                {% if rs %}<input class="form-control" type="number" name="add" min="1" step="1" placeholder="{{ _('+ doses') }}"><button class="btn btn-sm btn-secondary">{{ _('Refilled') }}</button>
+                                {% else %}<input class="form-control" type="number" name="have" min="0" step="1" placeholder="{{ _('doses on hand') }}"><button class="btn btn-sm btn-secondary" title="{{ _('Count the doses you have (one dose = what you give each time) and we\'ll warn you before they run out') }}">{{ _('Track supply') }}</button>{% endif %}
+                            </form>
+                            {% endif %}
+                        </div>
+                        <form method="post" action="{{ url_for('care.stop_medication', pet_id=pet.id, med_id=m.id) }}"><button class="btn btn-sm btn-secondary">{{ 'Stop' if live else 'Resume' }}</button></form>
+                        <form method="post" action="{{ url_for('care.delete_item', pet_id=pet.id, kind='medication', item_id=m.id) }}" onsubmit="return confirm({{ _('Delete this medication?')|tojson|forceescape }})"><button class="btn btn-sm btn-ghost" title="{{ _('Delete') }}">✕</button></form>
+                    </div>
+                    {% else %}
+                    <div class="empty"><div class="big">💊</div>{{ _('No medications. Add flea, tick & worming preventatives here too.') }}</div>
+                    {% endfor %}
+                    <details class="add-box">
+                        <summary>+ {{ _('Add medication or preventative') }}</summary>
+                        <form method="post" action="{{ url_for('care.add_medication', pet_id=pet.id) }}" class="row g-2">
+                            <div class="col-7"><label class="form-label">{{ _('Name') }}</label><input class="form-control" name="name" placeholder="{{ _('e.g. NexGard, Apoquel') }}" required></div>
+                            <div class="col-5"><label class="form-label">{{ _('Dose') }}</label><input class="form-control" name="dosage" placeholder="{{ _('e.g. 1 tablet') }}" required></div>
+                            <div class="col-6"><label class="form-label">{{ _('How often') }}</label>
+                                <select class="form-select" name="frequency"><option value="Once daily">{{ _('Once daily') }}</option><option value="Twice daily">{{ _('Twice daily') }}</option><option value="Three times daily">{{ _('Three times daily') }}</option><option value="Every other day">{{ _('Every other day') }}</option><option value="Weekly">{{ _('Weekly') }}</option><option value="Monthly">{{ _('Monthly') }}</option><option value="As needed">{{ _('As needed') }}</option></select></div>
+                            <div class="col-6"><label class="form-label">{{ _('For') }}</label><input class="form-control" name="reason" placeholder="{{ _('e.g. arthritis') }}"></div>
+                            <div class="col-6"><label class="form-label">{{ _('Start') }}</label><input type="date" class="form-control" name="start_date" value="{{ today.isoformat() }}"></div>
+                            <div class="col-6"><label class="form-label">{{ _('End (optional)') }}</label><input type="date" class="form-control" name="end_date"></div>
+                            <div class="col-12"><button class="btn btn-primary w-100">{{ _('Save medication') }}</button></div>
+                        </form>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ================================================================ HEALTH #}
+<div class="pane {{ 'active' if tab == 'health' }}" id="pane-health">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-header"><h5>💉 {{ _('Vaccinations') }}</h5></div>
+                <div class="card-body py-2">
+                    {% set seen = [] %}
+                    {% for v in vaccs %}
+                    {% set key = v.vaccine_name|lower %}
+                    {% set superseded = key in seen %}
+                    {% if not superseded %}{% set _ignored = seen.append(key) %}{% endif %}
+                    <div class="row-item {{ 'inactive' if superseded }}">
+                        <div class="ic">💉</div>
+                        <div class="flex-grow-1">
+                            <div class="t">{{ v.vaccine_name }} {% if v.vaccine_type %}<span class="chip ms-1">{{ v.vaccine_type }}</span>{% endif %}</div>
+                            <div class="s">{{ _('Given %(date)s', date=v.administered_date.strftime('%d %b %Y')) }}{% if v.clinic_name %} · {{ v.clinic_name }}{% endif %}</div>
+                        </div>
+                        {% if superseded %}<span class="chip">{{ _('Superseded') }}</span>
+                        {% elif v.next_booster_date %}
+                            {% set days = (v.next_booster_date - today).days %}
+                            {% if days < 0 %}<span class="chip chip-bad">{{ _('Overdue %(n)sd', n=-days) }}</span>
+                            {% elif days <= 30 %}<span class="chip chip-sun">{{ _('Due in %(n)sd', n=days) }}</span>
+                            {% else %}<span class="chip chip-brand">{{ _('Next %(date)s', date=v.next_booster_date.strftime('%b %Y')) }}</span>{% endif %}
+                        {% endif %}
+                        <form method="post" action="{{ url_for('care.delete_item', pet_id=pet.id, kind='vaccination', item_id=v.id) }}" onsubmit="return confirm({{ _('Delete this record?')|tojson|forceescape }})"><button class="btn btn-sm btn-ghost">✕</button></form>
+                    </div>
+                    {% else %}
+                    <div class="empty"><div class="big">💉</div>{{ _('No vaccinations recorded. Add the last ones from your vet card.') }}</div>
+                    {% endfor %}
+                    <details class="add-box" {{ 'open' if not vaccs }}>
+                        <summary>+ {{ _('Record a vaccination') }}</summary>
+                        <form method="post" action="{{ url_for('care.add_vaccination', pet_id=pet.id) }}" class="row g-2">
+                            <div class="col-md-6"><label class="form-label">{{ _('Vaccine') }}</label>
+                                <input class="form-control" name="vaccine_name" list="vaccList" required placeholder="{{ _('Pick or type') }}">
+                                <datalist id="vaccList">
+                                    {% if pet.species == 'Cat' %}<option>FVRCP</option><option value="Rabies">{{ _('Rabies') }}</option><option>FeLV</option>
+                                    {% elif pet.species == 'Rabbit' %}<option>RHDV2</option><option value="Myxomatosis">{{ _('Myxomatosis') }}</option>
+                                    {% else %}<option>DHPP</option><option value="Rabies">{{ _('Rabies') }}</option><option value="Leptospirosis">{{ _('Leptospirosis') }}</option><option value="Bordetella (kennel cough)">{{ _('Bordetella (kennel cough)') }}</option><option value="Canine influenza">{{ _('Canine influenza') }}</option>{% endif %}
+                                </datalist></div>
+                            <div class="col-md-6"><label class="form-label">{{ _('Type') }}</label><select class="form-select" name="vaccine_type"><option value="Core">{{ _('Core') }}</option><option value="Non-core">{{ _('Non-core') }}</option></select></div>
+                            <div class="col-md-6"><label class="form-label">{{ _('Date given') }}</label><input type="date" class="form-control" name="administered_date" value="{{ today.isoformat() }}" required></div>
+                            <div class="col-md-6"><label class="form-label">{{ _('Next booster') }}</label>
+                                <select class="form-select" name="interval"><option value="365">{{ _('In 1 year') }}</option><option value="1095">{{ _('In 3 years') }}</option><option value="28">{{ _('In 4 weeks (puppy/kitten course)') }}</option><option value="182">{{ _('In 6 months') }}</option><option value="">{{ _('No booster') }}</option></select></div>
+                            <div class="col-12"><label class="form-label">{{ _('Clinic') }}</label><input class="form-control" name="clinic_name" value="{{ pet.vet_clinic or '' }}"></div>
+                            <div class="col-12"><button class="btn btn-primary w-100">{{ _('Save vaccination') }}</button></div>
+                        </form>
+                    </details>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header"><h5>⚠️ {{ _('Allergies & sensitivities') }}</h5></div>
+                <div class="card-body">
+                    {% for a in allergies %}
+                    <div class="card allergy {{ 'severe' if (a.severity or '')|lower == 'severe' }} mb-2" style="box-shadow:none">
+                        <div class="card-body py-2 px-3 d-flex align-items-center gap-2">
+                            <div class="flex-grow-1">
+                                <div class="t" style="font-weight:700">{{ a.allergen_name }} <span class="chip ms-1">{{ a.allergen_type }}</span> <span class="chip {{ 'chip-bad' if (a.severity or '')|lower == 'severe' else 'chip-sun' }}">{{ a.severity }}</span></div>
+                                {% if a.symptoms %}<div class="text-muted" style="font-size:.82rem">{{ a.symptoms }}</div>{% endif %}
+                            </div>
+                            <form method="post" action="{{ url_for('care.delete_item', pet_id=pet.id, kind='allergy', item_id=a.id) }}" onsubmit="return confirm({{ _('Remove allergy?')|tojson|forceescape }})"><button class="btn btn-sm btn-ghost">✕</button></form>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="empty" style="padding:14px"><div class="big">🌿</div>{{ _('No known allergies.') }}</div>
+                    {% endfor %}
+                    <details class="add-box">
+                        <summary>+ {{ _('Add allergy') }}</summary>
+                        <form method="post" action="{{ url_for('care.add_allergy', pet_id=pet.id) }}" class="row g-2">
+                            <div class="col-12"><label class="form-label">{{ _('Allergic to') }}</label><input class="form-control" name="allergen_name" placeholder="{{ _('e.g. Chicken, Penicillin, Grass pollen') }}" required></div>
+                            <div class="col-6"><label class="form-label">{{ _('Type') }}</label><select class="form-select" name="allergen_type"><option value="Food">{{ _('Food') }}</option><option value="Medication">{{ _('Medication') }}</option><option value="Environmental">{{ _('Environmental') }}</option><option value="Other">{{ _('Other') }}</option></select></div>
+                            <div class="col-6"><label class="form-label">{{ _('Severity') }}</label><select class="form-select" name="severity"><option value="Mild">{{ _('Mild') }}</option><option value="Moderate">{{ _('Moderate') }}</option><option value="Severe">{{ _('Severe') }}</option></select></div>
+                            <div class="col-12"><label class="form-label">{{ _('Reaction') }}</label><input class="form-control" name="symptoms" placeholder="{{ _('e.g. itchy ears, vomiting') }}"></div>
+                            <div class="col-12"><button class="btn btn-primary w-100">{{ _('Save allergy') }}</button></div>
+                        </form>
+                    </details>
+                    <div class="text-muted mt-3" style="font-size:.8rem">{{ _('Allergies are shown in red at the top of the passport and sitter page.') }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ================================================================ WEIGHT #}
+<div class="pane {{ 'active' if tab == 'weight' }}" id="pane-weight">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5>⚖️ {{ _('Weight trend') }}</h5>
+                    {% if trend %}
+                    <span class="chip {{ 'chip-bad' if trend.pct|abs >= 10 else 'chip-sun' if trend.pct|abs >= 5 else 'chip-brand' }}">{{ '%+g'|format(trend.change) }} kg ({{ '%+g'|format(trend.pct) }}%) · {{ _('%(n)s days', n=trend.days) }}</span>
+                    {% endif %}
+                </div>
+                <div class="card-body chart-wrap">
+                    {% if chart %}
+                    <svg viewBox="0 0 {{ chart.width }} {{ chart.height }}" role="img" aria-label="{{ _('Weight chart') }}">
+                        <defs><linearGradient id="wg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{{ pet.accent }}" stop-opacity=".22"/><stop offset="1" stop-color="{{ pet.accent }}" stop-opacity="0"/></linearGradient></defs>
+                        <line x1="{{ chart.pad }}" x2="{{ chart.width - chart.pad }}" y1="{{ chart.height - chart.pad }}" y2="{{ chart.height - chart.pad }}" stroke="#ebe5da"/>
+                        <text x="4" y="{{ chart.pad + 4 }}" font-size="10" fill="#9aa1ab">{{ chart.hi }}</text>
+                        <text x="4" y="{{ chart.height - chart.pad }}" font-size="10" fill="#9aa1ab">{{ chart.lo }}</text>
+                        <polygon points="{{ chart.area }}" fill="url(#wg)"/>
+                        <polyline points="{{ chart.points }}" fill="none" stroke="{{ pet.accent }}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+                        {% for l in chart.labels %}
+                        <circle cx="{{ l.x }}" cy="{{ l.y }}" r="4.5" fill="#fff" stroke="{{ pet.accent }}" stroke-width="2.5"><title>{{ l.d }}: {{ l.w }} kg</title></circle>
+                        <text x="{{ l.x }}" y="{{ l.y - 10 }}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#3b4654">{{ l.w }}</text>
+                        <text x="{{ l.x }}" y="{{ chart.height - 8 }}" font-size="9.5" text-anchor="middle" fill="#9aa1ab">{{ l.d }}</text>
+                        {% endfor %}
+                    </svg>
+                    {% if trend and trend.pct|abs >= 10 %}
+                    <div class="alert alert-warning mt-3 mb-0">📉 {{ _("%(name)s's weight changed %(pct)s%% in %(days)s days. Unplanned changes over ~10%% are worth mentioning to your vet.", name=pet.name, pct='%+g'|format(trend.pct), days=trend.days) }}{% if pet.species == 'Cat' and trend.pct < 0 %} {{ _('In senior cats, weight loss can be an early sign of thyroid, kidney or dental problems.') }}{% endif %}</div>
+                    {% endif %}
+                    {% else %}
+                    <div class="empty"><div class="big">📈</div>{{ _('Log at least two weigh-ins to see a trend. Monthly is ideal.') }}</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header"><h5>+ {{ _('Log a weigh-in') }}</h5></div>
+                <div class="card-body">
+                    <form method="post" action="{{ url_for('care.add_weight', pet_id=pet.id) }}" class="row g-2">
+                        <div class="col-6"><label class="form-label">{{ _('Weight (kg)') }}</label><input type="number" step="0.01" min="0" class="form-control" name="weight_kg" value="{{ pet.weight or '' }}" required></div>
+                        <div class="col-6"><label class="form-label">{{ _('Date') }}</label><input type="date" class="form-control" name="logged_on" value="{{ today.isoformat() }}"></div>
+                        <div class="col-12"><button class="btn btn-primary w-100">{{ _('Save') }}</button></div>
+                    </form>
+                    <div class="text-muted mt-2" style="font-size:.78rem">{{ _('Tip: weigh yourself, then yourself holding %(name)s, and subtract.', name=pet.name) }}</div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h5>{{ _('History') }}</h5></div>
+                <div class="card-body py-1">
+                    {% for w in weights %}
+                    <div class="row-item py-2">
+                        <div class="flex-grow-1"><span class="t">{{ w.weight_kg }} kg</span> <span class="s ms-1">{{ w.logged_on.strftime('%d %b %Y') }}</span></div>
+                        <form method="post" action="{{ url_for('care.delete_item', pet_id=pet.id, kind='weight', item_id=w.id) }}"><button class="btn btn-sm btn-ghost">✕</button></form>
+                    </div>
+                    {% else %}<div class="empty" style="padding:12px">{{ _('No weigh-ins yet.') }}</div>{% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ================================================================ NUTRITION #}
+<div class="pane {{ 'active' if tab == 'nutrition' }}" id="pane-nutrition">
+
+    <div class="card scan-card" id="scanCard">
+        <div class="card-body">
+            <div class="d-flex gap-3 align-items-start flex-wrap">
+                <div style="font-size:2.2rem">📸</div>
+                <div class="flex-grow-1" style="min-width:220px">
+                    <div style="font-family:Nunito;font-weight:900;font-size:1.15rem">{{ _('Scan a food label or meal plan') }}</div>
+                    <div class="text-muted" style="font-size:.86rem">{{ _("Snap the back of the bag (calories, ingredients, feeding guide) or a written diet plan. PawPal works out %(name)s's portion per meal and checks it against allergies and toxic ingredients.", name=pet.name) }}</div>
+                </div>
+                {% if ai_ready %}
+                <label class="btn btn-primary mb-0" for="scanInput">📷 {{ _('Take / choose photo') }}</label>
+                <input type="file" id="scanInput" accept="image/*" capture="environment" hidden>
+                {% else %}
+                <a class="btn btn-secondary" href="{{ url_for('care.ask_page', pet=pet.id) }}">{{ _('How to switch on') }}</a>
+                {% endif %}
+            </div>
+            {% if not ai_ready %}<div class="text-muted mt-2" style="font-size:.8rem">{{ _('Needs the AI key (same as Ask PawPal). You can still type the calories in manually below.') }}</div>{% endif %}
+            <div id="scanStatus" class="mt-3" style="display:none"></div>
+            <div id="scanResult" class="mt-3" style="display:none"></div>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header"><h5>🥣 {{ _('Daily calories') }}</h5></div>
+                <div class="card-body">
+                    {% if nutrition %}
+                    <div class="d-flex align-items-end gap-2"><div class="kcal">{{ nutrition.mer }}</div><div class="pb-1" style="font-weight:700">{{ _('kcal / day') }}</div></div>
+                    <div class="text-muted mt-1" style="font-size:.86rem">{{ _('Resting need %(rer)s kcal × %(f)s (%(why)s)', rer=nutrition.rer, f=nutrition.factor, why=_(nutrition.why)) }}{% if nutrition.ideal != nutrition.weight %}{{ _(', calculated at an ideal weight of %(w)s kg', w=nutrition.ideal) }}{% endif %}.</div>
+                    {% if nutrition.goal == 'lose' %}<div class="alert alert-warning mt-3 mb-0 py-2" style="font-size:.86rem">🎯 {{ _('Goal: lose about %(kg)s kg slowly (1–2%% of body weight per week). Weigh every 2 weeks and adjust with your vet.', kg=(nutrition.weight - nutrition.ideal)|round(1)) }}</div>{% endif %}
+                    {% if nutrition.vet_first %}<div class="alert alert-danger mt-3 mb-0 py-2" style="font-size:.86rem">🩺 {{ _('%(name)s is very thin. Please see your vet before increasing food — sudden large meals can be dangerous for an underweight pet, and weight loss often has a medical cause.', name=pet.name) }}</div>
+                    {% elif nutrition.goal == 'gain' %}<div class="alert alert-warning mt-3 mb-0 py-2" style="font-size:.86rem">🎯 {{ _("%(name)s is on the thin side — check with your vet that there's no underlying cause.", name=pet.name) }}</div>{% endif %}
+                    <div class="row g-2 mt-3">
+                        <div class="col-6"><div class="p-3 rounded-4" style="background:var(--soft)"><div class="eyebrow">{{ _('Treat budget') }}</div><div style="font-weight:800;font-size:1.2rem">{{ nutrition.treats }} kcal</div><div class="text-muted" style="font-size:.76rem">{{ _('max 10% of the day') }}</div></div></div>
+                        <div class="col-6"><div class="p-3 rounded-4" style="background:var(--brand-soft)"><div class="eyebrow">{{ _('Per meal') }}</div>
+                            {% if nutrition.portion %}
+                            <div style="font-weight:800;font-size:1.2rem">{% if nutrition.portion.grams_meal %}{{ nutrition.portion.grams_meal }} g{% else %}{{ nutrition.portion.per_meal }} {{ nutrition.portion.unit }}{% endif %}</div>
+                            <div class="text-muted" style="font-size:.76rem">{{ _('%(n)s meals', n=nutrition.portion.meals) }} · {% if nutrition.portion.grams_day %}{{ nutrition.portion.grams_day }} g{% else %}{{ nutrition.portion.per_day }} {{ _(nutrition.portion.unit) }}{% endif %} {{ _('a day') }}</div>
+                            {% else %}<div class="text-muted" style="font-size:.82rem">{{ _('Add your food\'s calories to get grams/cups →') }}</div>{% endif %}
+                        </div></div>
+                    </div>
+                    <div class="text-muted mt-3" style="font-size:.76rem">{{ _('Uses the standard RER = 70 × kg') }}<sup>0.75</sup> {{ _('formula with life-stage factors. Every pet is different — use it as a starting point and adjust by body condition.') }}</div>
+                    {% elif pet.species in ('Rabbit', 'Guinea Pig') %}
+                    <div class="empty"><div class="big">🌾</div>{{ _("Calorie maths isn't meaningful for this species — the diet is mostly unlimited hay plus measured greens and pellets. Ask your vet for a feeding plan.") }}</div>
+                    {% elif pet.species not in ('Dog', 'Cat') %}
+                    <div class="empty"><div class="big">🐾</div>{{ _('Calorie guidance isn\'t available for this species yet — please ask your vet or a specialist about the right diet.') }}</div>
+                    {% else %}
+                    <div class="empty"><div class="big">⚖️</div>{{ _("Add %(name)s's weight (Weight tab) to calculate daily calories.", name=pet.name) }}</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header"><h5>{{ _('Settings') }}</h5></div>
+                <div class="card-body">
+                    <form method="post" action="{{ url_for('care.update_nutrition', pet_id=pet.id) }}" class="row g-3">
+                        <div class="col-md-6"><label class="form-label">{{ _('Activity level') }}</label>
+                            <select class="form-select" name="activity_level">{% for v, l in [('low','Low — couch potato / indoor'),('normal','Normal'),('high','High — very active'),('working','Working / sport dog')] %}{% if v != 'working' or pet.species == 'Dog' %}<option value="{{ v }}" {{ 'selected' if (pet.activity_level or 'normal') == v }}>{{ _(l) }}</option>{% endif %}{% endfor %}</select></div>
+                        <div class="col-md-6"><label class="form-label">{{ _('Desexed') }}</label><select class="form-select" name="neutered"><option value="">—</option><option value="yes" {{ 'selected' if pet.neutered == true }}>{{ _('Yes') }}</option><option value="no" {{ 'selected' if pet.neutered == false }}>{{ _('No') }}</option></select></div>
+                        <div class="col-12"><label class="form-label">{{ _('Body condition score') }} <a href="#" data-bs-toggle="collapse" data-bs-target="#bcsHelp" style="font-weight:500">{{ _('how?') }}</a></label>
+                            <select class="form-select" name="body_condition"><option value="">{{ _('Not sure') }}</option>{% for v, l in BCS.items() %}<option value="{{ v }}" {{ 'selected' if pet.body_condition == v }}>{{ v }} — {{ _(l) }}</option>{% endfor %}</select>
+                            <div class="collapse" id="bcsHelp"><div class="text-muted mt-2" style="font-size:.8rem">{{ _('Ideal (4–5): ribs easy to feel under a thin layer of fat, visible waist from above, tummy tucks up from the side. 6–7: ribs hard to feel, waist barely visible. 8–9: no waist, fat over the back and base of tail.') }}</div></div></div>
+                        <div class="col-7"><label class="form-label">{{ _('Food calories') }}</label><input type="number" step="1" min="0" class="form-control" name="food_kcal" value="{{ pet.food_kcal|int if pet.food_kcal else '' }}" placeholder="{{ _('from the bag, e.g. 380') }}"></div>
+                        <div class="col-5"><label class="form-label">{{ _('per') }}</label><select class="form-select" name="food_unit">{% for u, l in [('cup','cup'),('100g','100 g'),('can','can'),('pouch','pouch')] %}<option value="{{ u }}" {{ 'selected' if pet.food_unit == u }}>{{ _(l) }}</option>{% endfor %}</select></div>
+                        <div class="col-12"><button class="btn btn-primary">{{ _('Update plan') }}</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ================================================================ PASSPORT #}
+<div class="pane {{ 'active' if tab == 'passport' }}" id="pane-passport">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card">
+                <div class="card-header"><h5>🪪 {{ _('Public pet passport') }}</h5></div>
+                <div class="card-body">
+                    <div class="d-flex gap-3 align-items-start">
+                        <img class="qr" src="{{ url_for('care.passport_qr', token=pet.share_token) }}" alt="QR code for {{ pet.name }}'s passport">
+                        <div style="font-size:.86rem">
+                            <p class="mb-2">{{ _('A one-page profile for vets, groomers, boarding and anyone who finds %(name)s. Print the QR on a tag or collar card.', name=pet.name) }}</p>
+                            <p class="text-muted mb-0" style="font-size:.78rem">{{ _('Shows: photo, allergies, meds, feeding, vet & emergency contact, temperament. Never shows your address.') }}</p>
+                        </div>
+                    </div>
+                    {% if 'localhost' in passport_url or '127.0.0.1' in passport_url %}
+                    <div class="alert alert-warning mt-3 mb-0 py-2" style="font-size:.8rem">{{ _('Heads-up: this link uses localhost, so it only works on this computer. Open PawPal via your network address (shown when the server starts) or set PUBLIC_BASE_URL before sharing or printing the QR.') }}</div>
+                    {% endif %}
+                    <div class="copyrow mt-3"><input class="form-control" readonly value="{{ passport_url }}" id="ppUrl"><button class="btn btn-secondary btn-sm js-copy" data-target="ppUrl">{{ _('Copy') }}</button></div>
+                    <div class="d-flex gap-2 mt-2 flex-wrap">
+                        <a class="btn btn-sm btn-primary" target="_blank" href="{{ url_for('care.passport', token=pet.share_token) }}">{{ _('Open passport') }}</a>
+                        <button type="button" class="btn btn-sm btn-secondary" data-share-url="{{ passport_url }}" data-share-heading="Share {{ pet.name }}'s passport" data-share-title="{{ pet.name }}'s Pet Passport" data-share-text="Meet {{ pet.name }}! Care info, allergies and contacts:" data-share-square="{{ url_for('share.passport_card', token=pet.share_token) }}" data-share-story="{{ url_for('share.passport_card', token=pet.share_token, fmt='story') }}" data-share-file="{{ pet.name|lower }}-passport">{{ _('📤 Share') }}</button>
+                        <form method="post" action="{{ url_for('care.regenerate', pet_id=pet.id, which='share') }}" onsubmit="return confirm({{ _('Old links and printed QR codes will stop working. Continue?')|tojson|forceescape }})"><button class="btn btn-sm btn-ghost">{{ _('↻ New link') }}</button></form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h5>🧳 {{ _('Sitter link') }} <span class="chip ms-1">{{ _('private') }}</span></h5></div>
+                <div class="card-body">
+                    <p style="font-size:.86rem">{{ _('Send this to your pet sitter or family. They\'ll see today\'s routine with checkboxes, allergies, quirks and vet details — and every tick shows up on your Today page as') }} <em>{{ _('“by sitter”') }}</em>.</p>
+                    <div class="copyrow"><input class="form-control" readonly value="{{ sitter_url }}" id="stUrl"><button class="btn btn-secondary btn-sm js-copy" data-target="stUrl">{{ _('Copy') }}</button></div>
+                    <div class="d-flex gap-2 mt-2 flex-wrap">
+                        <a class="btn btn-sm btn-primary" target="_blank" href="{{ sitter_url }}">{{ _('Preview as sitter') }}</a>
+                        <a class="btn btn-sm btn-secondary" target="_blank" href="https://wa.me/?text={{ ('Hi! Here is ' ~ pet.name ~ '\'s care checklist for while I\'m away: ' ~ sitter_url)|urlencode }}">{{ _('Send via WhatsApp') }}</a>
+                        <form method="post" action="{{ url_for('care.regenerate', pet_id=pet.id, which='sitter') }}" onsubmit="return confirm({{ _('The current sitter link will stop working. Continue?')|tojson|forceescape }})"><button class="btn btn-sm btn-ghost">{{ _('↻ Revoke & renew') }}</button></form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card lost-card {{ 'on' if pet.lost_mode }}">
+                <div class="card-body">
+                    {% if pet.lost_mode %}
+                    <div style="font-family:Nunito;font-weight:900;font-size:1.25rem">{{ _('🚨 Lost mode is ON') }}</div>
+                    <div style="opacity:.9;font-size:.88rem" class="mb-3">{{ _('The passport now shows a LOST poster with a big call button.') }} {{ _('Since %(date)s', date=pet.lost_since.strftime('%d %b %H:%M')) if pet.lost_since }}</div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a class="btn btn-light" target="_blank" href="{{ url_for('care.passport', token=pet.share_token, poster=1) }}">{{ _('🖨️ Print poster') }}</a>
+                        <button type="button" class="btn btn-light" data-share-url="{{ passport_url }}" data-share-heading="{{ _('Spread the word') }}" data-share-title="{{ _('LOST: %(name)s', name=pet.name) }}" data-share-text="{{ _('LOST %(species)s: %(name)s', species=_(pet.species)|upper, name=pet.name) }}{{ ' · ' ~ _('Last seen near %(place)s', place=pet.lost_area) if pet.lost_area }}. {{ _('Please share and call if seen:') }}" data-share-square="{{ url_for('share.passport_card', token=pet.share_token) }}" data-share-story="{{ url_for('share.passport_card', token=pet.share_token, fmt='story') }}" data-share-file="lost-{{ pet.name|lower }}" data-share-note="{{ _('Tip: post the Story image to Instagram & Facebook stories and local pet groups — most lost pets are found within a few km.') }}">{{ _('📣 Share on social') }}</button>
+                        <form method="post" action="{{ url_for('care.lost_mode', pet_id=pet.id) }}"><input type="hidden" name="action" value="found"><button class="btn btn-warning">🏠 {{ _('%(name)s is home!', name=pet.name) }}</button></form>
+                    </div>
+                    {% else %}
+                    <div style="font-family:Nunito;font-weight:900;font-size:1.1rem;color:#b91c1c">{{ _('🚨 Lost pet mode') }}</div>
+                    <div class="text-muted mb-2" style="font-size:.85rem">{{ _('One tap turns the passport into a LOST poster with your phone number and a printable flyer with QR code. Every minute counts.') }}</div>
+                    <details>
+                        <summary class="btn btn-sm btn-danger">{{ _('Mark %(name)s as lost…', name=pet.name) }}</summary>
+                        <form method="post" action="{{ url_for('care.lost_mode', pet_id=pet.id) }}" class="row g-2 mt-2">
+                            <div class="col-12"><label class="form-label">{{ _('Last seen near') }}</label><input class="form-control" name="lost_area" placeholder="{{ _('e.g. Tiong Bahru Park, near the playground') }}"></div>
+                            <div class="col-12"><label class="form-label">{{ _('Message to finders') }}</label><textarea class="form-control" name="lost_note" rows="2" placeholder="{{ _('e.g. Scared of strangers — please don\'t chase. Call me and stay nearby.') }}"></textarea></div>
+                            <div class="col-12"><button class="btn btn-danger w-100">{{ _('Turn on lost mode') }}</button></div>
+                        </form>
+                    </details>
+                    {% if not pet.emergency_phone %}<div class="text-danger mt-2" style="font-size:.8rem">{{ _('⚠️ Add an emergency phone number first so finders can reach you.') }}</div>{% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-header"><h5>{{ _('Passport details') }}</h5></div>
+                <div class="card-body">
+                    <form method="post" action="{{ url_for('care.update_passport', pet_id=pet.id) }}" class="row g-3">
+                        <div class="col-12 eyebrow">{{ _('Emergency & vet') }}</div>
+                        <div class="col-md-6"><label class="form-label">{{ _('Emergency contact name') }}</label><input class="form-control" name="emergency_name" value="{{ pet.emergency_name or '' }}" placeholder="{{ _('e.g. Alex (owner)') }}"></div>
+                        <div class="col-md-6"><label class="form-label">{{ _('Emergency phone') }}</label><input class="form-control" name="emergency_phone" value="{{ pet.emergency_phone or '' }}" placeholder="+65 ..."></div>
+                        <div class="col-md-4"><label class="form-label">{{ _('Vet name') }}</label><input class="form-control" name="vet_name" value="{{ pet.vet_name or '' }}"></div>
+                        <div class="col-md-4"><label class="form-label">{{ _('Clinic') }}</label><input class="form-control" name="vet_clinic" value="{{ pet.vet_clinic or '' }}"></div>
+                        <div class="col-md-4"><label class="form-label">{{ _('Clinic phone') }}</label><input class="form-control" name="vet_phone" value="{{ pet.vet_phone or '' }}"></div>
+                        <div class="col-12 eyebrow mt-3">{{ _('About %(name)s', name=pet.name) }}</div>
+                        <div class="col-md-4"><label class="form-label">{{ _('Birthdate') }}</label><input type="date" class="form-control" name="birthdate" value="{{ pet.birthdate.isoformat() if pet.birthdate else '' }}"></div>
+                        <div class="col-md-4"><label class="form-label">{{ _('Sex') }}</label><select class="form-select" name="sex"><option value="">—</option>{% for s in ['Male','Female'] %}<option value="{{ s }}" {{ 'selected' if pet.sex == s }}>{{ _(s) }}</option>{% endfor %}</select></div>
+                        <div class="col-md-4"><label class="form-label">{{ _('Desexed') }}</label><select class="form-select" name="neutered"><option value="">—</option><option value="yes" {{ 'selected' if pet.neutered == true }}>{{ _('Yes') }}</option><option value="no" {{ 'selected' if pet.neutered == false }}>{{ _('No') }}</option></select></div>
+                        {% if pet.species == 'Dog' %}
+                        <div class="col-md-4"><label class="form-label">{{ _('Size') }}</label><select class="form-select" name="size"><option value="">—</option>{% for s, h in [('Small','under 10 kg'),('Medium','10–25 kg'),('Large','25–45 kg'),('Giant','over 45 kg')] %}<option value="{{ s }}" {{ 'selected' if pet.size == s }}>{{ _(s) }} ({{ h }})</option>{% endfor %}</select></div>
+                        {% endif %}
+                        <div class="col-md-{{ '8' if pet.species == 'Dog' else '12' }}"><label class="form-label">{{ _('Microchip number') }}</label><input class="form-control" name="microchip_id" value="{{ pet.microchip_id or '' }}"></div>
+                        <div class="col-12"><label class="form-label">{{ _('Colour & markings') }}</label><input class="form-control" name="color_markings" value="{{ pet.color_markings or '' }}" placeholder="{{ _('Helps finders recognise them') }}"></div>
+                        <div class="col-12"><label class="form-label">{{ _('Temperament') }}</label><input class="form-control" name="temperament" value="{{ pet.temperament or '' }}" placeholder="{{ _('e.g. Friendly but nervous with kids') }}"></div>
+                        <div class="col-12"><label class="form-label">{{ _('Quirks & sitter notes') }}</label><textarea class="form-control" name="quirks" rows="3" placeholder="{{ _('Hiding spots, fears, tricks for giving pills…') }}">{{ pet.quirks or '' }}</textarea></div>
+                        <div class="col-12 eyebrow mt-3">{{ _('Show on the public passport') }}</div>
+                        <input type="hidden" name="privacy_form" value="1">
+                        <div class="col-12" style="font-size:.88rem">
+                            <label class="d-flex gap-2 align-items-center mb-1"><input type="checkbox" name="public_microchip" value="1" {{ 'checked' if pet.public_microchip }}> {{ _('Microchip number') }} <span class="text-muted">— {{ _('off by default; vets can scan the chip anyway') }}</span></label>
+                            <label class="d-flex gap-2 align-items-center mb-1"><input type="checkbox" name="public_quirks" value="1" {{ 'checked' if pet.public_quirks }}> {{ _('Quirks & sitter notes') }} <span class="text-muted">— {{ _('always visible on your private sitter link') }}</span></label>
+                            <label class="d-flex gap-2 align-items-center"><input type="checkbox" name="public_med_reasons" value="1" {{ 'checked' if pet.public_med_reasons }}> {{ _('Why each medicine is given') }}</label>
+                        </div>
+                        <div class="col-12"><button class="btn btn-primary">{{ _('Save passport details') }}</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    const HAS_PLAN = {{ 'true' if feedings else 'false' }};
+    const T = {{ {'replace': _('Replace the current meal plan (recommended — portions assume this is the main food)'), 'reading': _('Reading the label…'), 'takes': _("This takes 10–30 seconds. The photo isn't stored."), 'failed': _('Scan failed.'), 'offline': _('Could not reach PawPal. Check your connection.'), 'meal_plan': _('Meal plan'), 'food_photo': _('Food photo'), 'food_label': _('Food label'), 'result': _('Scan result'), 'conf_low': _('low confidence'), 'conf_medium': _('medium confidence'), 'conf_high': _('high confidence'), 'portion_for': _('Portion for'), 'per_meal': _('per meal'), 'cup': _('cup'), 'meals': _('meals'), 'a_day': _('a day'), 'target': _('kcal/day target (treats included)'), 'guide': _("Bag's guide for"), 'ingredients': _('Ingredients'), 'cal_saved': _("Calories will be saved to this pet's nutrition plan."), 'add_plan': _('Add to Today as a meal plan:'), 'meals_found': _('Meals found:'), 'any_time': _('any time'), 'add_anyway': _("Add anyway — I've checked the warnings above with my vet"), 'add_meals': _('Add these meals to Today'), 'apply': _('Apply'), 'copied': _('Copied ✓')}|tojson }};
+    const PET_NAME = String({{ pet.name|tojson }}).replace(/[&<>"'`$]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;', '$': '&#36;' }[c]));
+    const tabs = document.querySelectorAll('.tabs button');
+    function show(name) {
+        tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+        document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + name));
+        const u = new URL(location); u.searchParams.set('tab', name); history.replaceState(null, '', u);
+    }
+    tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+    document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => { show(b.dataset.goto); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+    // ---------- photo scan ----------
+    const scanInput = document.getElementById('scanInput');
+    if (scanInput) scanInput.addEventListener('change', async () => {
+        const file = scanInput.files[0]; if (!file) return;
+        const st = document.getElementById('scanStatus'), res = document.getElementById('scanResult');
+        const url = URL.createObjectURL(file);
+        st.style.display = ''; res.style.display = 'none';
+        st.innerHTML = `<div class="d-flex gap-3 align-items-center"><img class="scan-img" src="${url}" alt=""><div><div class="spinner-border spinner-border-sm text-success me-2"></div><strong>${esc(T.reading)}</strong><div class="text-muted" style="font-size:.8rem">${esc(T.takes)}</div></div></div>`;
+        const fd = new FormData(); fd.append('photo', file);
+        try {
+            const r = await fetch("{{ url_for('care.scan_food', pet_id=pet.id) }}", { method: 'POST', body: fd });
+            const d = await r.json();
+            if (!r.ok) { st.innerHTML = `<div class="alert alert-danger mb-0">${esc(d.error || T.failed)}</div>`; return; }
+            st.innerHTML = `<img class="scan-img" src="${url}" alt="">`;
+            renderScan(d.extracted, d.analysis);
+        } catch (e) { st.innerHTML = `<div class="alert alert-danger mb-0">${esc(T.offline)}</div>`; }
+        scanInput.value = '';
+    });
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    function renderScan(x, a) {
+        const res = document.getElementById('scanResult');
+        const flags = (arr, cls) => arr.map(([ic, t, d]) => `<div class="flag ${cls}"><span>${ic}</span><div><strong>${esc(t)}</strong><div>${esc(d)}</div></div></div>`).join('');
+        const title = [x.brand, x.product_name].filter(Boolean).join(' ') || ({ meal_plan: T.meal_plan, food_photo: T.food_photo }[x.kind] || T.result);
+        const badWords = a.warnings.map(w => w[1].toLowerCase());
+        const ings = (x.ingredients || []).map(i => `<span class="ing ${badWords.some(b => b.includes(i.toLowerCase().split(' ')[0])) ? 'bad' : ''}">${esc(i)}</span>`).join('');
+        let html = `<div class="d-flex justify-content-between flex-wrap gap-2 mb-2"><div><div class="eyebrow">${esc(T[x.kind] || x.kind)} · ${esc(T['conf_' + x.confidence] || x.confidence)}</div><div style="font-weight:800;font-size:1.1rem">${esc(title)}</div>${x.notes ? `<div class="text-muted" style="font-size:.84rem">${esc(x.notes)}</div>` : ''}</div>${a.calorie ? `<span class="chip chip-brand" style="height:fit-content">🔥 ${esc(a.calorie.label)}</span>` : ''}</div>`;
+        html += flags(a.warnings, 'w') + flags(a.info, 'i') + flags(a.good, 'g');
+        const p = a.portion;
+        if (p) {
+            const per = p.grams_meal ? `${p.grams_meal} g` : `${p.per_meal} ${p.unit}`;
+            html += `<div class="p-3 rounded-4 my-2" style="background:var(--brand-soft)"><div class="eyebrow">${esc(T.portion_for)} ${PET_NAME}</div><div style="font-family:Nunito;font-weight:900;font-size:1.8rem;color:var(--brand-ink)">${esc(per)} <span style="font-size:1rem">${esc(T.per_meal)}${p.cups_meal ? ` (≈ ${p.cups_meal} ${esc(T.cup)})` : ''}</span></div><div class="text-muted" style="font-size:.82rem">${p.meals} ${esc(T.meals)} · ${p.grams_day ? p.grams_day + ' g' : p.per_day + ' ' + p.unit} ${esc(T.a_day)} · ${p.mer} ${esc(T.target)}</div>${a.guide_compare ? `<div style="font-size:.8rem" class="mt-1">${esc(T.guide)} ${esc(a.guide_compare.weight)} kg: ${esc(a.guide_compare.amount)} ${esc(a.guide_compare.unit)}/day ≈ ${esc(a.guide_compare.kcal)} kcal</div>` : ''}</div>`;
+        }
+        if (ings) html += `<details class="mt-2"><summary style="font-weight:700;font-size:.88rem;cursor:pointer">${esc(T.ingredients)} (${x.ingredients.length})</summary><div class="mt-2">${ings}</div></details>`;
+        // apply form
+        const kcal = a.calorie ? a.calorie.kcal : '', unit = a.calorie ? a.calorie.unit : '';
+        let form = `<form method="post" action="{{ url_for('care.scan_apply', pet_id=pet.id) }}" class="mt-3 p-3 rounded-4" style="background:var(--soft)">`;
+        if (a.calorie) form += `<input type="hidden" name="kcal" value="${kcal}"><input type="hidden" name="unit" value="${unit}"><div class="mb-2" style="font-size:.88rem">✓ ${esc(T.cal_saved)}</div>`;
+        if (p) {
+            const amt = p.grams_meal ? `${p.grams_meal}g` : `${p.per_meal} ${p.unit}`;
+            form += `<label class="d-flex gap-2 align-items-center mb-2" style="font-size:.88rem"><input type="checkbox" name="add_plan" value="1" ${a.warnings.length || a.confidence === 'low' ? '' : 'checked'}> ${esc(T.add_plan)}</label>
+                <div class="row g-2 mb-2"><div class="col-sm-5"><input class="form-control form-control-sm" name="food_name" value="${esc(title)}"></div><div class="col-sm-3"><input class="form-control form-control-sm" name="amount" value="${esc(amt)}"></div>
+                <div class="col-sm-2"><input type="time" class="form-control form-control-sm" name="times" value="08:00"></div><div class="col-sm-2"><input type="time" class="form-control form-control-sm" name="times" value="18:00"></div></div>
+                ${HAS_PLAN ? `<label class="d-flex gap-2 align-items-center mb-2" style="font-size:.85rem"><input type="checkbox" name="replace_plan" value="1" checked> ${esc(T.replace)}</label>` : ''}
+                <input type="hidden" name="food_type" value="${esc(x.food_type || '')}">
+                <input type="hidden" name="ingredients_json" value='${esc(JSON.stringify(x.ingredients || []))}'>
+                ${a.warnings.some(w => w[0] === '⚠️' || w[0] === '☠️') || a.info.some(i => i[0] === '🟡') ? `<label class="d-flex gap-2 align-items-center mb-2" style="font-size:.85rem;color:#b91c1c;font-weight:700"><input type="checkbox" name="confirm_risky" value="1"> ${esc(T.add_anyway)}</label>` : ''}`;
+        }
+        if (a.meals && a.meals.length) {
+            form += `<div style="font-size:.88rem" class="mb-2"><strong>${esc(T.meals_found)}</strong><ul class="mb-1">${a.meals.map(m => `<li>${esc(m.time || T.any_time)} — ${esc(m.amount)} ${esc(m.food)}</li>`).join('')}</ul></div><input type="hidden" name="meals_json" value='${esc(JSON.stringify(a.meals))}'>
+                <label class="d-flex gap-2 align-items-center mb-2" style="font-size:.88rem${a.block_meals ? ';color:#b91c1c;font-weight:700' : ''}">${a.block_meals ? `<input type="hidden" name="add_meals" value="1"><input type="checkbox" name="confirm_risky" value="1">` : `<input type="checkbox" name="add_meals" value="1" ${a.confidence === 'low' ? '' : 'checked'}>`} ${esc(a.block_meals ? T.add_anyway : T.add_meals)}</label>`;
+        }
+        form += (a.calorie || p || (a.meals && a.meals.length)) ? `<button class="btn btn-primary btn-sm">${esc(a.meals && a.meals.length ? T.add_meals : T.apply)}</button></form>` : '</form>';
+        if (a.calorie || p || (a.meals && a.meals.length)) html += form;
+        res.innerHTML = html; res.style.display = '';
+    }
+
+    document.querySelectorAll('.js-copy').forEach(b => b.addEventListener('click', async () => {
+        const inp = document.getElementById(b.dataset.target);
+        try { await navigator.clipboard.writeText(inp.value); } catch (e) { inp.select(); document.execCommand('copy'); }
+        const t = b.textContent; b.textContent = T.copied; setTimeout(() => b.textContent = t, 1500);
+    }));
+})();
+</script>
+{% endblock %}

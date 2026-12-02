@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pet.name }} Health Records · PawPal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1>{{ pet.name }} - Health Records</h1>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('health.add_health_record', pet_id=pet.id) }}" class="btn btn-primary">+ Add Health Record</a>
+    </div>
+</div>
+
+{% if records %}
+<div class="row">
+    {% for record in records %}
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ record.record_type }}</h5>
+                <p class="card-text">
+                    <strong>Date:</strong> {{ record.date.strftime('%Y-%m-%d') if record.date else 'N/A' }}<br>
+                    {% if record.veterinarian %}<strong>Veterinarian:</strong> {{ record.veterinarian }}<br>{% endif %}
+                    {% if record.clinic_name %}<strong>Clinic:</strong> {{ record.clinic_name }}<br>{% endif %}
+                    {% if record.description %}<strong>Description:</strong> {{ record.description }}<br>{% endif %}
+                    {% if record.notes %}<strong>Notes:</strong> {{ record.notes }}{% endif %}
+                </p>
+                <form method="POST" action="{{ url_for('health.delete_health_record', record_id=record.id) }}" style="display:inline;" onsubmit="return confirm('Are you sure?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    No health records yet. <a href="{{ url_for('health.add_health_record', pet_id=pet.id) }}">Add one</a>!
+</div>
+{% endif %}
+
+<div class="mt-4">
+    <a href="{{ url_for('pets.view_pet', pet_id=pet.id) }}" class="btn btn-secondary">← Back to Pet</a>
+</div>
+{% endblock %}

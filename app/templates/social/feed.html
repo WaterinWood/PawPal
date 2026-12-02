@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Pet Community Feed · PawPal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1>🐾 Pet Community Feed</h1>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('social.create_post') }}" class="btn btn-primary">+ Share a Post</a>
+    </div>
+</div>
+
+{% if posts.items %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        {% for post in posts.items %}
+        <div class="card mb-4">
+            <!-- Post Header -->
+            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <div>
+                    <strong><a href="{{ url_for('social.user_profile', user_id=post.user_id) }}">{{ post.author.username }}</a></strong>
+                    {% if post.pet %}
+                    <span class="badge bg-info">{{ post.pet.name }}</span>
+                    {% endif %}
+                    <br>
+                    <small class="text-muted">{{ post.created_at.strftime('%B %d, %Y at %H:%M') }}</small>
+                </div>
+                {% if post.user_id == current_user.id %}
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light" type="button" data-bs-toggle="dropdown">⋮</button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ url_for('social.edit_post', post_id=post.id) }}">Edit</a></li>
+                        <li><form method="POST" action="{{ url_for('social.delete_post', post_id=post.id) }}" style="display:inline;" onsubmit="return confirm('Delete this post?');"><button type="submit" class="dropdown-item text-danger">Delete</button></form></li>
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Post Content -->
+            <div class="card-body">
+                <p class="card-text">{{ post.content }}</p>
+                {% if post.image_filename %}
+                <img src="{{ url_for('static', filename='uploads/posts/' + post.image_filename) }}" class="img-fluid rounded mb-3" alt="Post image" style="max-height: 400px;">
+                {% endif %}
+            </div>
+
+            <!-- Post Footer -->
+            <div class="card-footer bg-light">
+                <div class="row text-center">
+                    <div class="col">
+                        <button class="btn btn-sm btn-outline-primary like-btn" data-post-id="{{ post.id }}" {% set user_liked = post.likes|selectattr('user_id', 'equalto', current_user.id)|list %}{% if user_liked %}data-liked="true"{% endif %}>
+                            ❤️ <span class="like-count">{{ post.likes|length }}</span> Like{{ "s" if post.likes|length != 1 else "" }}
+                        </button>
+                    </div>
+                    <div class="col">
+                        <a href="{{ url_for('social.view_post', post_id=post.id) }}" class="btn btn-sm btn-outline-secondary">
+                            💬 {{ post.comments|length }} Comment{{ "s" if post.comments|length != 1 else "" }}
+                        </a>
+                    </div>
+                    <div class="col">
+                        <a href="{{ url_for('social.view_post', post_id=post.id) }}" class="btn btn-sm btn-outline-info">View Post</a>
+                    </div>
+                    {% if post.user_id == current_user.id or post.share_token %}
+                    <div class="col">
+                        <button type="button" class="btn btn-sm btn-outline-success" data-share-post="{{ post.id }}">📤 Share{% if post.share_token %} <span title="Public link is on">🌐</span>{% endif %}</button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Pagination -->
+        <nav>
+            <ul class="pagination justify-content-center">
+                {% if posts.has_prev %}
+                <li class="page-item"><a class="page-link" href="{{ url_for('social.feed', page=posts.prev_num) }}">Previous</a></li>
+                {% else %}
+                <li class="page-item disabled"><span class="page-link">Previous</span></li>
+                {% endif %}
+
+                {% for page_num in posts.iter_pages() %}
+                    {% if page_num %}
+                        {% if page_num == posts.page %}
+                        <li class="page-item active"><span class="page-link">{{ page_num }}</span></li>
+                        {% else %}
+                        <li class="page-item"><a class="page-link" href="{{ url_for('social.feed', page=page_num) }}">{{ page_num }}</a></li>
+                        {% endif %}
+                    {% else %}
+                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                    {% endif %}
+                {% endfor %}
+
+                {% if posts.has_next %}
+                <li class="page-item"><a class="page-link" href="{{ url_for('social.feed', page=posts.next_num) }}">Next</a></li>
+                {% else %}
+                <li class="page-item disabled"><span class="page-link">Next</span></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info text-center">
+    <p>No posts yet. <a href="{{ url_for('social.create_post') }}">Be the first to share!</a></p>
+</div>
+{% endif %}
+
+<script>
+document.querySelectorAll('.like-btn').forEach(btn => {
+    btn.addEventListener('click', async function() {
+        const postId = this.dataset.postId;
+        const response = await fetch(`{{ url_for('social.like_post', post_id=0) }}`.replace('0', postId), {
+            method: 'POST'
+        });
+        const data = await response.json();
+        
+        this.dataset.liked = data.liked ? 'true' : 'false';
+        this.querySelector('.like-count').textContent = data.like_count;
+        
+        if (data.liked) {
+            this.classList.remove('btn-outline-primary');
+            this.classList.add('btn-primary');
+        } else {
+            this.classList.remove('btn-primary');
+            this.classList.add('btn-outline-primary');
+        }
+    });
+    
+    if (btn.dataset.liked === 'true') {
+        btn.classList.remove('btn-outline-primary');
+        btn.classList.add('btn-primary');
+    }
+});
+</script>
+{% endblock %}

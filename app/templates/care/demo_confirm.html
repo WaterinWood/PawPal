@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Try the demo') }} · PawPal{% endblock %}
+{% block content %}
+<div class="text-center" style="max-width:520px;margin:40px auto">
+    <div style="font-size:3rem">🐕🐈🐇</div>
+    <h1 class="mt-2">{{ _('Try the PawPal demo') }}</h1>
+    <p class="text-muted">{{ _('Explore a household with Mochi the Shiba, Luna the senior cat and Biscuit the bunny. The demo is shared with other visitors and reset every day — please don\'t enter real personal details.') }}</p>
+    {% if current_user.is_authenticated and not current_user.is_demo %}
+    <div class="alert alert-warning">{{ _('You are logged in as') }} <strong>{{ current_user.username }}</strong>. {{ _('Opening the demo will log you out of your own account.') }}</div>
+    {% endif %}
+    <form method="post"><button class="btn btn-primary btn-lg">✨ {{ _('Open the demo') }}</button></form>
+    <a class="d-inline-block mt-3" href="/">{{ _('Back') }}</a>
+</div>
+{% endblock %}

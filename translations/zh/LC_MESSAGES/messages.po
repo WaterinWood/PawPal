@@ -1,0 +1,3571 @@
+# Chinese translations for PawPal.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PawPal project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PawPal VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-01 17:06+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh\n"
+"Language-Team: zh <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Login"
+msgstr "登录"
+
+msgid "Everything your pet needs,"
+msgstr "照顾宠物的一切，"
+
+msgid "one tap a day."
+msgstr "每天轻点一下。"
+
+msgid "PawPal turns meals, meds, vaccines and vet visits into a simple daily checklist — then gives you a wellness score, a shareable pet passport and a lost-pet poster in one tap."
+msgstr "PawPal 把喂食、用药、疫苗和看诊变成简单的每日清单——还为你提供健康评分、可分享的宠物护照，以及一键生成的寻宠海报。"
+
+msgid "Today checklist"
+msgstr "今日清单"
+
+msgid "Right task, right time, with streaks."
+msgstr "在对的时间做对的事，还有连续打卡。"
+
+msgid "Wellness score"
+msgstr "健康评分"
+
+msgid "Five clear factors + next best action."
+msgstr "五个清晰指标＋下一步建议。"
+
+msgid "Sitter link"
+msgstr "代养人链接"
+
+msgid "Sitters tick tasks, you see it live."
+msgstr "代养人打勾，你实时看到。"
+
+msgid "Safety Center"
+msgstr "安全中心"
+
+msgid "“Can my dog eat grapes?” in 2 seconds."
+msgstr "两秒回答“狗狗能吃葡萄吗？”"
+
+msgid "Try the live demo — no sign-up"
+msgstr "免注册，立即试用演示"
+
+msgid "Explore a household with Mochi the Shiba, Luna the senior cat and Biscuit the bunny."
+msgstr "看看柴犬 Mochi、老年猫 Luna 和兔子 Biscuit 的一家。"
+
+msgid "OR"
+msgstr "或"
+
+msgid "LOG IN"
+msgstr "登录"
+
+msgid "Username"
+msgstr "用户名"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "Don't have an account?"
+msgstr "还没有账号？"
+
+msgid "Register here"
+msgstr "在此注册"
+
+msgid "Register"
+msgstr "注册"
+
+msgid "Pet Care App"
+msgstr "PawPal 宠物照护"
+
+msgid "Create Account"
+msgstr "创建账号"
+
+msgid "Email"
+msgstr "电子邮件"
+
+msgid "Confirm Password"
+msgstr "确认密码"
+
+msgid "Sign up with Google"
+msgstr "使用 Google 注册"
+
+msgid "Sign up with Apple ID"
+msgstr "使用 Apple ID 注册"
+
+msgid "Already have an account?"
+msgstr "已有账号？"
+
+msgid "Login here"
+msgstr "在此登录"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "My Pets"
+msgstr "我的宠物"
+
+msgid "Safety"
+msgstr "安全"
+
+msgid "Ask PawPal"
+msgstr "问 PawPal"
+
+msgid "Community"
+msgstr "社区"
+
+msgid "Reminders"
+msgstr "提醒"
+
+msgid "More"
+msgstr "更多"
+
+msgid "Clinics"
+msgstr "诊所"
+
+msgid "Health Monitor"
+msgstr "健康监测"
+
+msgid "Expenses"
+msgstr "开支"
+
+msgid "Achievements"
+msgstr "成就"
+
+msgid "Calendar sync"
+msgstr "日历同步"
+
+msgid "Install app"
+msgstr "安装应用"
+
+msgid "Log out"
+msgstr "退出登录"
+
+msgid "Log in"
+msgstr "登录"
+
+msgid "Sign up"
+msgstr "注册"
+
+msgid "Keep your pets healthy and happy!"
+msgstr "让你的宠物健康又快乐！"
+
+msgid "Pet emergency? Safety Center"
+msgstr "宠物紧急情况？安全中心"
+
+msgid "Pets"
+msgstr "宠物"
+
+msgid "Alerts"
+msgstr "提醒"
+
+msgid "Ask about"
+msgstr "询问"
+
+msgid "It knows"
+msgstr "它了解"
+
+msgid "Answers use the records in PawPal: meds, allergies, weight trend, vaccines and the last two weeks of check-ins."
+msgstr "回答会参考 PawPal 中的记录：用药、过敏、体重趋势、疫苗以及最近两周的健康打卡。"
+
+msgid "Ask PawPal about"
+msgstr "向 PawPal 询问"
+
+msgid "AI assistant · not a vet · for emergencies call your clinic"
+msgstr "AI 助手 · 不是兽医 · 紧急情况请致电诊所"
+
+msgid "Clear this conversation?"
+msgstr "清除这段对话？"
+
+msgid "Clear"
+msgstr "清除"
+
+msgid "Ask PawPal needs an AI key"
+msgstr "问 PawPal 需要 AI 密钥"
+
+msgid "Open Safety Center meanwhile"
+msgstr "先打开安全中心"
+
+msgid "What would you like to know about"
+msgstr "你想了解"
+
+msgid "Try one of these:"
+msgstr "试试这些问题："
+
+msgid "Ask anything about"
+msgstr "随便问问关于"
+
+msgid "Send"
+msgstr "发送"
+
+msgid "PawPal can make mistakes and is not a substitute for a vet."
+msgstr "PawPal 可能出错，不能代替兽医。"
+
+msgid "Care Hub"
+msgstr "护理中心"
+
+msgid "All pets"
+msgstr "所有宠物"
+
+msgid "in human years"
+msgstr "岁（人类年龄）"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Passport"
+msgstr "护照"
+
+msgid "Vet report"
+msgstr "看诊报告"
+
+msgid "Log activity"
+msgstr "记录活动"
+
+msgid "of 100"
+msgstr "满分 100"
+
+msgid "Built from five things you control. No magic, no guesswork."
+msgstr "由你能掌控的五件事计算得出，不靠玄学，不靠猜。"
+
+msgid "Next best actions"
+msgstr "下一步建议"
+
+msgid "Do it"
+msgstr "去完成"
+
+msgid "Log"
+msgstr "记录"
+
+msgid "Book"
+msgstr "预约"
+
+msgid "in great shape. Keep doing what you're doing."
+msgstr "状态很好，继续保持！"
+
+msgid "Routine, last 7 days"
+msgstr "近 7 天日常完成度"
+
+msgid "Life stage"
+msgstr "生命阶段"
+
+msgid "tips"
+msgstr "小贴士"
+
+msgid "Last 4 weeks"
+msgstr "近 4 周"
+
+msgid "Add or fix a day"
+msgstr "补记或修改某天"
+
+msgid "Vet visit report"
+msgstr "看诊报告"
+
+msgid "Open report"
+msgstr "打开报告"
+
+msgid "Questions for the vet"
+msgstr "想问兽医的问题"
+
+msgid "Meal plan"
+msgstr "喂食计划"
+
+msgid "Add a meal plan"
+msgstr "添加喂食计划"
+
+msgid "Medications & preventatives"
+msgstr "药物与预防用药"
+
+msgid "Add medication or preventative"
+msgstr "添加药物或预防用药"
+
+msgid "Vaccinations"
+msgstr "疫苗"
+
+msgid "Record a vaccination"
+msgstr "记录疫苗"
+
+msgid "Allergies & sensitivities"
+msgstr "过敏与敏感"
+
+msgid "Add allergy"
+msgstr "添加过敏"
+
+msgid "Weight trend"
+msgstr "体重趋势"
+
+msgid "Log a weigh-in"
+msgstr "记录体重"
+
+msgid "Scan a food label or meal plan"
+msgstr "扫描食品标签或喂食计划"
+
+msgid "Take / choose photo"
+msgstr "拍照 / 选择照片"
+
+msgid "Daily calories"
+msgstr "每日热量"
+
+msgid "Public pet passport"
+msgstr "公开宠物护照"
+
+msgid "private"
+msgstr "私密"
+
+msgid "Passport details"
+msgstr "护照详情"
+
+msgid "🌟 Overview"
+msgstr "🌟 总览"
+
+msgid "🩺 Check-ins"
+msgstr "🩺 健康打卡"
+
+msgid "🍽️ Routine & meds"
+msgstr "🍽️ 日常与用药"
+
+msgid "💉 Vaccines & allergies"
+msgstr "💉 疫苗与过敏"
+
+msgid "⚖️ Weight"
+msgstr "⚖️ 体重"
+
+msgid "🥣 Nutrition"
+msgstr "🥣 营养"
+
+msgid "🪪 Passport & sitter"
+msgstr "🪪 护照与代养"
+
+msgid "Can my pet eat this?"
+msgstr "我的宠物能吃这个吗？"
+
+msgid "Instant answers for 60+ foods, plants, medicines and household items — plus a symptom checker for \"do I need the emergency vet right now?\""
+msgstr "60 多种食物、植物、药物和家居用品的即时答案——还有症状自查，帮你判断“现在需要看急诊吗？”"
+
+msgid "Try “grapes”, “lily”, “xylitol”, “paracetamol”…"
+msgstr "试试“grapes”“lily”“xylitol”“paracetamol”…（目前以英文名称搜索）"
+
+msgid "Dog"
+msgstr "狗"
+
+msgid "Cat"
+msgstr "猫"
+
+msgid "Rabbit"
+msgstr "兔子"
+
+msgid "Guinea Pig"
+msgstr "豚鼠"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Emergency contacts"
+msgstr "紧急联系方式"
+
+msgid "Your vet"
+msgstr "你的兽医"
+
+msgid "Animal poison lines"
+msgstr "动物中毒热线"
+
+msgid "Find the nearest clinic"
+msgstr "查找最近的诊所"
+
+msgid "Symptom checker"
+msgstr "症状自查"
+
+msgid "Is this an emergency?"
+msgstr "这是紧急情况吗？"
+
+msgid "Pet"
+msgstr "宠物"
+
+msgid "Age"
+msgstr "年龄"
+
+msgid "Under 6 months"
+msgstr "6 个月以下"
+
+msgid "Adult"
+msgstr "成年"
+
+msgid "Senior"
+msgstr "老年"
+
+msgid "Tick everything you're seeing:"
+msgstr "勾选你观察到的所有症状："
+
+msgid "Tick the signs you're seeing and you'll get a clear next step."
+msgstr "勾选你看到的症状，就能得到明确的下一步建议。"
+
+msgid "This is triage guidance, not a diagnosis. If you are worried, call your vet — that's what they're there for."
+msgstr "这是分诊建议，不是诊断。如果担心，请联系兽医——这正是他们的职责。"
+
+msgid "Safe"
+msgstr "安全"
+
+msgid "Caution"
+msgstr "注意"
+
+msgid "Toxic"
+msgstr "有毒"
+
+msgid "Emergency"
+msgstr "紧急"
+
+msgid "Because"
+msgstr "原因"
+
+msgid "Find nearest clinic"
+msgstr "查找最近的诊所"
+
+msgid "Nothing found for"
+msgstr "没有找到"
+
+msgid "If your pet ate something you're unsure about, call your vet or a poison line."
+msgstr "如果宠物吃了你不确定的东西，请联系兽医或中毒热线。"
+
+msgid "Food"
+msgstr "食物"
+
+msgid "Plant"
+msgstr "植物"
+
+msgid "Household"
+msgstr "家居用品"
+
+msgid "Medicine"
+msgstr "药物"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Several significant signs together"
+msgstr "同时出现多个明显症状"
+
+msgid "Very young pets dehydrate and decline quickly"
+msgstr "幼龄宠物脱水和恶化都很快"
+
+msgid "Seniors hide illness well"
+msgstr "老年宠物善于隐藏病痛"
+
+msgid "Several signs at once"
+msgstr "同时出现多个症状"
+
+msgid "Small herbivores can develop GI stasis within hours"
+msgstr "小型草食动物可能在数小时内出现胃肠停滞"
+
+msgid "Everything's done for today — your pets are lucky to have you."
+msgstr "今天的事全部完成——你的宠物有你真幸运。"
+
+msgid "Care tasks done"
+msgstr "已完成护理任务"
+
+msgid "pets"
+msgstr "只宠物"
+
+msgid "pet"
+msgstr "只宠物"
+
+msgid "done"
+msgstr "完成"
+
+#, python-format
+msgid "Days in a row with at least 80% of every pet's routine done"
+msgstr "每只宠物都完成至少 80% 日常任务的连续天数"
+
+msgid "day streak"
+msgstr "天连续"
+
+msgid "marked as lost"
+msgstr "已标记为走失"
+
+msgid "Share the poster — anyone who scans it can call you."
+msgstr "分享海报——任何人扫码都能直接打给你。"
+
+msgid "Open poster"
+msgstr "打开海报"
+
+msgid "Approximate age in human years"
+msgstr "大约相当于人类年龄"
+
+msgid "human yrs"
+msgstr "人类岁数"
+
+msgid "Wellness score — open Care Hub"
+msgstr "健康评分——打开护理中心"
+
+msgid "wellness"
+msgstr "健康"
+
+msgid "Edit routine"
+msgstr "编辑日常"
+
+msgid "by"
+msgstr "完成者"
+
+msgid "all done for today. Good human."
+msgstr "今天全部完成，你是好主人！"
+
+msgid "How's"
+msgstr "今天"
+
+msgid "tap only what you saw"
+msgstr "只点你真正看到的"
+
+msgid "Saved ✓"
+msgstr "已保存 ✓"
+
+msgid "Appetite"
+msgstr "食欲"
+
+msgid "Energy"
+msgstr "精力"
+
+msgid "Poop"
+msgstr "便便"
+
+msgid "Vomited"
+msgstr "呕吐"
+
+msgid "Instant answers for 60+ foods, plants & household items."
+msgstr "60 多种食物、植物和家居用品的即时答案。"
+
+msgid "e.g. grapes, lilies, xylitol"
+msgstr "例如 grapes、lilies、xylitol"
+
+msgid "Check"
+msgstr "查询"
+
+msgid "Is it an emergency? Symptom checker →"
+msgstr "是紧急情况吗？症状自查 →"
+
+msgid "Nothing pressing. Enjoy your pets!"
+msgstr "暂无急事，好好陪宠物吧！"
+
+msgid "Next up:"
+msgstr "下一个："
+
+msgid "Coming up"
+msgstr "即将到来"
+
+msgid "Sync to calendar"
+msgstr "同步到日历"
+
+msgid "Nothing in the next 3 weeks."
+msgstr "未来 3 周没有安排。"
+
+msgid "Going away?"
+msgstr "要出门吗？"
+
+msgid "Each pet has a private sitter link: your sitter sees the routine, allergies and vet details and can tick tasks off — you'll see it here live."
+msgstr "每只宠物都有私密的代养人链接：代养人能看到日常任务、过敏和兽医信息，并可打勾完成——你会在这里实时看到。"
+
+msgid "Get sitter link"
+msgstr "获取代养人链接"
+
+msgid "Welcome to PawPal"
+msgstr "欢迎使用 PawPal"
+
+msgid "Add your first pet and PawPal builds a daily care routine, keeps a wellness score, reminds you before vaccines run out, and gives you a shareable pet passport."
+msgstr "添加你的第一只宠物，PawPal 会为它制定每日护理日常、计算健康评分、在疫苗到期前提醒你，并生成可分享的宠物护照。"
+
+msgid "Add your first pet"
+msgstr "添加第一只宠物"
+
+msgid "Health Monitoring Dashboard"
+msgstr "健康监测面板"
+
+msgid "Your household"
+msgstr "你的家庭"
+
+msgid "Add a pet"
+msgstr "添加宠物"
+
+msgid "Next:"
+msgstr "下一步："
+
+msgid "Add another pet"
+msgstr "再添加一只宠物"
+
+msgid "Meals, meds and walks at the right time — with a streak to keep you going."
+msgstr "在对的时间喂食、用药和散步——还有连续打卡激励你。"
+
+msgid "Five clear factors, plus the next best thing to do."
+msgstr "五个清晰指标，外加下一步该做什么。"
+
+msgid "Pet passport & lost mode"
+msgstr "宠物护照与走失模式"
+
+msgid "A QR profile for vets and sitters that turns into a LOST poster in one tap."
+msgstr "给兽医和代养人看的二维码档案，一键变成寻宠海报。"
+
+msgid "“Can my dog eat this?” and an emergency symptom checker."
+msgstr "“狗狗能吃这个吗？”以及紧急症状自查。"
+
+msgid "Morning"
+msgstr "早上"
+
+msgid "Midday"
+msgstr "中午"
+
+msgid "Evening"
+msgstr "晚上"
+
+msgid "Any time today"
+msgstr "今天任意时间"
+
+msgid "Morning walk"
+msgstr "早上散步"
+
+msgid "20-30 min sniff walk"
+msgstr "20–30 分钟嗅闻散步"
+
+msgid "Evening walk"
+msgstr "傍晚散步"
+
+msgid "Burn off the day's energy"
+msgstr "消耗一天的精力"
+
+msgid "Fresh water"
+msgstr "换新鲜饮水"
+
+msgid "Wash and refill the bowl"
+msgstr "洗碗并加满水"
+
+msgid "10 min training or puzzle"
+msgstr "10 分钟训练或益智玩具"
+
+msgid "Mental exercise tires dogs out as much as walks"
+msgstr "脑力运动和散步一样能让狗狗累"
+
+msgid "Play session"
+msgstr "陪玩时间"
+
+msgid "10-15 min wand toy — let them \"catch\" it at the end"
+msgstr "逗猫棒 10–15 分钟——最后让它“抓到”"
+
+msgid "Scoop litter box"
+msgstr "清理猫砂盆"
+
+msgid "Note any change in amount or colour"
+msgstr "留意数量或颜色的变化"
+
+msgid "Cats drink more from wide bowls or fountains"
+msgstr "猫咪更喜欢用宽口碗或饮水机喝水"
+
+msgid "Refill hay"
+msgstr "补充干草"
+
+#, python-format
+msgid "Unlimited hay should be ~80% of the diet"
+msgstr "不限量的干草应占饮食约 80%"
+
+msgid "Fresh greens"
+msgstr "新鲜蔬菜"
+
+msgid "About a packed cup per 2 kg body weight"
+msgstr "每 2 公斤体重约一满杯"
+
+msgid "Check droppings"
+msgstr "检查粪便"
+
+msgid "Fewer or smaller droppings can mean GI stasis — call a vet"
+msgstr "粪便变少或变小可能是胃肠停滞——请联系兽医"
+
+msgid "Health check — eyes, coat, appetite"
+msgstr "健康检查——眼睛、毛发、食欲"
+
+msgid "Puppy"
+msgstr "幼犬"
+
+msgid "Kitten"
+msgstr "幼猫"
+
+msgid "Kit"
+msgstr "幼兔"
+
+msgid "Mature adult"
+msgstr "成熟期"
+
+msgid "Socialise gently with new people, sounds and surfaces before 16 weeks."
+msgstr "16 周前温和地让它接触新的人、声音和地面。"
+
+msgid "Finish the full vaccine course before busy dog parks."
+msgstr "完成全部疫苗后再去人多的狗公园。"
+
+msgid "Start handling paws, ears and mouth now — vet visits get much easier."
+msgstr "从现在开始摸爪子、耳朵和嘴巴——以后看兽医会轻松很多。"
+
+msgid "Plan spay/neuter with your vet around 4-6 months."
+msgstr "4–6 个月左右与兽医商量绝育。"
+
+msgid "Introduce greens slowly, one at a time, from about 12 weeks."
+msgstr "约 12 周起慢慢引入蔬菜，每次一种。"
+
+msgid "Yearly wellness exam and dental check keep small problems small."
+msgstr "每年体检和牙科检查，让小问题保持小。"
+
+msgid "Keep them lean: you should feel ribs easily under a thin layer of fat."
+msgstr "保持精瘦：隔着薄薄一层脂肪应能轻松摸到肋骨。"
+
+msgid "Ask your vet about baseline blood work — it makes later changes easy to spot."
+msgstr "请兽医做一次基础血检——以后更容易发现变化。"
+
+msgid "Book wellness checks every 6 months; seniors hide pain well."
+msgstr "每 6 个月体检一次；老年宠物善于隐藏疼痛。"
+
+msgid "Watch for drinking more, weight loss, stiffness or night-time restlessness."
+msgstr "留意喝水变多、体重下降、关节僵硬或夜间不安。"
+
+msgid "Non-slip rugs and ramps protect older joints."
+msgstr "防滑垫和坡道能保护老年宠物的关节。"
+
+msgid "Daily routine"
+msgstr "日常完成度"
+
+msgid "Activity"
+msgstr "活动量"
+
+msgid "Vet check-ups"
+msgstr "兽医检查"
+
+msgid "Weight tracking"
+msgstr "体重记录"
+
+msgid "No vaccinations recorded yet"
+msgstr "尚未记录疫苗"
+
+msgid "All vaccinations current"
+msgstr "所有疫苗都在有效期内"
+
+msgid "No standard target for this species"
+msgstr "该物种没有标准目标"
+
+msgid "Seen by a vet in the last 12 months"
+msgstr "过去 12 个月内看过兽医"
+
+msgid "Vet visit booked"
+msgstr "已预约看诊"
+
+msgid "No vet visit in the last 12 months"
+msgstr "过去 12 个月没有看兽医"
+
+msgid "No weigh-ins yet"
+msgstr "还没有体重记录"
+
+msgid "Thriving"
+msgstr "状态极佳"
+
+msgid "Doing well"
+msgstr "状态良好"
+
+msgid "Needs attention"
+msgstr "需要关注"
+
+msgid "Let's catch up"
+msgstr "一起补上吧"
+
+msgid "Add vaccination history"
+msgstr "添加疫苗记录"
+
+msgid "So we can remind you before boosters are due."
+msgstr "这样我们能在加强针到期前提醒你。"
+
+msgid "Tick off today's routine"
+msgstr "完成今天的日常任务"
+
+msgid "Consistency is the single biggest wellness lever."
+msgstr "坚持是影响健康最大的因素。"
+
+msgid "Book a yearly wellness exam"
+msgstr "预约年度体检"
+
+msgid "Most problems are cheaper caught early."
+msgstr "大多数问题越早发现越省钱。"
+
+msgid "Monthly weights reveal problems months before you can see them."
+msgstr "每月称重能比肉眼早几个月发现问题。"
+
+msgid "Finish the pet passport"
+msgstr "完善宠物护照"
+
+msgid "Add vet & emergency contacts so sitters and finders can reach help."
+msgstr "添加兽医和紧急联系人，方便代养人和拾获者求助。"
+
+msgid "Do today's 10-second check-in"
+msgstr "完成今天 10 秒健康打卡"
+
+msgid "Appetite, energy and poop — patterns catch problems early."
+msgstr "食欲、精力和便便——规律能及早发现问题。"
+
+msgid "Tomorrow"
+msgstr "明天"
+
+msgid "Yesterday"
+msgstr "昨天"
+
+#, python-format
+msgid "%(n)s days ago"
+msgstr "%(n)s 天前"
+
+msgid "Monday"
+msgstr "星期一"
+
+msgid "Tuesday"
+msgstr "星期二"
+
+msgid "Wednesday"
+msgstr "星期三"
+
+msgid "Thursday"
+msgstr "星期四"
+
+msgid "Friday"
+msgstr "星期五"
+
+msgid "Saturday"
+msgstr "星期六"
+
+msgid "Sunday"
+msgstr "星期日"
+
+msgid "Good morning"
+msgstr "早上好"
+
+msgid "Good afternoon"
+msgstr "下午好"
+
+msgid "Good evening"
+msgstr "晚上好"
+
+msgid "Up late"
+msgstr "夜深了"
+
+msgid "Picky / low"
+msgstr "挑食 / 偏少"
+
+msgid "Normal"
+msgstr "正常"
+
+msgid "Extra hungry"
+msgstr "特别饿"
+
+msgid "Low"
+msgstr "偏低"
+
+msgid "Bouncy"
+msgstr "活力满满"
+
+msgid "Soft"
+msgstr "偏软"
+
+msgid "Diarrhoea"
+msgstr "腹泻"
+
+msgid "Hard / straining"
+msgstr "偏硬 / 费力"
+
+msgid "None seen"
+msgstr "没看到"
+
+msgid "First tick"
+msgstr "第一次打勾"
+
+msgid "Complete your first care task"
+msgstr "完成你的第一项护理任务"
+
+msgid "On a roll"
+msgstr "渐入佳境"
+
+msgid "Reach a 3-day streak"
+msgstr "连续 3 天"
+
+msgid "Week warrior"
+msgstr "一周达人"
+
+msgid "Reach a 7-day streak"
+msgstr "连续 7 天"
+
+msgid "Unstoppable"
+msgstr "势不可挡"
+
+msgid "Reach a 30-day streak"
+msgstr "连续 30 天"
+
+msgid "Century"
+msgstr "百次达成"
+
+msgid "Tick off 100 care tasks"
+msgstr "完成 100 项护理任务"
+
+msgid "Daily detective"
+msgstr "日常侦探"
+
+msgid "Log 7 health check-ins for a pet"
+msgstr "为一只宠物记录 7 次健康打卡"
+
+msgid "Weight watcher"
+msgstr "体重管家"
+
+msgid "Log 3 weigh-ins for a pet"
+msgstr "为一只宠物记录 3 次体重"
+
+msgid "Adventurer"
+msgstr "冒险家"
+
+msgid "Log 10 activities"
+msgstr "记录 10 次活动"
+
+msgid "Passport pro"
+msgstr "护照达人"
+
+msgid "Add vet, emergency contact and temperament"
+msgstr "添加兽医、紧急联系人和性格"
+
+msgid "Fully protected"
+msgstr "全面防护"
+
+msgid "Every dog & cat has vaccines on record, none overdue"
+msgstr "每只猫狗都有疫苗记录且没有过期"
+
+msgid "Trusted sitter"
+msgstr "可靠代养"
+
+msgid "A sitter ticked a task using your sitter link"
+msgstr "代养人通过你的链接完成了任务"
+
+msgid "Prepared owner"
+msgstr "有备而来"
+
+msgid "Write a question for your next vet visit"
+msgstr "为下次看诊写下一个问题"
+
+msgid "Struggling to breathe, or blue/grey gums"
+msgstr "呼吸困难，或牙龈发蓝/发灰"
+
+msgid "Breathing & circulation"
+msgstr "呼吸与循环"
+
+msgid "Very pale or white gums"
+msgstr "牙龈非常苍白或发白"
+
+msgid "Collapsed, can't stand, or unresponsive"
+msgstr "倒地、站不起来或没有反应"
+
+msgid "Behaviour & mobility"
+msgstr "行为与行动"
+
+msgid "Seizure longer than 3 min, or more than one in a day"
+msgstr "抽搐超过 3 分钟，或一天内不止一次"
+
+msgid "One short seizure, now recovered"
+msgstr "一次短暂抽搐，现已恢复"
+
+msgid "Swollen, tight belly + trying to vomit with nothing coming up"
+msgstr "腹部肿胀紧绷＋干呕吐不出东西"
+
+msgid "Stomach & gut"
+msgstr "胃肠"
+
+msgid "Ate something poisonous (chocolate, grapes, lilies, meds, antifreeze...)"
+msgstr "吃了有毒的东西（巧克力、葡萄、百合、药物、防冻液等）"
+
+msgid "Straining to pee but little or nothing comes out"
+msgstr "用力排尿但尿很少或排不出"
+
+msgid "Toilet"
+msgstr "排泄"
+
+msgid "Bleeding that won't stop after 5 min of pressure"
+msgstr "按压 5 分钟仍止不住的出血"
+
+msgid "Injury"
+msgstr "受伤"
+
+msgid "Hit by a car, fell from height, or attacked by another animal"
+msgstr "被车撞、从高处坠落或被其他动物攻击"
+
+msgid "Heavy panting, drooling, very hot after heat/exercise"
+msgstr "在高温或运动后大口喘气、流口水、身体很烫"
+
+msgid "Sudden back-leg paralysis or cold back legs (cats)"
+msgstr "后腿突然瘫痪或后腿冰冷（猫）"
+
+msgid "Vomiting blood or passing black, tarry stool"
+msgstr "吐血或排出黑色柏油样便"
+
+msgid "Eye injury, or eye bulging out"
+msgstr "眼睛受伤或眼球突出"
+
+msgid "Eyes, ears & skin"
+msgstr "眼睛、耳朵与皮肤"
+
+msgid "In labour: straining 30+ min with no baby"
+msgstr "分娩中：用力 30 分钟以上仍未产出"
+
+msgid "Vomited 3+ times today"
+msgstr "今天呕吐 3 次以上"
+
+msgid "Diarrhoea for more than a day, or with blood"
+msgstr "腹泻超过一天，或带血"
+
+msgid "Hasn't eaten for 24 hours"
+msgstr "24 小时没有进食"
+
+msgid "No poop / far fewer droppings than normal"
+msgstr "没有排便 / 粪便比平时少很多"
+
+msgid "Limping and not putting weight on a leg"
+msgstr "跛行且一条腿不敢着地"
+
+msgid "Unusually tired or hiding for more than a day"
+msgstr "超过一天异常疲倦或躲起来"
+
+msgid "Suddenly drinking or peeing much more"
+msgstr "突然喝水或排尿明显增多"
+
+msgid "Blood in urine or peeing small amounts often"
+msgstr "尿中带血或频繁少量排尿"
+
+msgid "Squinting, red or cloudy eye"
+msgstr "眯眼、眼睛发红或浑浊"
+
+msgid "Bite wound or cut (not bleeding heavily)"
+msgstr "咬伤或割伤（出血不多）"
+
+msgid "Coughing for more than a couple of days"
+msgstr "咳嗽超过两三天"
+
+msgid "Painful ear, head tilt, or head shaking a lot"
+msgstr "耳朵疼、歪头或频繁甩头"
+
+msgid "Facial swelling or hives"
+msgstr "面部肿胀或荨麻疹"
+
+msgid "A lump that is growing quickly"
+msgstr "快速长大的肿块"
+
+msgid "Vomited once, now acting normal"
+msgstr "呕吐过一次，现在表现正常"
+
+msgid "Soft stool once or twice, otherwise fine"
+msgstr "软便一两次，其他都好"
+
+msgid "Skipped one meal, otherwise bright"
+msgstr "少吃了一顿，其他精神都好"
+
+msgid "Occasional sneezing"
+msgstr "偶尔打喷嚏"
+
+msgid "Mild scratching or itching"
+msgstr "轻微抓挠或发痒"
+
+msgid "Slight limp but still using the leg"
+msgstr "轻微跛行但仍在用这条腿"
+
+msgid "Small scrape or graze"
+msgstr "小擦伤"
+
+msgid "Go to a vet now"
+msgstr "立即就医"
+
+msgid "Call your vet or the nearest 24-hour emergency clinic on the way so they can prepare."
+msgstr "路上就致电兽医或最近的 24 小时急诊，让他们提前准备。"
+
+msgid "Keep your pet calm, warm and still. Carry them if they can't walk."
+msgstr "让宠物保持安静、保暖、少动。如果它走不了就抱着它。"
+
+msgid "Bring any packaging, plant or substance they ate."
+msgstr "带上它吃下的东西的包装、植物或物质。"
+
+msgid "Do not give human medicines or make them vomit unless a vet tells you to."
+msgstr "除非兽医指示，不要给人用药物，也不要催吐。"
+
+msgid "See a vet within 24 hours"
+msgstr "24 小时内看兽医"
+
+msgid "Call your vet today and describe the signs — they may want to see your pet sooner."
+msgstr "今天就联系兽医并描述症状——他们可能希望尽快看诊。"
+
+msgid "Write down when it started and anything that changed (food, walks, new plants)."
+msgstr "记下症状开始的时间和任何变化（食物、散步、新植物）。"
+
+msgid "Go straight to an emergency clinic if it gets worse or new signs appear."
+msgstr "如果情况恶化或出现新症状，立即去急诊。"
+
+msgid "Monitor at home"
+msgstr "居家观察"
+
+msgid "Keep an eye on them for the next 24 hours and note any changes."
+msgstr "接下来 24 小时密切观察，记录任何变化。"
+
+msgid "Make sure fresh water is available. For a single vomit, rest the stomach for a few hours, then offer a small bland meal."
+msgstr "确保有新鲜饮水。如果只吐了一次，先让胃休息几个小时，再喂少量清淡食物。"
+
+msgid "Call your vet if it continues past a day, or if things get worse."
+msgstr "如果持续超过一天或情况变差，请联系兽医。"
+
+msgid "A dip that lasts more than a day or two is worth a call to your vet, especially with any other change."
+msgstr "食欲下降超过一两天就值得联系兽医，尤其伴有其他变化时。"
+
+msgid "Persistent tiredness can be pain, fever or something internal. Note anything else unusual and check with your vet."
+msgstr "持续疲倦可能是疼痛、发烧或内部问题。记下其他异常并咨询兽医。"
+
+msgid "Keep water available and see a vet if it continues, contains blood, or comes with vomiting or lethargy."
+msgstr "保证饮水；如果持续、带血，或伴随呕吐或无精打采，请看兽医。"
+
+msgid "Repeated vomiting is a reason to book a check-up. Write down timing and what came up."
+msgstr "反复呕吐应预约检查。记下时间和吐出的东西。"
+
+msgid "One day is often nothing. If it happens again tomorrow, call your vet."
+msgstr "一天的话通常没事。如果明天还这样，请联系兽医。"
+
+msgid "Diarrhoea for 2+ days"
+msgstr "腹泻 2 天以上"
+
+msgid "Off food and low energy on the same day"
+msgstr "同一天食欲差且精力低"
+
+msgid "Mixed signals this week"
+msgstr "本周数据前后矛盾"
+
+msgid "In rabbits and guinea pigs this can mean GI stasis, which gets serious within hours. Call your vet today."
+msgstr "对兔子和豚鼠来说，这可能是胃肠停滞，数小时内就会变严重。请今天联系兽医。"
+
+msgid "Breakfast"
+msgstr "早餐"
+
+msgid "Dinner"
+msgstr "晚餐"
+
+msgid "Supper"
+msgstr "夜宵"
+
+msgid "Meal"
+msgstr "一餐"
+
+#, python-format
+msgid "%(meal)s: %(amount)s %(food)s"
+msgstr "%(meal)s：%(amount)s %(food)s"
+
+#, python-format
+msgid "at %(time)s"
+msgstr "%(time)s"
+
+#, python-format
+msgid " (dose %(n)s of %(total)s)"
+msgstr "（第 %(n)s/%(total)s 次）"
+
+#, python-format
+msgid "Give %(name)s %(dose)s"
+msgstr "给药 %(name)s %(dose)s"
+
+#, python-format
+msgid "Overdue since %(date)s"
+msgstr "%(date)s 起已逾期"
+
+#, python-format
+msgid "Overdue: %(names)s"
+msgstr "已逾期：%(names)s"
+
+#, python-format
+msgid "Book %(vaccine)s booster"
+msgstr "预约 %(vaccine)s 加强针"
+
+#, python-format
+msgid "It was due %(date)s."
+msgstr "原定于 %(date)s 接种。"
+
+#, python-format
+msgid "%(vaccine)s booster due %(date)s"
+msgstr "%(vaccine)s 加强针 %(date)s 到期"
+
+#, python-format
+msgid "Schedule %(vaccine)s booster"
+msgstr "安排 %(vaccine)s 加强针"
+
+#, python-format
+msgid "Due in %(n)s days."
+msgstr "%(n)s 天后到期。"
+
+#, python-format
+msgid "%(pct)s%% of routine tasks done over the past week"
+msgstr "过去一周完成了 %(pct)s%% 的日常任务"
+
+#, python-format
+msgid "%(m)s of %(t)s active minutes this week"
+msgstr "本周活动 %(m)s / %(t)s 分钟"
+
+msgid "Log more activity"
+msgstr "多记录一些活动"
+
+#, python-format
+msgid "%(n)s more minutes this week hits the target."
+msgstr "本周再活动 %(n)s 分钟就能达标。"
+
+#, python-format
+msgid "Last weighed %(date)s"
+msgstr "上次称重：%(date)s"
+
+msgid "Discuss weight change with your vet"
+msgstr "和兽医讨论体重变化"
+
+#, python-format
+msgid "%(pct)s%% in %(days)s days is more than normal drift."
+msgstr "%(days)s 天内变化 %(pct)s%%，超出正常波动。"
+
+msgid "Time for a weigh-in"
+msgstr "该称体重了"
+
+#, python-format
+msgid "Last one was %(n)s days ago."
+msgstr "上次是 %(n)s 天前。"
+
+#, python-format
+msgid "Refill %(name)s"
+msgstr "补充 %(name)s"
+
+#, python-format
+msgid "Runs out %(when)s (%(date)s)."
+msgstr "将在%(when)s用完（%(date)s）。"
+
+msgid "today"
+msgstr "今天"
+
+#, python-format
+msgid "in %(n)s days"
+msgstr " %(n)s 天后"
+
+#, python-format
+msgid "%(vaccine)s booster"
+msgstr "%(vaccine)s 加强针"
+
+msgid "Overdue"
+msgstr "已逾期"
+
+msgid "Due"
+msgstr "到期"
+
+#, python-format
+msgid "%(name)s turns %(n)s!"
+msgstr "%(name)s 满 %(n)s 岁啦！"
+
+msgid "Birthday"
+msgstr "生日"
+
+#, python-format
+msgid "%(name)s runs out"
+msgstr "%(name)s 将用完"
+
+#, python-format
+msgid "%(n)s doses left"
+msgstr "剩 %(n)s 剂"
+
+#, python-format
+msgid "%(name)s is eating less or not pooping today"
+msgstr "%(name)s 今天吃得少或没有排便"
+
+#, python-format
+msgid "%(name)s's appetite has been low %(n)s of the last 3 days"
+msgstr "%(name)s 最近 3 天中有 %(n)s 天食欲偏低"
+
+#, python-format
+msgid "Low energy on %(n)s of the last 5 days"
+msgstr "最近 5 天中有 %(n)s 天精力偏低"
+
+#, python-format
+msgid "Vomited on %(n)s days this week"
+msgstr "本周有 %(n)s 天呕吐"
+
+msgid "Earned"
+msgstr "已获得"
+
+msgid "Your progress"
+msgstr "你的进度"
+
+msgid "🏅 Achievements"
+msgstr "🏅 成就"
+
+#, python-format
+msgid "%(n)s of %(total)s earned · current streak %(days)s days"
+msgstr "已获得 %(n)s/%(total)s · 当前连续 %(days)s 天"
+
+msgid "Go to Today"
+msgstr "前往今天"
+
+msgid "AI features are off in the shared demo"
+msgstr "共享演示中已关闭 AI 功能"
+
+msgid "Create a free account to ask about your own pets."
+msgstr "免费注册即可询问你自己的宠物。"
+
+msgid "Create account"
+msgstr "创建账号"
+
+msgid "The assistant uses Anthropic's Claude. To switch it on, add your key to the"
+msgstr "助手使用 Anthropic 的 Claude。要启用它，请把密钥添加到"
+
+msgid ".env"
+msgstr ".env"
+
+msgid "file in the PawPal folder and restart the server:"
+msgstr "PawPal 文件夹中的文件并重启服务器："
+
+msgid "ANTHROPIC_API_KEY=sk-ant-..."
+msgstr "ANTHROPIC_API_KEY=sk-ant-..."
+
+#, python-format
+msgid "Keys are created at console.anthropic.com. Each question sends %(name)s's records and your message to the Claude API. Everything else in PawPal works without it."
+msgstr "密钥可在 console.anthropic.com 创建。每个问题都会把 %(name)s 的记录和你的消息发送到 Claude API。PawPal 的其他功能不需要它。"
+
+msgid "Question"
+msgstr "问题"
+
+msgid "Never miss a booster"
+msgstr "不再错过加强针"
+
+msgid "📆 Sync with your calendar"
+msgstr "📆 同步到你的日历"
+
+msgid "Subscribe once and vet appointments, vaccine boosters, medicine run-outs, reminders and birthdays appear in Google Calendar, Apple Calendar or Outlook — with alerts — and stay up to date automatically."
+msgstr "订阅一次，看诊预约、疫苗加强针、药物用完日期、提醒和生日就会出现在 Google 日历、Apple 日历或 Outlook 中——带提醒，并自动保持更新。"
+
+msgid "Your private calendar link"
+msgstr "你的私密日历链接"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "This link uses localhost. Calendar apps fetch it from the internet, so it will only work once PawPal is hosted (set PUBLIC_BASE_URL). Meanwhile you can download the .ics file and import it once."
+msgstr "此链接使用 localhost。日历应用通过互联网获取它，所以只有在 PawPal 部署上线后（设置 PUBLIC_BASE_URL）才能使用。在此之前，你可以下载 .ics 文件并导入一次。"
+
+msgid "download the .ics file"
+msgstr "下载 .ics 文件"
+
+msgid "🍎 Apple Calendar / Outlook"
+msgstr "🍎 Apple 日历 / Outlook"
+
+msgid "📅 Google Calendar"
+msgstr "📅 Google 日历"
+
+msgid "⬇ Download .ics"
+msgstr "⬇ 下载 .ics"
+
+msgid "Your current calendar subscription will stop updating. Continue?"
+msgstr "你当前的日历订阅将停止更新。继续吗？"
+
+msgid "↻ Revoke & create a new link"
+msgstr "↻ 作废并创建新链接"
+
+msgid "Anyone with the link can see your pet events — keep it private."
+msgstr "任何拿到链接的人都能看到你的宠物日程——请妥善保管。"
+
+msgid "What will appear (next 60 days)"
+msgstr "将显示的内容（未来 60 天）"
+
+msgid "Nothing scheduled yet."
+msgstr "暂无安排。"
+
+msgid "Plus yearly birthdays and every future booster."
+msgstr "另外还有每年的生日和以后的所有加强针。"
+
+msgid "Try the demo"
+msgstr "试用演示"
+
+msgid "Try the PawPal demo"
+msgstr "试用 PawPal 演示"
+
+msgid "Explore a household with Mochi the Shiba, Luna the senior cat and Biscuit the bunny. The demo is shared with other visitors and reset every day — please don't enter real personal details."
+msgstr "看看柴犬 Mochi、老年猫 Luna 和兔子 Biscuit 的一家。演示与其他访客共用并每天重置——请不要输入真实的个人信息。"
+
+msgid "You are logged in as"
+msgstr "你当前登录的账号是"
+
+msgid "Opening the demo will log you out of your own account."
+msgstr "打开演示会让你退出自己的账号。"
+
+msgid "Open the demo"
+msgstr "打开演示"
+
+msgid "Back"
+msgstr "返回"
+
+#, python-format
+msgid "Today: %(done)s/%(total)s done"
+msgstr "今天：已完成 %(done)s/%(total)s"
+
+msgid "open Today"
+msgstr "打开今天"
+
+#, python-format
+msgid "Add a birthdate in the Passport tab to get advice for %(name)s's life stage."
+msgstr "在“护照”标签中添加生日，即可获得适合 %(name)s 生命阶段的建议。"
+
+msgid "📋 Health records"
+msgstr "📋 健康记录"
+
+msgid "📅 Appointments"
+msgstr "📅 预约"
+
+msgid "🏃 Activities"
+msgstr "🏃 活动"
+
+msgid "🥗 Diet log"
+msgstr "🥗 饮食记录"
+
+msgid "🩺 Health monitor"
+msgstr "🩺 健康监测"
+
+msgid "No check-in"
+msgstr "未打卡"
+
+msgid "All normal"
+msgstr "一切正常"
+
+msgid "One thing off"
+msgstr "有一项异常"
+
+msgid "Several things off"
+msgstr "多项异常"
+
+msgid "Check in from the"
+msgstr "在"
+
+msgid "page in three taps. Alerts only appear when something repeats, so one odd day — or one mis-tap — won't raise a false alarm."
+msgstr "页面点三下即可打卡。只有情况反复出现才会提醒，所以某一天异常或点错一次都不会误报。"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Note (optional)"
+msgstr "备注（可选）"
+
+msgid "e.g. scratching left ear, ate grass"
+msgstr "例如：抓左耳、吃了草"
+
+msgid "🤢 Vomited"
+msgstr "🤢 呕吐"
+
+msgid "Save check-in"
+msgstr "保存打卡"
+
+msgid "One printable page with the last 30 days of check-ins, weight trend, meds, allergies, vaccines and your questions. Hand it over or show it on your phone — vets love this."
+msgstr "一页可打印的报告，包含近 30 天打卡、体重趋势、用药、过敏、疫苗和你的问题。交给兽医或在手机上展示——兽医很喜欢。"
+
+msgid "e.g. Is her weight loss from the thyroid meds?"
+msgstr "例如：她体重下降是甲状腺药物引起的吗？"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Mark asked"
+msgstr "标记为已问"
+
+msgid "Jot questions down as you think of them — they'll be printed on the vet report."
+msgstr "想到问题就记下来——它们会打印在看诊报告上。"
+
+msgid "Everything here becomes a checkbox on"
+msgstr "这里的每一项都会变成"
+
+msgid "at the right time of day — for you and for your sitter."
+msgstr "在合适时间出现的勾选项——你和代养人都能看到。"
+
+msgid "Remove this meal plan?"
+msgstr "删除这个喂食计划？"
+
+msgid "Remove"
+msgstr "删除"
+
+msgid "No meals planned yet."
+msgstr "还没有喂食计划。"
+
+msgid "📸 Scan a food label or diet sheet instead"
+msgstr "📸 改为扫描食品标签或饮食单"
+
+msgid "e.g. Royal Canin Adult"
+msgstr "例如：皇家成犬粮"
+
+msgid "Amount per meal"
+msgstr "每餐份量"
+
+msgid "e.g. 90g"
+msgstr "例如：90g"
+
+msgid "Meal 1"
+msgstr "第 1 餐"
+
+msgid "Meal 2"
+msgstr "第 2 餐"
+
+msgid "Meal 3"
+msgstr "第 3 餐"
+
+msgid "Type"
+msgstr "类型"
+
+msgid "Dry"
+msgstr "干粮"
+
+msgid "Wet"
+msgstr "湿粮"
+
+msgid "Raw"
+msgstr "生食"
+
+msgid "Fresh/cooked"
+msgstr "鲜食/熟食"
+
+msgid "Pellets"
+msgstr "颗粒粮"
+
+msgid "Notes for feeder"
+msgstr "给喂食者的备注"
+
+msgid "e.g. no chicken treats"
+msgstr "例如：不要给鸡肉零食"
+
+msgid "Save meal plan"
+msgstr "保存喂食计划"
+
+#, python-format
+msgid "stopped %(date)s"
+msgstr "%(date)s 已停用"
+
+#, python-format
+msgid "until %(date)s"
+msgstr "至 %(date)s"
+
+#, python-format
+msgid "course ended %(date)s"
+msgstr "%(date)s 疗程结束"
+
+#, python-format
+msgid "planned until %(date)s"
+msgstr "原计划至 %(date)s"
+
+msgid "enough for the course"
+msgstr "够用到疗程结束"
+
+#, python-format
+msgid "runs out %(date)s"
+msgstr "%(date)s 用完"
+
+msgid "+ doses"
+msgstr "+ 剂数"
+
+msgid "Refilled"
+msgstr "已补充"
+
+msgid "on hand"
+msgstr "现有剂数"
+
+msgid "Count your pills and we'll warn you before they run out"
+msgstr "数一下药片，我们会在用完前提醒你"
+
+msgid "Track supply"
+msgstr "跟踪存量"
+
+msgid "Delete this medication?"
+msgstr "删除这个药物？"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "No medications. Add flea, tick & worming preventatives here too."
+msgstr "没有药物。跳蚤、蜱虫和驱虫的预防用药也可以加在这里。"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "e.g. NexGard, Apoquel"
+msgstr "例如：NexGard、Apoquel"
+
+msgid "Dose"
+msgstr "剂量"
+
+msgid "e.g. 1 tablet"
+msgstr "例如：1 片"
+
+msgid "How often"
+msgstr "频率"
+
+msgid "Once daily"
+msgstr "每日一次"
+
+msgid "Twice daily"
+msgstr "每日两次"
+
+msgid "Three times daily"
+msgstr "每日三次"
+
+msgid "Every other day"
+msgstr "隔天一次"
+
+msgid "Weekly"
+msgstr "每周"
+
+msgid "Monthly"
+msgstr "每月"
+
+msgid "As needed"
+msgstr "按需"
+
+msgid "For"
+msgstr "用于"
+
+msgid "e.g. arthritis"
+msgstr "例如：关节炎"
+
+msgid "Start"
+msgstr "开始"
+
+msgid "End (optional)"
+msgstr "结束（可选）"
+
+msgid "Save medication"
+msgstr "保存药物"
+
+#, python-format
+msgid "Given %(date)s"
+msgstr "%(date)s 接种"
+
+msgid "Superseded"
+msgstr "已被更新"
+
+#, python-format
+msgid "Overdue %(n)sd"
+msgstr "逾期 %(n)s 天"
+
+#, python-format
+msgid "Due in %(n)sd"
+msgstr "%(n)s 天后到期"
+
+#, python-format
+msgid "Next %(date)s"
+msgstr "下次 %(date)s"
+
+msgid "Delete this record?"
+msgstr "删除这条记录？"
+
+msgid "No vaccinations recorded. Add the last ones from your vet card."
+msgstr "没有疫苗记录。请根据兽医卡添加最近的疫苗。"
+
+msgid "Vaccine"
+msgstr "疫苗"
+
+msgid "Pick or type"
+msgstr "选择或输入"
+
+msgid "Rabies"
+msgstr "狂犬病"
+
+msgid "Myxomatosis"
+msgstr "多发性黏液瘤病"
+
+msgid "Leptospirosis"
+msgstr "钩端螺旋体病"
+
+msgid "Bordetella (kennel cough)"
+msgstr "支气管败血波氏杆菌（犬窝咳）"
+
+msgid "Canine influenza"
+msgstr "犬流感"
+
+msgid "Core"
+msgstr "核心"
+
+msgid "Non-core"
+msgstr "非核心"
+
+msgid "Date given"
+msgstr "接种日期"
+
+msgid "Next booster"
+msgstr "下次加强针"
+
+msgid "In 1 year"
+msgstr "1 年后"
+
+msgid "In 3 years"
+msgstr "3 年后"
+
+msgid "In 4 weeks (puppy/kitten course)"
+msgstr "4 周后（幼犬/幼猫疗程）"
+
+msgid "In 6 months"
+msgstr "6 个月后"
+
+msgid "No booster"
+msgstr "无需加强针"
+
+msgid "Clinic"
+msgstr "诊所"
+
+msgid "Save vaccination"
+msgstr "保存疫苗"
+
+msgid "Remove allergy?"
+msgstr "删除这项过敏？"
+
+msgid "No known allergies."
+msgstr "没有已知过敏。"
+
+msgid "Allergic to"
+msgstr "过敏原"
+
+msgid "e.g. Chicken, Penicillin, Grass pollen"
+msgstr "例如：鸡肉、青霉素、草花粉"
+
+msgid "Medication"
+msgstr "药物"
+
+msgid "Environmental"
+msgstr "环境"
+
+msgid "Severity"
+msgstr "严重程度"
+
+msgid "Mild"
+msgstr "轻度"
+
+msgid "Moderate"
+msgstr "中度"
+
+msgid "Severe"
+msgstr "重度"
+
+msgid "Reaction"
+msgstr "反应"
+
+msgid "e.g. itchy ears, vomiting"
+msgstr "例如：耳朵痒、呕吐"
+
+msgid "Save allergy"
+msgstr "保存过敏"
+
+msgid "Allergies are shown in red at the top of the passport and sitter page."
+msgstr "过敏会以红色显示在护照和代养人页面的顶部。"
+
+#, python-format
+msgid "%(n)s days"
+msgstr "%(n)s 天"
+
+msgid "Weight chart"
+msgstr "体重图表"
+
+#, python-format
+msgid "%(name)s's weight changed %(pct)s%% in %(days)s days. Unplanned changes over ~10%% are worth mentioning to your vet."
+msgstr "%(name)s 的体重在 %(days)s 天内变化了 %(pct)s%%。非计划的变化超过约 10%% 值得告诉兽医。"
+
+msgid "In senior cats, weight loss can be an early sign of thyroid, kidney or dental problems."
+msgstr "对老年猫来说，体重下降可能是甲状腺、肾脏或牙齿问题的早期信号。"
+
+msgid "Log at least two weigh-ins to see a trend. Monthly is ideal."
+msgstr "至少记录两次体重才能看到趋势。最好每月一次。"
+
+msgid "Weight (kg)"
+msgstr "体重（公斤）"
+
+msgid "Save"
+msgstr "保存"
+
+#, python-format
+msgid "Tip: weigh yourself, then yourself holding %(name)s, and subtract."
+msgstr "小技巧：先称自己，再抱着 %(name)s 称，两者相减。"
+
+msgid "History"
+msgstr "历史记录"
+
+msgid "No weigh-ins yet."
+msgstr "还没有体重记录。"
+
+#, python-format
+msgid "Snap the back of the bag (calories, ingredients, feeding guide) or a written diet plan. PawPal works out %(name)s's portion per meal and checks it against allergies and toxic ingredients."
+msgstr "拍下包装背面（热量、配料、喂食指南）或书面饮食计划。PawPal 会算出 %(name)s 每餐的份量，并检查过敏原和有毒成分。"
+
+msgid "How to switch on"
+msgstr "如何启用"
+
+msgid "Needs the AI key (same as Ask PawPal). You can still type the calories in manually below."
+msgstr "需要 AI 密钥（与“问 PawPal”相同）。你也可以在下方手动输入热量。"
+
+msgid "kcal / day"
+msgstr "千卡 / 天"
+
+#, python-format
+msgid "Resting need %(rer)s kcal × %(f)s (%(why)s)"
+msgstr "静息需求 %(rer)s 千卡 × %(f)s（%(why)s）"
+
+#, python-format
+msgid ", calculated at an ideal weight of %(w)s kg"
+msgstr "，按理想体重 %(w)s 公斤计算"
+
+#, python-format
+msgid "Goal: lose about %(kg)s kg slowly (1–2%% of body weight per week). Weigh every 2 weeks and adjust with your vet."
+msgstr "目标：慢慢减掉约 %(kg)s 公斤（每周体重的 1–2%%）。每 2 周称重一次，并与兽医一起调整。"
+
+#, python-format
+msgid "%(name)s is very thin. Please see your vet before increasing food — sudden large meals can be dangerous for an underweight pet, and weight loss often has a medical cause."
+msgstr "%(name)s 非常瘦。增加食量前请先看兽医——突然大量进食对体重过轻的宠物可能有危险，而且消瘦往往有医学原因。"
+
+#, python-format
+msgid "%(name)s is on the thin side — check with your vet that there's no underlying cause."
+msgstr "%(name)s 偏瘦——请和兽医确认没有潜在病因。"
+
+msgid "Treat budget"
+msgstr "零食额度"
+
+#, python-format
+msgid "max 10% of the day"
+msgstr "最多占每日 10%"
+
+msgid "Per meal"
+msgstr "每餐"
+
+#, python-format
+msgid "%(n)s meals"
+msgstr "%(n)s 餐"
+
+msgid "a day"
+msgstr "每天"
+
+msgid "Add your food's calories to get grams/cups →"
+msgstr "添加食物热量即可算出克数/杯数 →"
+
+msgid "Uses the standard RER = 70 × kg"
+msgstr "使用标准公式 RER = 70 × 公斤"
+
+msgid "formula with life-stage factors. Every pet is different — use it as a starting point and adjust by body condition."
+msgstr "并结合生命阶段系数。每只宠物都不同——以此为起点，再根据体况调整。"
+
+msgid "Calorie maths isn't meaningful for this species — the diet is mostly unlimited hay plus measured greens and pellets. Ask your vet for a feeding plan."
+msgstr "热量计算对这个物种意义不大——饮食主要是不限量干草，加上定量的蔬菜和颗粒粮。请向兽医索取喂食计划。"
+
+#, python-format
+msgid "Add %(name)s's weight (Weight tab) to calculate daily calories."
+msgstr "添加 %(name)s 的体重（体重标签）即可计算每日热量。"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Activity level"
+msgstr "活动水平"
+
+msgid "Desexed"
+msgstr "已绝育"
+
+msgid "Yes"
+msgstr "是"
+
+msgid "No"
+msgstr "否"
+
+msgid "Body condition score"
+msgstr "体况评分"
+
+msgid "how?"
+msgstr "怎么评？"
+
+msgid "Not sure"
+msgstr "不确定"
+
+msgid "Ideal (4–5): ribs easy to feel under a thin layer of fat, visible waist from above, tummy tucks up from the side. 6–7: ribs hard to feel, waist barely visible. 8–9: no waist, fat over the back and base of tail."
+msgstr "理想（4–5）：隔着薄脂肪容易摸到肋骨，从上面看有腰身，从侧面看腹部上收。6–7：难以摸到肋骨，腰身几乎看不出。8–9：没有腰身，背部和尾根有脂肪堆积。"
+
+msgid "Food calories"
+msgstr "食物热量"
+
+msgid "from the bag, e.g. 380"
+msgstr "见包装，例如 380"
+
+msgid "per"
+msgstr "每"
+
+msgid "Update plan"
+msgstr "更新计划"
+
+#, python-format
+msgid "A one-page profile for vets, groomers, boarding and anyone who finds %(name)s. Print the QR on a tag or collar card."
+msgstr "给兽医、美容师、寄养处以及任何捡到 %(name)s 的人看的一页档案。把二维码打印在吊牌或项圈卡上。"
+
+msgid "Shows: photo, allergies, meds, feeding, vet & emergency contact, temperament. Never shows your address."
+msgstr "显示：照片、过敏、用药、喂食、兽医和紧急联系人、性格。绝不显示你的地址。"
+
+msgid "Heads-up: this link uses localhost, so it only works on this computer. Open PawPal via your network address (shown when the server starts) or set PUBLIC_BASE_URL before sharing or printing the QR."
+msgstr "注意：此链接使用 localhost，只能在这台电脑上使用。分享或打印二维码前，请通过网络地址打开 PawPal（服务器启动时会显示），或设置 PUBLIC_BASE_URL。"
+
+msgid "Open passport"
+msgstr "打开护照"
+
+msgid "📤 Share"
+msgstr "📤 分享"
+
+msgid "Old links and printed QR codes will stop working. Continue?"
+msgstr "旧链接和已打印的二维码将失效。继续吗？"
+
+msgid "↻ New link"
+msgstr "↻ 新链接"
+
+msgid "Send this to your pet sitter or family. They'll see today's routine with checkboxes, allergies, quirks and vet details — and every tick shows up on your Today page as"
+msgstr "把它发给代养人或家人。他们会看到今天带勾选框的日常任务、过敏、习性和兽医信息——每次打勾都会显示在你的“今天”页面上，标注为"
+
+msgid "“by sitter”"
+msgstr "“代养人完成”"
+
+msgid "Preview as sitter"
+msgstr "以代养人身份预览"
+
+msgid "Send via WhatsApp"
+msgstr "通过 WhatsApp 发送"
+
+msgid "The current sitter link will stop working. Continue?"
+msgstr "当前的代养人链接将失效。继续吗？"
+
+msgid "↻ Revoke & renew"
+msgstr "↻ 作废并更新"
+
+msgid "🚨 Lost mode is ON"
+msgstr "🚨 走失模式已开启"
+
+msgid "The passport now shows a LOST poster with a big call button."
+msgstr "护照现在显示为寻宠海报，带有大大的拨号按钮。"
+
+#, python-format
+msgid "Since %(date)s"
+msgstr "自 %(date)s 起"
+
+msgid "🖨️ Print poster"
+msgstr "🖨️ 打印海报"
+
+msgid "Spread the word"
+msgstr "帮忙转发"
+
+#, python-format
+msgid "LOST: %(name)s"
+msgstr "走失：%(name)s"
+
+#, python-format
+msgid "LOST %(species)s: %(name)s"
+msgstr "寻%(species)s：%(name)s"
+
+#, python-format
+msgid "Last seen near %(place)s"
+msgstr "最后出现在 %(place)s 附近"
+
+msgid "Please share and call if seen:"
+msgstr "请帮忙转发，见到请致电："
+
+msgid "Tip: post the Story image to Instagram & Facebook stories and local pet groups — most lost pets are found within a few km."
+msgstr "提示：把快拍图片发到 Instagram 和 Facebook 快拍以及本地宠物群——大多数走失宠物都在几公里内被找到。"
+
+msgid "📣 Share on social"
+msgstr "📣 分享到社交媒体"
+
+#, python-format
+msgid "%(name)s is home!"
+msgstr "%(name)s 回家了！"
+
+msgid "🚨 Lost pet mode"
+msgstr "🚨 走失宠物模式"
+
+msgid "One tap turns the passport into a LOST poster with your phone number and a printable flyer with QR code. Every minute counts."
+msgstr "一键把护照变成带你电话号码的寻宠海报，以及带二维码的可打印传单。分秒必争。"
+
+#, python-format
+msgid "Mark %(name)s as lost…"
+msgstr "把 %(name)s 标记为走失…"
+
+msgid "Last seen near"
+msgstr "最后出现地点"
+
+msgid "e.g. Tiong Bahru Park, near the playground"
+msgstr "例如：中峇鲁公园，游乐场附近"
+
+msgid "Message to finders"
+msgstr "给拾获者的话"
+
+msgid "e.g. Scared of strangers — please don't chase. Call me and stay nearby."
+msgstr "例如：怕生——请不要追赶。请打电话给我并留在附近。"
+
+msgid "Turn on lost mode"
+msgstr "开启走失模式"
+
+msgid "⚠️ Add an emergency phone number first so finders can reach you."
+msgstr "⚠️ 请先添加紧急电话，方便拾获者联系你。"
+
+msgid "Emergency & vet"
+msgstr "紧急联系人与兽医"
+
+msgid "Emergency contact name"
+msgstr "紧急联系人姓名"
+
+msgid "e.g. Alex (owner)"
+msgstr "例如：Alex（主人）"
+
+msgid "Emergency phone"
+msgstr "紧急电话"
+
+msgid "Vet name"
+msgstr "兽医姓名"
+
+msgid "Clinic phone"
+msgstr "诊所电话"
+
+#, python-format
+msgid "About %(name)s"
+msgstr "关于 %(name)s"
+
+msgid "Birthdate"
+msgstr "生日"
+
+msgid "Sex"
+msgstr "性别"
+
+msgid "Size"
+msgstr "体型"
+
+msgid "Microchip number"
+msgstr "芯片号码"
+
+msgid "Colour & markings"
+msgstr "毛色与特征"
+
+msgid "Helps finders recognise them"
+msgstr "帮助拾获者认出它"
+
+msgid "Temperament"
+msgstr "性格"
+
+msgid "e.g. Friendly but nervous with kids"
+msgstr "例如：友善，但对小孩紧张"
+
+msgid "Quirks & sitter notes"
+msgstr "习性与代养备注"
+
+msgid "Hiding spots, fears, tricks for giving pills…"
+msgstr "藏身处、害怕的东西、喂药技巧…"
+
+msgid "Show on the public passport"
+msgstr "在公开护照上显示"
+
+msgid "off by default; vets can scan the chip anyway"
+msgstr "默认关闭；兽医反正可以扫描芯片"
+
+msgid "always visible on your private sitter link"
+msgstr "在你的私密代养人链接上始终可见"
+
+msgid "Why each medicine is given"
+msgstr "每种药物的用途"
+
+msgid "Save passport details"
+msgstr "保存护照详情"
+
+msgid "Reading the label…"
+msgstr "正在读取标签…"
+
+msgid "This takes 10–30 seconds. The photo isn't stored."
+msgstr "需要 10–30 秒。照片不会被保存。"
+
+msgid "Scan failed."
+msgstr "扫描失败。"
+
+msgid "Could not reach PawPal. Check your connection."
+msgstr "无法连接 PawPal。请检查网络。"
+
+msgid "Food photo"
+msgstr "食物照片"
+
+msgid "Food label"
+msgstr "食品标签"
+
+msgid "Scan result"
+msgstr "扫描结果"
+
+msgid "low confidence"
+msgstr "低可信度"
+
+msgid "medium confidence"
+msgstr "中等可信度"
+
+msgid "high confidence"
+msgstr "高可信度"
+
+msgid "Portion for"
+msgstr "份量 ·"
+
+msgid "per meal"
+msgstr "每餐"
+
+msgid "cup"
+msgstr "杯"
+
+msgid "meals"
+msgstr "餐"
+
+msgid "kcal/day target (treats included)"
+msgstr "千卡/天目标（含零食）"
+
+msgid "Bag's guide for"
+msgstr "包装建议（体重"
+
+msgid "Ingredients"
+msgstr "配料"
+
+msgid "Calories will be saved to this pet's nutrition plan."
+msgstr "热量将保存到这只宠物的营养计划。"
+
+msgid "Add to Today as a meal plan:"
+msgstr "作为喂食计划添加到“今天”："
+
+msgid "Meals found:"
+msgstr "识别到的餐次："
+
+msgid "any time"
+msgstr "任意时间"
+
+msgid "Add anyway — I've checked the warnings above with my vet"
+msgstr "仍然添加——我已和兽医确认过上面的警告"
+
+msgid "Add these meals to Today"
+msgstr "把这些餐次添加到“今天”"
+
+msgid "Apply"
+msgstr "应用"
+
+msgid "Copied ✓"
+msgstr "已复制 ✓"
+
+msgid "You're offline"
+msgstr "你已离线"
+
+msgid "PawPal needs a connection for your pets' records. The Safety Center still works offline — useful if your pet just ate something at the park."
+msgstr "PawPal 需要联网才能查看宠物记录。安全中心离线也能用——如果宠物刚在公园吃了什么东西，正好派上用场。"
+
+msgid "🛟 Open Safety Center"
+msgstr "🛟 打开安全中心"
+
+msgid "Try again"
+msgstr "重试"
+
+#, python-format
+msgid "%(name)s's Pet Passport"
+msgstr "%(name)s 的宠物护照"
+
+msgid "Please help"
+msgstr "请帮忙"
+
+#, python-format
+msgid "Missing since %(date)s"
+msgstr "%(date)s 起走失"
+
+msgid "PawPal · Pet Passport"
+msgstr "PawPal · 宠物护照"
+
+#, python-format
+msgid "Call %(who)s"
+msgstr "致电 %(who)s"
+
+msgid "the owner"
+msgstr "主人"
+
+msgid "Looks like"
+msgstr "外貌"
+
+msgid "Microchipped"
+msgstr "已植入芯片"
+
+msgid "Yes — any vet can scan it"
+msgstr "是——任何兽医都能扫描"
+
+msgid "Weight"
+msgstr "体重"
+
+msgid "Medical:"
+msgstr "医疗："
+
+#, python-format
+msgid "%(allergen)s allergy"
+msgstr "%(allergen)s 过敏"
+
+msgid "Please don't feed unknown treats."
+msgstr "请不要喂不明零食。"
+
+msgid "Needs daily medication"
+msgstr "需要每日用药"
+
+msgid "QR code"
+msgstr "二维码"
+
+#, python-format
+msgid "Found %(name)s?"
+msgstr "捡到 %(name)s 了吗？"
+
+msgid "Scan to see this page with the latest info and a one-tap call button. Check for a microchip at any vet — it's free."
+msgstr "扫码查看此页面的最新信息和一键拨号按钮。任何兽医都可以免费检查芯片。"
+
+msgid "Allergies:"
+msgstr "过敏："
+
+msgid "Born"
+msgstr "出生"
+
+msgid "Human years"
+msgstr "人类年龄"
+
+msgid "Microchip"
+msgstr "芯片"
+
+msgid "Markings"
+msgstr "特征"
+
+#, python-format
+msgid "Getting to know %(name)s"
+msgstr "认识 %(name)s"
+
+msgid "Temperament:"
+msgstr "性格："
+
+msgid "🍽️ Feeding"
+msgstr "🍽️ 喂食"
+
+msgid "💊 Current medication"
+msgstr "💊 当前用药"
+
+msgid "💉 Vaccinations"
+msgstr "💉 疫苗"
+
+#, python-format
+msgid "given %(date)s"
+msgstr "%(date)s 接种"
+
+msgid "📞 Contacts"
+msgstr "📞 联系方式"
+
+msgid "No contacts added yet."
+msgstr "还没有添加联系方式。"
+
+msgid "Share on WhatsApp"
+msgstr "分享到 WhatsApp"
+
+msgid "🛟 Pet emergency guide"
+msgstr "🛟 宠物急救指南"
+
+msgid "Made with"
+msgstr "使用"
+
+#, python-format
+msgid "updated %(date)s"
+msgstr "更新于 %(date)s"
+
+msgid "Search foods and items"
+msgstr "搜索食物和物品"
+
+msgid "Species"
+msgstr "物种"
+
+msgid "Verdicts here are for dogs and cats. Rabbits, guinea pigs and birds react differently to many foods — use the symptom checker below and ask your vet."
+msgstr "这里的结论适用于猫狗。兔子、豚鼠和鸟对很多食物的反应不同——请使用下方的症状自查并咨询兽医。"
+
+msgid "General guidance compiled from published veterinary sources such as ASPCA Animal Poison Control and Pet Poison Helpline. Amount, size and health all matter — when in doubt, call your vet."
+msgstr "一般性指导，整理自 ASPCA 动物中毒控制中心和宠物中毒热线等公开兽医资料。份量、体型和健康状况都会影响结果——拿不准时请联系兽医。"
+
+msgid "The poison lines above are in the USA and may charge a fee. Elsewhere, call your own vet or the nearest 24-hour emergency clinic first."
+msgstr "以上中毒热线位于美国，可能收费。在其他地区，请先联系你的兽医或最近的 24 小时急诊。"
+
+#, python-format
+msgid "Caring for %(name)s"
+msgstr "照顾 %(name)s"
+
+msgid "Sitter checklist"
+msgstr "代养清单"
+
+msgid "Allergic to:"
+msgstr "过敏原："
+
+msgid "Please don't give any other food or medicine."
+msgstr "请不要给任何其他食物或药物。"
+
+msgid "Your name (shown to the owner)"
+msgstr "你的名字（主人可见）"
+
+#, python-format
+msgid "All done for today — thank you! %(name)s's human can see it."
+msgstr "今天全部完成——谢谢你！%(name)s 的主人能看到。"
+
+msgid "👋 Good to know"
+msgstr "👋 须知"
+
+msgid "📞 If something's wrong"
+msgstr "📞 如果出现问题"
+
+msgid "🛟 Ate something odd or seems unwell? Check the Safety Center →"
+msgstr "🛟 吃了奇怪的东西或看起来不舒服？查看安全中心 →"
+
+msgid "Could not save. Check your connection."
+msgstr "保存失败。请检查网络。"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Could not save the check-in. Try again."
+msgstr "打卡保存失败，请重试。"
+
+msgid "Could not save — check your connection and try again."
+msgstr "保存失败——请检查网络后重试。"
+
+msgid "desexed"
+msgstr "已绝育"
+
+msgid "entire"
+msgstr "未绝育"
+
+msgid "Owner"
+msgstr "主人"
+
+msgid "Generated by PawPal"
+msgstr "由 PawPal 生成"
+
+msgid "📝 Owner's questions"
+msgstr "📝 主人的问题"
+
+msgid "🩺 Daily check-ins · last 30 days"
+msgstr "🩺 每日打卡 · 近 30 天"
+
+msgid "/30 days logged"
+msgstr "/30 天已记录"
+
+msgid "low appetite"
+msgstr "食欲偏低"
+
+msgid "low energy"
+msgstr "精力偏低"
+
+msgid "soft/loose stool"
+msgstr "软便/稀便"
+
+msgid "vomiting"
+msgstr "呕吐"
+
+msgid "Change:"
+msgstr "变化："
+
+#, python-format
+msgid "over %(n)s days. Current %(w)s kg."
+msgstr "（%(n)s 天内）。当前 %(w)s 公斤。"
+
+msgid "Current:"
+msgstr "当前："
+
+msgid "No weigh-ins recorded."
+msgstr "没有体重记录。"
+
+#, python-format
+msgid "Est. energy need %(n)s kcal/day"
+msgstr "估计能量需求 %(n)s 千卡/天"
+
+#, python-format
+msgid "owner-scored BCS %(n)s/9"
+msgstr "主人评定体况 %(n)s/9"
+
+#, python-format
+msgid "Activity logged last 30 days: %(n)s min"
+msgstr "近 30 天记录的活动：%(n)s 分钟"
+
+msgid "💊 Current medications"
+msgstr "💊 当前用药"
+
+#, python-format
+msgid "since %(date)s"
+msgstr "自 %(date)s 起"
+
+msgid "None"
+msgstr "无"
+
+msgid "🍽️ Diet"
+msgstr "🍽️ 饮食"
+
+msgid "Not recorded"
+msgstr "未记录"
+
+msgid "Given"
+msgstr "接种日期"
+
+msgid "Next due"
+msgstr "下次到期"
+
+msgid "None recorded"
+msgstr "无记录"
+
+msgid "📋 Recent history"
+msgstr "📋 近期病史"
+
+msgid "🗒️ Vet's notes"
+msgstr "🗒️ 兽医备注"
+
+msgid "🖨️ Print / save as PDF"
+msgstr "🖨️ 打印 / 保存为 PDF"
+
+#, python-format
+msgid "Back to %(name)s"
+msgstr "返回 %(name)s"
+
+msgid "Appointments"
+msgstr "预约"
+
+#, python-format
+msgid "%(n)s likes"
+msgstr "%(n)s 个赞"
+
+#, python-format
+msgid "%(n)s comments"
+msgstr "%(n)s 条评论"
+
+msgid "💬 Comment"
+msgstr "💬 评论"
+
+msgid "Your pet deserves a PawPal 🐾"
+msgstr "你的宠物值得拥有 PawPal 🐾"
+
+msgid "Daily care checklist, wellness score, vaccine reminders, a shareable pet passport and a lost-pet poster in one tap."
+msgstr "每日护理清单、健康评分、疫苗提醒、可分享的宠物护照，以及一键生成寻宠海报。"
+
+msgid "Join free"
+msgstr "免费加入"
+
+msgid "or look around the demo first"
+msgstr "或先看看演示"
+
+msgid "Removed."
+msgstr "已删除。"
+
+msgid "Check-in saved."
+msgstr "打卡已保存。"
+
+msgid "Nutrition plan updated."
+msgstr "营养计划已更新。"
+
+msgid "New calendar link created. Re-subscribe with the new link; the old one has stopped working."
+msgstr "已创建新的日历链接。请用新链接重新订阅；旧链接已失效。"
+
+msgid "Welcome to the demo! Everything here is sample data — tick things off, explore, break stuff."
+msgstr "欢迎来到演示！这里都是示例数据——随便打勾、探索、折腾吧。"
+
+msgid "Food and amount are required."
+msgstr "请填写食物和份量。"
+
+#, python-format
+msgid "Meal plan added for %(name)s — it now appears on your Today list."
+msgstr "已为 %(name)s 添加喂食计划——现在会出现在你的“今天”清单上。"
+
+msgid "Medicine name and dose are required."
+msgstr "请填写药名和剂量。"
+
+#, python-format
+msgid "%(name)s added — doses will show up on Today."
+msgstr "已添加 %(name)s——每次用药都会显示在“今天”上。"
+
+msgid "Vaccine name and date given are required."
+msgstr "请填写疫苗名称和接种日期。"
+
+#, python-format
+msgid "%(name)s recorded."
+msgstr "已记录 %(name)s。"
+
+msgid "What is the allergy to?"
+msgstr "对什么过敏？"
+
+msgid "Allergy saved — it will be shown prominently on the passport."
+msgstr "过敏已保存——会醒目地显示在护照上。"
+
+msgid "Enter a weight between 0.01 and 250 kg."
+msgstr "请输入 0.01 到 250 公斤之间的体重。"
+
+#, python-format
+msgid "Weigh-in saved: %(w)s kg."
+msgstr "体重已保存：%(w)s 公斤。"
+
+msgid "Passport details saved."
+msgstr "护照详情已保存。"
+
+#, python-format
+msgid "So glad %(name)s is home! 🎉 The passport is back to normal."
+msgstr "太好了，%(name)s 回家了！🎉 护照已恢复正常。"
+
+msgid "Lost mode is on. Share the poster — anyone who scans the QR code can call you."
+msgstr "走失模式已开启。分享海报——任何人扫码都能直接打给你。"
+
+msgid "New sitter link created. The old link no longer works."
+msgstr "已创建新的代养人链接，旧链接已失效。"
+
+msgid "New passport link created. Old links and printed QR codes no longer work."
+msgstr "已创建新的护照链接，旧链接和已打印的二维码已失效。"
+
+msgid "Check-in cleared."
+msgstr "打卡已清除。"
+
+#, python-format
+msgid "Refill logged: %(n)s doses of %(name)s on hand."
+msgstr "已记录补充：%(name)s 现有 %(n)s 剂。"
+
+msgid "calories saved to the nutrition plan"
+msgstr "热量已保存到营养计划"
+
+msgid "meal plan added to Today"
+msgstr "喂食计划已添加到“今天”"
+
+#, python-format
+msgid "Done: %(list)s."
+msgstr "完成：%(list)s。"
+
+msgid "Nothing to apply."
+msgstr "没有需要应用的内容。"
+
+msgid "That microchip number is already used by another pet."
+msgstr "这个芯片号码已被另一只宠物使用。"
+
+#, python-format
+msgid "Got it — %(n)s doses of %(name)s on hand. We'll warn you before it runs out."
+msgstr "收到——%(name)s 现有 %(n)s 剂。我们会在用完前提醒你。"
+
+#, python-format
+msgid "Stopped tracking supply for %(name)s."
+msgstr "已停止跟踪 %(name)s 的存量。"
+
+#, python-format
+msgid "%(n)s meals added to Today"
+msgstr "已添加 %(n)s 餐到“今天”"
+
+#, python-format
+msgid "%(name)s deleted."
+msgstr "已删除 %(name)s。"
+
+#, python-format
+msgid "Welcome to the family, %(name)s! 🎉 Add a meal plan below and it will show up on your Today list."
+msgstr "欢迎 %(name)s 加入大家庭！🎉 在下方添加喂食计划，它就会出现在你的“今天”清单上。"
+
+#, python-format
+msgid "%(name)s updated."
+msgstr "%(name)s 已更新。"
+
+msgid "Pet name and species are required!"
+msgstr "请填写宠物名字和物种！"
+
+msgid "Pet passport"
+msgstr "宠物护照"
+
+msgid "Scan for care info"
+msgstr "扫码查看护理信息"
+
+msgid "Scan for details"
+msgstr "扫码查看详情"
+
+msgid "From the PawPal community"
+msgstr "来自 PawPal 社区"
+
+msgid "Lost pet - please share"
+msgstr "走失宠物 - 请帮忙转发"
+
+#, python-format
+msgid "LOST %(species)s"
+msgstr "寻%(species)s启事"
+
+#, python-format
+msgid "Meet %(name)s!"
+msgstr "认识一下 %(name)s！"
+
+#, python-format
+msgid "Call %(phone)s"
+msgstr "请致电 %(phone)s"
+
+msgid "See details"
+msgstr "查看详情"
+
+#, python-format
+msgid "Schedule \"%(freq)s\" not recognised — check the dose plan with your vet"
+msgstr "无法识别用药频率“%(freq)s”——请与兽医确认用药计划"
+
+#, python-format
+msgid "This looks like food made for %(target)s, not for a %(species)s."
+msgstr "这看起来是给 %(target)s 吃的食物，不适合%(species)s。"
+
+msgid "Couldn't read a food label or meal plan"
+msgstr "无法读取食品标签或喂食计划"
+
+msgid "Try again in good light, close enough that the small print is sharp."
+msgstr "请在光线充足处靠近拍摄，让小字清晰后重试。"
+
+msgid "Dog food lacks taurine and other nutrients cats need — not suitable as a main diet."
+msgstr "狗粮缺乏猫需要的牛磺酸等营养——不适合作为主食。"
+
+msgid "Different species"
+msgstr "物种不符"
+
+msgid "Growth formula"
+msgstr "成长配方"
+
+#, python-format
+msgid "This is a %(stage)s food — richer than %(name)s needs as an adult."
+msgstr "这是 %(stage)s 配方——对已成年的 %(name)s 来说营养过于丰富。"
+
+#, python-format
+msgid "High fat (%(n)s%%)"
+msgstr "高脂肪（%(n)s%%）"
+
+msgid "Rich foods can trigger pancreatitis in sensitive dogs; fine for active dogs."
+msgstr "油腻食物可能诱发敏感犬只的胰腺炎；活跃的狗没问题。"
+
+msgid "Calories can't be read from a bowl photo"
+msgstr "无法从碗里的食物照片读出热量"
+
+msgid "Portion size and recipe aren't visible. Scan the food's label instead for accurate portions."
+msgstr "份量和配方看不出来。请改为扫描食品标签以获得准确份量。"
+
+msgid "Hard-to-read photo — check the numbers"
+msgstr "照片不太清楚——请核对数字"
+
+msgid "Some of the label was unclear. Compare the calories and ingredients with the pack before saving."
+msgstr "标签有部分不清楚。保存前请对照包装核对热量和配料。"
+
+msgid "Calories look wrong"
+msgstr "热量看起来不对"
+
+#, python-format
+msgid "The reading \"%(v)s %(unit)s\" is outside the normal range for this kind of food (%(lo)s–%(hi)s). Check the label and type the calories in by hand."
+msgstr "读取到的“%(v)s %(unit)s”超出了这类食物的正常范围（%(lo)s–%(hi)s）。请核对标签并手动输入热量。"
+
+#, python-format
+msgid "Contains %(allergen)s — %(name)s is allergic"
+msgstr "含有 %(allergen)s——%(name)s 对此过敏"
+
+#, python-format
+msgid "Found in: %(where)s. Recorded reaction: %(reaction)s."
+msgstr "出现在：%(where)s。记录的反应：%(reaction)s。"
+
+#, python-format
+msgid "%(label)s found"
+msgstr "发现%(label)s"
+
+#, python-format
+msgid "%(label)s %(why)s Found in: %(where)s. Don't feed this — check with your vet."
+msgstr "%(label)s：%(why)s 出现在：%(where)s。不要喂——请咨询兽医。"
+
+#, python-format
+msgid "Contains %(label)s"
+msgstr "含有%(label)s"
+
+#, python-format
+msgid "%(label)s %(why)s Found in: %(where)s. Worth asking your vet about."
+msgstr "%(label)s：%(why)s 出现在：%(where)s。值得问问兽医。"
+
+msgid "Add a weight to get portions"
+msgstr "添加体重以计算份量"
+
+#, python-format
+msgid "Log %(name)s's weight to calculate grams or cups per meal."
+msgstr "记录 %(name)s 的体重，即可算出每餐的克数或杯数。"
+
+msgid "No known toxic ingredients spotted"
+msgstr "未发现已知有毒成分"
+
+msgid "Based on the ingredients we could read."
+msgstr "基于我们能读取到的配料。"
+
+#, python-format
+msgid "Couldn't check \"%(allergen)s\" automatically"
+msgstr "无法自动检查“%(allergen)s”"
+
+msgid "PawPal doesn't recognise this allergen name, so read the ingredient list yourself."
+msgstr "PawPal 不认识这个过敏原名称，请自己查看配料表。"
+
+#, python-format
+msgid "No %(allergen)s found in the ingredients"
+msgstr "配料中未发现 %(allergen)s"
+
+msgid "Always double-check the full pack — \"animal fat\" or \"digest\" can hide sources."
+msgstr "务必仔细查看整个包装——“动物脂肪”或“消化物”可能隐藏来源。"
+
+#, python-format
+msgid "The bag suggests ~%(n)s%% more than PawPal"
+msgstr "包装建议比 PawPal 多约 %(n)s%%"
+
+#, python-format
+msgid "Pack guides are written for active, intact animals. Going by %(name)s's profile is usually closer — then adjust by body condition."
+msgstr "包装指南是按活跃、未绝育的动物写的。按 %(name)s 的档案计算通常更准确——再根据体况调整。"
+
+#, python-format
+msgid "The bag suggests ~%(n)s%% less than PawPal"
+msgstr "包装建议比 PawPal 少约 %(n)s%%"
+
+msgid "Watch weight and body condition for a few weeks and adjust."
+msgstr "观察几周体重和体况后再调整。"
+
+msgid "yesterday"
+msgstr "昨天"
+
+#, python-format
+msgid "%(name)s was eating less or not pooping %(when)s"
+msgstr "%(name)s %(when)s吃得少或没有排便"
+
+#, python-format
+msgid "%(name)s's appetite and energy answers swing between extremes day to day, so PawPal isn't reading patterns from them. Tap only what you actually saw — leaving a row blank is fine."
+msgstr "%(name)s 的食欲和精力记录每天在两个极端之间摇摆，所以 PawPal 不会据此判断规律。只点你真正看到的——某一行留空也没关系。"
+
+msgid "causes a dangerous drop in blood sugar and liver damage in dogs."
+msgstr "会让狗血糖危险地下降并损伤肝脏。"
+
+msgid "Xylitol (birch sugar)"
+msgstr "木糖醇（桦木糖）"
+
+msgid "is xylitol — dangerous low blood sugar in dogs."
+msgstr "就是木糖醇——会让狗出现危险的低血糖。"
+
+msgid "Grapes"
+msgstr "葡萄"
+
+msgid "can cause sudden kidney failure."
+msgstr "可能导致急性肾衰竭。"
+
+msgid "Raisins"
+msgstr "葡萄干"
+
+msgid "Sultanas"
+msgstr "无核葡萄干"
+
+msgid "Currants"
+msgstr "醋栗干"
+
+msgid "contains theobromine, which is toxic to pets."
+msgstr "含可可碱，对宠物有毒。"
+
+msgid "Cocoa"
+msgstr "可可"
+
+msgid "cause weakness, tremors and fever in dogs."
+msgstr "会让狗无力、颤抖和发烧。"
+
+msgid "Caffeine"
+msgstr "咖啡因"
+
+msgid "causes a racing heart, tremors and seizures."
+msgstr "会引起心跳加快、颤抖和抽搐。"
+
+msgid "Coffee"
+msgstr "咖啡"
+
+msgid "contains caffeine — racing heart, tremors and seizures."
+msgstr "含咖啡因——心跳加快、颤抖和抽搐。"
+
+msgid "pets are far more sensitive to alcohol than people."
+msgstr "宠物对酒精远比人敏感。"
+
+msgid "Onion"
+msgstr "洋葱"
+
+msgid "can damage red blood cells (anaemia), especially in cats."
+msgstr "会破坏红细胞（贫血），对猫尤甚。"
+
+msgid "Garlic"
+msgstr "大蒜"
+
+msgid "Chives"
+msgstr "韭菜"
+
+msgid "can damage red blood cells (anaemia)."
+msgstr "会破坏红细胞（贫血）。"
+
+msgid "Leek"
+msgstr "韭葱"
+
+msgid "larger amounts cause disorientation and a fast heart rate."
+msgstr "大量食用会导致神志不清和心跳加快。"
+
+msgid "Propylene glycol"
+msgstr "丙二醇"
+
+msgid "changes red blood cells in cats and isn't allowed in cat food."
+msgstr "会改变猫的红细胞，猫粮中不允许添加。"
+
+msgid "contains persin, which is toxic to rabbits and birds."
+msgstr "含甘油酸（persin），对兔子和鸟有毒。"
+
+msgid "puppy under 4 months"
+msgstr "4 个月以下幼犬"
+
+msgid "growing puppy"
+msgstr "成长中的幼犬"
+
+msgid "weight-loss plan (at ideal weight)"
+msgstr "减重计划（按理想体重）"
+
+msgid "weight gain"
+msgstr "增重"
+
+msgid "working dog"
+msgstr "工作犬"
+
+msgid "very active"
+msgstr "非常活跃"
+
+msgid "senior / low activity"
+msgstr "老年 / 活动少"
+
+msgid "neutered adult"
+msgstr "已绝育成年"
+
+msgid "intact adult"
+msgstr "未绝育成年"
+
+msgid "adult (desexed status unknown — assumed desexed)"
+msgstr "成年（绝育状态未知——按已绝育计算）"
+
+msgid "growing kitten"
+msgstr "成长中的幼猫"
+
+msgid "indoor / low activity"
+msgstr "室内 / 活动少"
+
+msgid "Male"
+msgstr "公"
+
+msgid "Female"
+msgstr "母"
+
+msgid "100g"
+msgstr "100 克"
+
+msgid "can"
+msgstr "罐"
+
+msgid "pouch"
+msgstr "袋"
+
+msgid "Hamster"
+msgstr "仓鼠"
+
+msgid "Bird"
+msgstr "鸟"
+
+msgid "Fish"
+msgstr "鱼"
+
+msgid "Please log in to access this page."
+msgstr "请先登录再访问此页面。"
+
+#, python-format
+msgid "%(n)s month"
+msgstr "%(n)s 个月"
+
+#, python-format
+msgid "%(n)s months"
+msgstr "%(n)s 个月"
+
+#, python-format
+msgid "%(n)s year"
+msgstr "%(n)s 岁"
+
+#, python-format
+msgid "%(n)s years"
+msgstr "%(n)s 岁"
+
+msgid "neutered"
+msgstr "已绝育"
+
+msgid "spayed"
+msgstr "已绝育"
+
+msgid "Low — couch potato / indoor"
+msgstr "低——宅家 / 室内"
+
+msgid "High — very active"
+msgstr "高——非常活跃"
+
+msgid "Working / sport dog"
+msgstr "工作犬 / 运动犬"
+
+msgid "Emaciated"
+msgstr "极度消瘦"
+
+msgid "Very thin"
+msgstr "非常瘦"
+
+msgid "Thin"
+msgstr "偏瘦"
+
+msgid "Lean (ideal)"
+msgstr "精瘦（理想）"
+
+msgid "Ideal"
+msgstr "理想"
+
+msgid "Slightly heavy"
+msgstr "略重"
+
+msgid "Overweight"
+msgstr "超重"
+
+msgid "Obese"
+msgstr "肥胖"
+
+msgid "Severely obese"
+msgstr "严重肥胖"
+
+msgid "100 g"
+msgstr "100 克"
+
+msgid "Small"
+msgstr "小型"
+
+msgid "Medium"
+msgstr "中型"
+
+msgid "Large"
+msgstr "大型"
+
+msgid "Giant"
+msgstr "巨型"
+
+msgid "overdue"
+msgstr "已逾期"
+
+msgid "valid to"
+msgstr "有效期至"
+
+msgid "Print poster"
+msgstr "打印海报"
+
+msgid "Print / save PDF"
+msgstr "打印 / 保存 PDF"
+
+msgid "not scored"
+msgstr "不计分"
+
+msgid "Partly filled in"
+msgstr "部分填写"
+
+msgid "doses on hand"
+msgstr "现有剂数"
+
+msgid "Count the doses you have (one dose = what you give each time) and we'll warn you before they run out"
+msgstr "数一下现有剂数（一剂 = 每次给的量），我们会在用完前提醒你"
+
+msgid "Calorie guidance isn't available for this species yet — please ask your vet or a specialist about the right diet."
+msgstr "暂时无法为这个物种提供热量建议——请向兽医或专科医生咨询合适的饮食。"
+
+msgid "Replace the current meal plan (recommended — portions assume this is the main food)"
+msgstr "替换当前喂食计划（推荐——份量按这是主食计算）"
+
+msgid "Needs regular medication"
+msgstr "需要定期用药"
+
+msgid "Nothing to save — tap at least one thing you saw."
+msgstr "没有可保存的内容——请至少点一项你看到的情况。"
+
+#, python-format
+msgid "These meals contain something %(name)s is allergic to or that is toxic. Tick \"Add anyway\" only after checking with your vet."
+msgstr "这些餐食含有 %(name)s 过敏或有毒的东西。请先咨询兽医，确认后再勾选“仍然添加”。"
+
+#, python-format
+msgid "Why might %(name)s be losing weight?"
+msgstr "%(name)s 为什么会体重下降？"
+
+#, python-format
+msgid "Why might %(name)s be gaining weight?"
+msgstr "%(name)s 为什么会体重增加？"
+
+#, python-format
+msgid "%(alert)s — should I be worried?"
+msgstr "%(alert)s——我需要担心吗？"
+
+#, python-format
+msgid "What side effects of %(med)s should I watch for?"
+msgstr "%(med)s 有哪些副作用需要留意？"
+
+#, python-format
+msgid "Suggest some healthy treats for %(name)s without %(allergen)s."
+msgstr "推荐一些不含 %(allergen)s、适合 %(name)s 的健康零食。"
+
+#, python-format
+msgid "How can I keep %(name)s comfortable as a senior?"
+msgstr "%(name)s 步入老年，怎样让它更舒服？"
+
+#, python-format
+msgid "How do I stop %(name)s pulling on the lead?"
+msgstr "怎样让 %(name)s 散步时不再拽绳？"
+
+#, python-format
+msgid "Is it too hot to walk %(name)s at midday?"
+msgstr "中午带 %(name)s 散步会不会太热？"
+
+#, python-format
+msgid "How can I get %(name)s to drink more water?"
+msgstr "怎样让 %(name)s 多喝水？"
+
+#, python-format
+msgid "Why does %(name)s knead blankets?"
+msgstr "%(name)s 为什么会踩奶？"
+
+#, python-format
+msgid "Which greens are safe for %(name)s every day?"
+msgstr "哪些蔬菜适合 %(name)s 每天吃？"
+
+#, python-format
+msgid "How do I trim %(name)s's nails safely?"
+msgstr "怎样安全地给 %(name)s 剪指甲？"
+
+#, python-format
+msgid "What does a healthy daily routine look like for %(name)s?"
+msgstr "%(name)s 健康的日常作息是怎样的？"
+
+msgid "I can't help with that one. For anything about your pet's health, your vet is the best person to ask — and if it might be an emergency, call them now."
+msgstr "这个问题我帮不上忙。关于宠物健康的事，兽医是最合适的人——如果可能是紧急情况，请立即联系他们。"
+
+msgid "(Answer cut short — ask me to continue.)"
+msgstr "（回答被截断——请让我继续。）"
+
+msgid "Sorry, I didn't get an answer that time. Please try again."
+msgstr "抱歉，这次没有得到回答。请重试。"
+
+msgid "Enter a number of doses between 0 and 10,000."
+msgstr "请输入 0 到 10,000 之间的剂数。"
+
+#, python-format
+msgid "This food contains something %(name)s is allergic to or that is toxic. Tick \"Add anyway\" only after checking with your vet."
+msgstr "这种食物含有 %(name)s 过敏或有毒的东西。请先咨询兽医，确认后再勾选“仍然添加”。"
+
+msgid "Chocolate"
+msgstr "巧克力"
+
+msgid "Contains theobromine and caffeine. Dark and baking chocolate are the most dangerous; a small bar can poison a small dog."
+msgstr "含可可碱和咖啡因。黑巧克力和烘焙用巧克力最危险，一小块就可能让小型犬中毒。"
+
+msgid "Note the type and amount, then call your vet or a poison line immediately. Do not wait for symptoms."
+msgstr "记下巧克力的种类和数量，立即联系兽医或中毒热线，不要等出现症状。"
+
+msgid "Grapes & raisins"
+msgstr "葡萄和葡萄干"
+
+msgid "Can cause sudden kidney failure. There is no known safe amount — some dogs react to a handful."
+msgstr "可能导致急性肾衰竭，没有已知的安全剂量——有些狗吃一小把就会出事。"
+
+msgid "Call your vet now. Early decontamination is far more effective than treatment later."
+msgstr "立即联系兽医。尽早催吐清除比事后治疗有效得多。"
+
+msgid "Xylitol"
+msgstr "木糖醇"
+
+msgid "Causes a rapid insulin release and dangerous low blood sugar within 30-60 min; larger doses damage the liver."
+msgstr "会引起胰岛素大量释放，30–60 分钟内出现危险的低血糖；剂量大时还会损伤肝脏。"
+
+msgid "Emergency for dogs — go to a vet now. Check labels of peanut butter and \"sugar-free\" products."
+msgstr "对狗是紧急情况——立即就医。注意检查花生酱和“无糖”产品的标签。"
+
+msgid "Onion, garlic & chives"
+msgstr "洋葱、大蒜和韭菜"
+
+msgid "Damage red blood cells (anaemia). Cats are more sensitive than dogs. Powders and concentrated forms are worse."
+msgstr "会破坏红细胞（导致贫血）。猫比狗更敏感，粉末和浓缩形式更危险。"
+
+msgid "Call your vet with the amount eaten; symptoms can take days to appear."
+msgstr "告诉兽医吃了多少；症状可能几天后才出现。"
+
+msgid "Macadamia nuts"
+msgstr "夏威夷果"
+
+msgid "Cause weakness (especially back legs), vomiting, tremors and fever in dogs."
+msgstr "会让狗出现无力（尤其后腿）、呕吐、颤抖和发烧。"
+
+msgid "Call your vet. Usually recover with care, but chocolate-coated nuts are an emergency."
+msgstr "联系兽医。通常经护理可恢复，但巧克力夹心的夏威夷果属于紧急情况。"
+
+msgid "Alcohol"
+msgstr "酒精"
+
+msgid "Pets are far more sensitive than people: vomiting, wobbliness, low blood sugar, breathing problems."
+msgstr "宠物比人敏感得多：会呕吐、走路不稳、低血糖、呼吸问题。"
+
+msgid "Go to a vet now."
+msgstr "立即就医。"
+
+msgid "Raw bread dough"
+msgstr "生面团"
+
+msgid "Expands in the warm stomach (bloat) and the fermenting yeast produces alcohol."
+msgstr "会在温暖的胃里膨胀（胃胀），发酵的酵母还会产生酒精。"
+
+msgid "Coffee, tea & caffeine"
+msgstr "咖啡、茶和咖啡因"
+
+msgid "Causes restlessness, racing heart, tremors and seizures. Grounds, beans and pills are concentrated."
+msgstr "会引起烦躁、心跳加快、颤抖和抽搐。咖啡渣、咖啡豆和药片浓度很高。"
+
+msgid "Call your vet with what and how much."
+msgstr "告诉兽医吃了什么、吃了多少。"
+
+msgid "Avocado"
+msgstr "牛油果"
+
+msgid "The flesh is low risk for dogs and cats, but the pit is a choking/blockage hazard and it is very fatty. Highly toxic to birds and rabbits."
+msgstr "果肉对猫狗风险较低，但果核可能噎住或堵塞肠道，而且脂肪很高。对鸟和兔子剧毒。"
+
+msgid "Small bits of flesh are usually fine. Call a vet if the pit was swallowed."
+msgstr "少量果肉通常没事。如果吞了果核，请联系兽医。"
+
+msgid "Cooked bones"
+msgstr "煮熟的骨头"
+
+msgid "Cooked bones splinter and can pierce or block the gut."
+msgstr "熟骨头容易碎裂，可能刺穿或堵塞肠道。"
+
+msgid "Watch for vomiting, straining or a painful belly — call your vet if any appear."
+msgstr "留意呕吐、排便费力或腹痛——出现任何一种都要联系兽医。"
+
+msgid "Fatty scraps"
+msgstr "高脂剩菜"
+
+msgid "Rich fatty meals are a classic trigger for pancreatitis, especially in small dogs."
+msgstr "油腻的大餐是引发胰腺炎的典型原因，小型犬尤其常见。"
+
+msgid "Skip it. Vomiting and a hunched painful posture after a fatty meal need a vet."
+msgstr "别喂。吃了油腻食物后呕吐、弓背疼痛需要看兽医。"
+
+msgid "Milk & dairy"
+msgstr "牛奶和乳制品"
+
+msgid "Most adult cats and many dogs are lactose intolerant — diarrhoea and gas are common."
+msgstr "大多数成年猫和很多狗乳糖不耐受——常见腹泻和胀气。"
+
+msgid "Tiny amounts of plain yogurt or cheese are fine for most; skip milk."
+msgstr "少量原味酸奶或奶酪大多没问题；牛奶就别喂了。"
+
+msgid "Cheese"
+msgstr "奶酪"
+
+msgid "Fine as a tiny training treat but high in fat and salt."
+msgstr "作为一小块训练零食没问题，但脂肪和盐分都高。"
+
+msgid "Pea-sized pieces only."
+msgstr "每次只给豌豆大小。"
+
+msgid "Salty snacks"
+msgstr "咸味零食"
+
+msgid "Small amounts cause thirst; large amounts (rock salt, homemade play dough) cause salt poisoning."
+msgstr "少量会口渴；大量（岩盐、自制橡皮泥）会导致盐中毒。"
+
+msgid "Homemade play dough or salt dough is an emergency — call your vet."
+msgstr "自制橡皮泥或盐面团属于紧急情况——联系兽医。"
+
+msgid "Mushrooms (wild)"
+msgstr "野生蘑菇"
+
+msgid "Some wild species destroy the liver. You cannot tell safe from toxic by looking."
+msgstr "有些野生品种会破坏肝脏，光看外表无法分辨有没有毒。"
+
+msgid "Take a photo or sample and go to a vet now. Plain shop-bought mushrooms are low risk."
+msgstr "拍照或带上样本，立即就医。超市买的普通蘑菇风险较低。"
+
+msgid "Cherries"
+msgstr "樱桃"
+
+msgid "Flesh is fine, but pits, stems and leaves contain cyanide compounds and pits can block the gut."
+msgstr "果肉没问题，但果核、果梗和叶子含氰化物成分，果核还可能堵塞肠道。"
+
+msgid "Remove pits. Call a vet if many pits were swallowed."
+msgstr "去掉果核。如果吞了很多果核，请联系兽医。"
+
+msgid "Corn on the cob"
+msgstr "玉米棒"
+
+msgid "Corn kernels are fine, but chewed cobs are a very common cause of intestinal blockage in dogs."
+msgstr "玉米粒没问题，但啃过的玉米芯是狗肠梗阻非常常见的原因。"
+
+msgid "Call your vet if a cob was swallowed, even if your dog seems fine."
+msgstr "如果吞下了玉米芯，即使看起来没事也要联系兽医。"
+
+msgid "Nutmeg"
+msgstr "肉豆蔻"
+
+msgid "Myristicin in larger amounts causes disorientation, fast heart rate and high blood pressure."
+msgstr "大量的肉豆蔻醚会引起神志不清、心跳加快和血压升高。"
+
+msgid "A sprinkle in baking is unlikely to harm; whole nutmeg or a spoonful needs a vet call."
+msgstr "烘焙里撒一点通常无害；整颗或一勺的量需要联系兽医。"
+
+msgid "Citrus"
+msgstr "柑橘类"
+
+msgid "Flesh in small amounts is usually just an upset stomach; peels and essential oils are more irritating."
+msgstr "少量果肉通常只是肠胃不适；果皮和精油刺激性更强。"
+
+msgid "Offer something else."
+msgstr "换别的零食吧。"
+
+msgid "Tomato"
+msgstr "番茄"
+
+msgid "Ripe tomato flesh is fine; the green plant parts and unripe fruit contain solanine."
+msgstr "成熟的番茄果肉没问题；绿色的植株部分和未成熟果实含龙葵碱。"
+
+msgid "Keep pets out of the tomato patch."
+msgstr "别让宠物进番茄菜园。"
+
+msgid "Raw fish"
+msgstr "生鱼"
+
+msgid "Parasites; frequent raw fish depletes thiamine in cats; raw Pacific salmon can carry \"salmon poisoning disease\" for dogs."
+msgstr "有寄生虫；猫常吃生鱼会缺乏维生素 B1；太平洋生三文鱼可能让狗患“鲑鱼中毒病”。"
+
+msgid "Cook fish plainly and remove bones."
+msgstr "鱼要煮熟、原味，并去掉鱼刺。"
+
+msgid "Canned tuna"
+msgstr "金枪鱼罐头"
+
+msgid "An occasional treat is fine, but it is not balanced and mercury adds up. Choose tuna in spring water, not brine or oil."
+msgstr "偶尔当零食可以，但营养不均衡，汞也会累积。选水浸的，不要盐水或油浸。"
+
+msgid "Treat only — not a meal replacement."
+msgstr "只当零食，不能代替正餐。"
+
+msgid "Peanut butter"
+msgstr "花生酱"
+
+msgid "Plain, xylitol-free peanut butter is a favourite dog treat. Always check the label for xylitol/birch sugar."
+msgstr "不含木糖醇的原味花生酱是狗最爱的零食。务必检查标签有没有木糖醇（birch sugar）。"
+
+msgid "A teaspoon in a puzzle toy is plenty."
+msgstr "放进益智玩具里一茶匙就够。"
+
+msgid "Carrots"
+msgstr "胡萝卜"
+
+msgid "Crunchy, low-calorie and good for teeth. For rabbits they are a sugary treat, not a staple."
+msgstr "脆、低热量，对牙齿有好处。对兔子来说是高糖零食，不能当主食。"
+
+msgid "Cut into sticks for small dogs."
+msgstr "小型犬请切成条。"
+
+msgid "Apples"
+msgstr "苹果"
+
+msgid "Good fibre and vitamin C. The core and seeds should be removed."
+msgstr "有不错的纤维和维生素 C。果核和籽要去掉。"
+
+msgid "Slice, remove core and seeds."
+msgstr "切片，去核去籽。"
+
+msgid "Bananas"
+msgstr "香蕉"
+
+msgid "Healthy in moderation, but high in sugar."
+msgstr "适量吃很健康，但含糖高。"
+
+msgid "A few slices as a treat."
+msgstr "当零食给几片。"
+
+msgid "Blueberries"
+msgstr "蓝莓"
+
+msgid "Antioxidant-rich, bite-sized treats."
+msgstr "富含抗氧化物，一口一颗的小零食。"
+
+msgid "Great frozen on a hot day."
+msgstr "天热时冷冻后给很棒。"
+
+msgid "Strawberries"
+msgstr "草莓"
+
+msgid "Fine in moderation; cut up for small pets."
+msgstr "适量没问题；给小型宠物要切小块。"
+
+msgid "Watermelon"
+msgstr "西瓜"
+
+msgid "Hydrating. Remove the seeds and rind, which can upset the gut."
+msgstr "能补水。去掉籽和瓜皮，否则可能肠胃不适。"
+
+msgid "Pumpkin (plain)"
+msgstr "南瓜（原味）"
+
+msgid "Plain cooked or canned pumpkin (not pie filling) is great fibre and often helps mild tummy upsets."
+msgstr "煮熟的原味南瓜或南瓜罐头（不是派馅）是很好的纤维，常能缓解轻微肠胃不适。"
+
+msgid "1-4 teaspoons depending on size."
+msgstr "视体型给 1–4 茶匙。"
+
+msgid "Cooked chicken (plain)"
+msgstr "水煮鸡肉（原味）"
+
+msgid "Plain, boneless, unseasoned chicken is a classic bland diet."
+msgstr "不加调味、去骨的原味鸡肉是经典的清淡饮食。"
+
+msgid "No bones, skin, garlic or onion."
+msgstr "不要骨头、鸡皮、大蒜或洋葱。"
+
+msgid "Eggs (cooked)"
+msgstr "熟鸡蛋"
+
+msgid "Cooked eggs are an excellent protein. Raw eggs carry salmonella risk."
+msgstr "熟鸡蛋是很好的蛋白质。生鸡蛋有沙门氏菌风险。"
+
+msgid "Cooked, plain, no butter or salt."
+msgstr "煮熟、原味，不加黄油或盐。"
+
+msgid "Plain rice"
+msgstr "白米饭"
+
+msgid "Easily digested — often paired with chicken for upset stomachs."
+msgstr "容易消化——肠胃不适时常和鸡肉一起吃。"
+
+msgid "Sweet potato (cooked)"
+msgstr "红薯（煮熟）"
+
+msgid "Cooked and plain is a good fibre source. Raw is hard to digest."
+msgstr "煮熟的原味红薯是很好的纤维来源。生的难以消化。"
+
+msgid "Green beans"
+msgstr "四季豆"
+
+msgid "Low-calorie filler, handy for dogs on a diet. Plain, not canned with salt."
+msgstr "低热量的饱腹食物，适合减重中的狗。要原味，不要加盐的罐头。"
+
+msgid "Cucumber"
+msgstr "黄瓜"
+
+msgid "Very low calorie and hydrating."
+msgstr "热量很低，还能补水。"
+
+msgid "Cooked salmon"
+msgstr "熟三文鱼"
+
+msgid "Omega-3 rich. Cook fully and remove bones."
+msgstr "富含 Omega-3。要完全煮熟并去刺。"
+
+msgid "Lilies"
+msgstr "百合"
+
+msgid "For cats, any part of true lilies (Lilium) and day lilies — even pollen licked off fur or vase water — can cause fatal kidney failure. Dogs usually only get an upset stomach."
+msgstr "对猫来说，真百合（Lilium）和萱草的任何部分——哪怕是舔到毛上的花粉或花瓶里的水——都可能导致致命的肾衰竭。狗通常只是肠胃不适。"
+
+msgid "Cats: go to a vet immediately, even without symptoms. Treatment within 6-18 hours is critical."
+msgstr "猫：即使没有症状也要立即就医。6–18 小时内治疗至关重要。"
+
+msgid "Lily of the valley"
+msgstr "铃兰"
+
+msgid "Contains cardiac glycosides that cause dangerous heart rhythm problems."
+msgstr "含强心苷，会引起危险的心律失常。"
+
+msgid "Sago palm"
+msgstr "苏铁"
+
+msgid "All parts, especially the seeds, cause liver failure. One of the most dangerous common houseplants."
+msgstr "所有部位（尤其种子）都会导致肝衰竭，是最危险的常见室内植物之一。"
+
+msgid "Oleander"
+msgstr "夹竹桃"
+
+msgid "Cardiac glycosides — very small amounts can be fatal."
+msgstr "含强心苷——很少的量就可能致命。"
+
+msgid "Azalea & rhododendron"
+msgstr "杜鹃花"
+
+msgid "Grayanotoxins cause vomiting, weakness and heart problems."
+msgstr "木藜芦毒素会引起呕吐、无力和心脏问题。"
+
+msgid "Call your vet."
+msgstr "联系兽医。"
+
+msgid "Tulip & daffodil bulbs"
+msgstr "郁金香和水仙球茎"
+
+msgid "Bulbs are the most toxic part: drooling, vomiting, and in larger amounts heart and breathing changes."
+msgstr "球茎毒性最强：会流口水、呕吐，大量时会影响心脏和呼吸。"
+
+msgid "Call your vet, especially if a dog dug up and ate bulbs."
+msgstr "联系兽医，尤其是狗挖出球茎吃掉的情况。"
+
+msgid "Pothos, philodendron & monstera"
+msgstr "绿萝、喜林芋和龟背竹"
+
+msgid "Insoluble calcium oxalate crystals cause painful mouth irritation, drooling and pawing at the mouth. Rarely severe. (Peace and calla \"lilies\" belong here — not true lilies.)"
+msgstr "不溶性草酸钙晶体会引起口腔刺痛、流口水和用爪子扒嘴，很少严重。（白鹤芋和马蹄莲虽叫“百合”，也属于这一类，不是真百合。）"
+
+msgid "Rinse the mouth with water; call your vet if there is swelling or trouble swallowing."
+msgstr "用清水冲洗口腔；如有肿胀或吞咽困难请联系兽医。"
+
+msgid "Aloe vera"
+msgstr "芦荟"
+
+msgid "The latex causes vomiting and diarrhoea."
+msgstr "其乳胶会引起呕吐和腹泻。"
+
+msgid "Usually mild — call your vet if it continues."
+msgstr "通常较轻——如果持续请联系兽医。"
+
+msgid "Snake plant"
+msgstr "虎尾兰"
+
+msgid "Saponins can cause nausea and vomiting; usually mild."
+msgstr "皂苷可能引起恶心和呕吐，通常较轻。"
+
+msgid "Eucalyptus"
+msgstr "桉树"
+
+msgid "Leaves and especially the oil cause vomiting, drooling and weakness."
+msgstr "叶子，尤其是精油，会引起呕吐、流口水和无力。"
+
+msgid "Poinsettia"
+msgstr "一品红"
+
+msgid "Its reputation is worse than reality — usually only mild mouth and stomach irritation."
+msgstr "名声比实际更吓人——通常只是轻微的口腔和肠胃刺激。"
+
+msgid "Spider plant"
+msgstr "吊兰"
+
+msgid "Non-toxic, though cats love chewing it and may vomit from the fibre."
+msgstr "无毒，不过猫很爱啃，纤维可能让它吐。"
+
+msgid "Boston fern"
+msgstr "波士顿蕨"
+
+msgid "Non-toxic. (Asparagus \"fern\" is a different plant and is toxic.)"
+msgstr "无毒。（“文竹/天门冬”是另一种植物，有毒。）"
+
+msgid "Catnip"
+msgstr "猫薄荷"
+
+msgid "Safe. About two-thirds of cats react; kittens under 6 months usually do not."
+msgstr "安全。大约三分之二的猫有反应；6 个月以下的小猫通常没反应。"
+
+msgid "Paracetamol / acetaminophen"
+msgstr "扑热息痛 / 对乙酰氨基酚"
+
+msgid "Cats lack the enzyme to process it — a single tablet can be fatal. Dogs suffer liver damage at higher doses."
+msgstr "猫缺乏代谢它的酶——一片就可能致命。狗大剂量会损伤肝脏。"
+
+msgid "Never give human painkillers. Go to a vet now."
+msgstr "绝不要给人用止痛药。立即就医。"
+
+msgid "Ibuprofen & naproxen"
+msgstr "布洛芬和萘普生"
+
+msgid "Cause stomach ulcers and kidney failure in pets, even at doses safe for people."
+msgstr "会导致宠物胃溃疡和肾衰竭，即使是对人安全的剂量。"
+
+msgid "Go to a vet now with the packet."
+msgstr "带上药盒，立即就医。"
+
+msgid "Dog flea treatment (permethrin) on cats"
+msgstr "猫接触狗用驱虫药（氯菊酯）"
+
+msgid "Permethrin products made for dogs cause tremors and seizures in cats — even from close contact with a freshly treated dog."
+msgstr "狗用的氯菊酯产品会让猫颤抖和抽搐——甚至与刚用药的狗密切接触也会。"
+
+msgid "Cats: wash off with mild dish soap and lukewarm water and go to a vet now. Dogs: safe when used as directed."
+msgstr "猫：用温和的洗碗精和温水洗掉，立即就医。狗：按说明使用是安全的。"
+
+msgid "Antifreeze"
+msgstr "防冻液"
+
+msgid "Sweet-tasting; a teaspoon can kill a cat. Causes kidney failure. Treatment must start within hours."
+msgstr "味道甜；一茶匙就能毒死一只猫，会导致肾衰竭，必须在数小时内开始治疗。"
+
+msgid "Go to a vet immediately — do not wait for symptoms."
+msgstr "立即就医——不要等出现症状。"
+
+msgid "Rat & mouse poison"
+msgstr "老鼠药"
+
+msgid "Different types cause internal bleeding, brain swelling or kidney failure; signs can be delayed days."
+msgstr "不同类型会导致内出血、脑水肿或肾衰竭；症状可能几天后才出现。"
+
+msgid "Take the packet to the vet now — the active ingredient decides the treatment."
+msgstr "立即带上包装去看兽医——有效成分决定治疗方法。"
+
+msgid "Slug & snail bait"
+msgstr "蜗牛药 / 蛞蝓药"
+
+msgid "Metaldehyde causes severe tremors and seizures within an hour."
+msgstr "四聚乙醛会在一小时内引起严重颤抖和抽搐。"
+
+msgid "Button batteries"
+msgstr "纽扣电池"
+
+msgid "Cause chemical burns through the oesophagus or stomach within hours."
+msgstr "数小时内就会灼伤食道或胃。"
+
+msgid "Do not induce vomiting. Go to a vet now."
+msgstr "不要催吐。立即就医。"
+
+msgid "Essential oils"
+msgstr "精油"
+
+msgid "Cats cannot metabolise many oils; tea tree oil is especially dangerous. Concentrated oils on skin or licked off fur are the main risk."
+msgstr "猫无法代谢很多精油，茶树油尤其危险。主要风险来自皮肤上的浓缩精油或舔毛摄入。"
+
+msgid "Wash off skin; call your vet if drooling, wobbly or breathing changes."
+msgstr "洗掉皮肤上的精油；如果流口水、走路不稳或呼吸异常，请联系兽医。"
+
+msgid "Cannabis & edibles"
+msgstr "大麻及大麻食品"
+
+msgid "Wobbliness, dribbling urine, low heart rate. Edibles may also contain chocolate or xylitol."
+msgstr "会走路不稳、漏尿、心率变慢。大麻食品可能还含巧克力或木糖醇。"
+
+msgid "Call your vet — be honest, they need to know to treat it properly."
+msgstr "联系兽医——请如实告知，他们才能正确治疗。"
+
+msgid "Nicotine & vapes"
+msgstr "尼古丁和电子烟"
+
+msgid "Nicotine acts fast: vomiting, tremors, racing heart. Vape refills are highly concentrated."
+msgstr "尼古丁起效很快：呕吐、颤抖、心跳加快。电子烟油浓度很高。"
+
+msgid "String, thread & tinsel"
+msgstr "绳子、线和彩带"
+
+msgid "Linear objects bunch up the intestine and can cut through it. A very common cat emergency."
+msgstr "线状异物会让肠道堆叠甚至割破肠壁，是猫非常常见的急症。"
+
+msgid "Never pull string from the mouth or bottom. Go to a vet."
+msgstr "千万不要从嘴里或屁股把线拉出来。立即就医。"
+
+msgid "Bleach & cleaners"
+msgstr "漂白水和清洁剂"
+
+msgid "Irritant or corrosive. Laundry pods and drain cleaners are the most dangerous."
+msgstr "有刺激性或腐蚀性。洗衣凝珠和通渠剂最危险。"
+
+msgid "Do not induce vomiting. Rinse the mouth and call your vet."
+msgstr "不要催吐。冲洗口腔并联系兽医。"
+
+msgid "Silica gel packets"
+msgstr "硅胶干燥剂"
+
+msgid "Essentially non-toxic — the main risk is choking or blockage in small pets."
+msgstr "基本无毒——主要风险是小型宠物噎住或肠道堵塞。"
+
+msgid "Usually nothing needed. Iron-containing \"oxygen absorbers\" are different and toxic."
+msgstr "通常不需要处理。含铁的“脱氧剂”不一样，有毒。"
+
+msgid "Ice melt / rock salt"
+msgstr "融雪剂 / 岩盐"
+
+msgid "Irritates paws; licking large amounts causes salt toxicity."
+msgstr "会刺激爪子；大量舔食会导致盐中毒。"
+
+msgid "Wipe paws after winter walks."
+msgstr "冬天散步后擦干净爪子。"
+

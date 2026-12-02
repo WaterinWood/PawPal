@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pet.name }} - Health Monitoring{% endblock %}
+
+{% block extra_css %}
+<style>
+    .health-card {
+        border-radius: 12px;
+        margin-bottom: 20px;
+    }
+    
+    .insight-item {
+        border-left: 4px solid;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 4px;
+    }
+    
+    .insight-item.critical {
+        border-left-color: #FF6B6B;
+        background: rgba(255, 107, 107, 0.05);
+    }
+    
+    .insight-item.warning {
+        border-left-color: #FFD93D;
+        background: rgba(255, 217, 61, 0.05);
+    }
+    
+    .insight-item.info {
+        border-left-color: #4D96FF;
+        background: rgba(77, 150, 255, 0.05);
+    }
+    
+    .badge-severity {
+        font-weight: 600;
+        padding: 6px 12px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>🏥 {{ pet.name }}'s Health Monitoring</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <form method="POST" action="{{ url_for('health_monitor.analyze_pet', pet_id=pet.id) }}" style="display: inline;">
+                <button type="submit" class="btn btn-primary">
+                    🔍 Run Health Analysis
+                </button>
+            </form>
+            <a href="{{ url_for('health_monitor.dashboard') }}" class="btn btn-secondary">
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+    
+    <!-- Pet Info -->
+    <div class="card health-card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Pet Information</h5>
+                    <p><strong>Species:</strong> {{ pet.species }}</p>
+                    <p><strong>Breed:</strong> {{ pet.breed or 'Not specified' }}</p>
+                    <p><strong>Age:</strong> {{ pet.age or 'Not specified' }} years</p>
+                </div>
+                <div class="col-md-6">
+                    <h5>Health Status</h5>
+                    <p><strong>Total Insights:</strong> {{ insights|length }}</p>
+                    <p>
+                        <strong>Status:</strong>
+                        {% if insights|selectattr('severity', 'equalto', 'critical')|list %}
+                            <span class="badge bg-danger">Critical</span>
+                        {% elif insights|selectattr('severity', 'equalto', 'warning')|list %}
+                            <span class="badge bg-warning">Warning</span>
+                        {% else %}
+                            <span class="badge bg-success">Healthy</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Insights -->
+    {% if insights %}
+        {% set critical = insights|selectattr('severity', 'equalto', 'critical')|list %}
+        {% set warnings = insights|selectattr('severity', 'equalto', 'warning')|list %}
+        {% set info = insights|selectattr('severity', 'equalto', 'info')|list %}
+        
+        <!-- Critical Insights -->
+        {% if critical %}
+        <div class="card health-card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">🚨 Critical Alerts ({{ critical|length }})</h5>
+            </div>
+            <div class="card-body">
+                {% for insight in critical %}
+                <div class="insight-item critical">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h6 class="mb-2">{{ insight.title }}</h6>
+                            <p class="mb-2">{{ insight.description }}</p>
+                            {% if insight.recommendation %}
+                            <div class="alert alert-warning mb-0">
+                                <strong>💡 Recommendation:</strong> {{ insight.recommendation }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <small class="text-muted">{{ insight.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Warning Insights -->
+        {% if warnings %}
+        <div class="card health-card border-warning">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">⚠️ Warnings ({{ warnings|length }})</h5>
+            </div>
+            <div class="card-body">
+                {% for insight in warnings %}
+                <div class="insight-item warning">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h6 class="mb-2">{{ insight.title }}</h6>
+                            <p class="mb-2">{{ insight.description }}</p>
+                            {% if insight.recommendation %}
+                            <div class="alert alert-info mb-0">
+                                <strong>💡 Recommendation:</strong> {{ insight.recommendation }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <small class="text-muted">{{ insight.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Info & Tips -->
+        {% if info %}
+        <div class="card health-card border-info">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">ℹ️ Health Tips & Recommendations ({{ info|length }})</h5>
+            </div>
+            <div class="card-body">
+                {% for insight in info %}
+                <div class="insight-item info">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h6 class="mb-2">{{ insight.title }}</h6>
+                            <p class="mb-2">{{ insight.description }}</p>
+                            {% if insight.recommendation %}
+                            <div class="alert alert-light mb-0">
+                                <strong>💡</strong> {{ insight.recommendation }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <small class="text-muted">{{ insight.created_at.strftime('%Y-%m-%d') }}</small>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    {% else %}
+    <div class="alert alert-success text-center py-4">
+        <h4>✨ {{ pet.name }} is in great health!</h4>
+        <p>No health concerns detected. Run an analysis or add more health records for comprehensive monitoring.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

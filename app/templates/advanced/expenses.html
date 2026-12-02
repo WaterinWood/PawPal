@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>💸 Expense Tracker</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addExpenseModal">
+                + Add Expense
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h4 style="color: #FF6B9D;">${{ "%.2f"|format(total) }}</h4>
+                    <p>Total Spending</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h4 style="color: #6BCB77;">${{ "%.2f"|format(monthly_avg) }}</h4>
+                    <p>Monthly Average</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h4 style="color: #4D96FF;">{{ expenses|length }}</h4>
+                    <p>Transactions</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h4 style="color: #FFD93D;">{{ by_type|length }}</h4>
+                    <p>Categories</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expense List -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Recent Expenses</h5>
+        </div>
+        <div class="card-body">
+            {% if expenses %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Pet</th>
+                            <th>Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for expense in expenses %}
+                        <tr>
+                            <td>{{ expense.expense_date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ expense.category }}</td>
+                            <td>{{ expense.description }}</td>
+                            <td><strong>${{ "%.2f"|format(expense.amount) }}</strong></td>
+                            <td>{{ expense.pet.name if expense.pet else 'General' }}</td>
+                            <td><span class="badge bg-info">{{ expense.expense_type }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted text-center">No expenses recorded yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Category Breakdown -->
+    {% if by_type %}
+    <div class="card mt-4">
+        <div class="card-header">
+            <h5 class="mb-0">Spending by Category</h5>
+        </div>
+        <div class="card-body">
+            {% for category, amount in by_type.items() %}
+            <div class="mb-3">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>{{ category }}</span>
+                    <strong>${{ "%.2f"|format(amount) }}</strong>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar" style="width: {{ (amount / total * 100)|int }}%"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Add Expense Modal -->
+<div class="modal fade" id="addExpenseModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Expense</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Pet (Optional)</label>
+                        <select class="form-select" name="pet_id">
+                            <option value="">General Expense</option>
+                            {% for pet in user_pets %}
+                            <option value="{{ pet.id }}">{{ pet.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Type</label>
+                        <select class="form-select" name="expense_type" required>
+                            <option value="">Select Type</option>
+                            <option value="Vet">Vet</option>
+                            <option value="Grooming">Grooming</option>
+                            <option value="Food">Food</option>
+                            <option value="Supplies">Supplies</option>
+                            <option value="Insurance">Insurance</option>
+                            <option value="Training">Training</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <input type="text" class="form-control" name="category" placeholder="e.g., Monthly Checkup" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <input type="text" class="form-control" name="description" placeholder="Optional details">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Amount ($)</label>
+                        <input type="number" class="form-control" name="amount" step="0.01" min="0" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" class="form-control" name="expense_date" id="expenseDate" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Payment Method</label>
+                        <select class="form-select" name="payment_method">
+                            <option value="Cash">Cash</option>
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="Debit Card">Debit Card</option>
+                            <option value="Check">Check</option>
+                            <option value="Online">Online</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-control" name="notes" rows="2" placeholder="Additional notes..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Expense</button>
+                </div>
+            </form>
+            <script>
+                // Set default date to today
+                document.getElementById('expenseDate').valueAsDate = new Date();
+            </script>
+        </div>
+    </div>
+</div>
+{% endblock %}

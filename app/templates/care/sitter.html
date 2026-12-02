@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="{{ 'zh-CN' if CURRENT_LANG == 'zh' else 'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>{{ _('Caring for %(name)s', name=pet.name) }} · PawPal</title>
+    {% include "_csrf.html" %}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Inter, -apple-system, sans-serif; background: #f7f4ee; color: #1c2530; -webkit-font-smoothing: antialiased; }
+        .wrap { max-width: 560px; margin: 0 auto; padding: 18px 14px 60px; }
+        .head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+        .av { width: 64px; height: 64px; border-radius: 30%; display: grid; place-items: center; font-size: 34px; overflow: hidden; flex: none; }
+        .av img { width: 100%; height: 100%; object-fit: cover; }
+        h1 { font-family: Nunito, sans-serif; font-weight: 900; font-size: 1.6rem; margin: 0; line-height: 1.05; }
+        .sub { color: #6b7280; font-size: .88rem; }
+        .card { background: #fff; border: 1px solid #ebe5da; border-radius: 18px; padding: 14px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(28,37,48,.04); }
+        .progress { display: flex; align-items: center; gap: 12px; }
+        .bar { flex: 1; height: 10px; background: #f3efe7; border-radius: 10px; overflow: hidden; }
+        .bar span { display: block; height: 100%; background: #0f766e; border-radius: 10px; transition: width .4s; }
+        .slot { font-size: .72rem; font-weight: 700; color: #9aa1ab; text-transform: uppercase; letter-spacing: .07em; margin: 12px 4px 4px; }
+        .task { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; background: none; border: 0; padding: 12px 6px; border-radius: 12px; font-family: inherit; color: inherit; cursor: pointer; }
+        .task:active { background: #f3efe7; }
+        .tick { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #cfc6b8; flex: none; display: grid; place-items: center; color: transparent; font-weight: 900; transition: all .15s; }
+        .task.done .tick { background: #0f766e; border-color: #0f766e; color: #fff; }
+        .task.done .t { color: #9aa1ab; text-decoration: line-through; }
+        .t { font-weight: 600; font-size: 1rem; }
+        .d { font-size: .82rem; color: #6b7280; }
+        .alert { background: #fee2e2; border: 1px solid #fecaca; color: #7f1d1d; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: .92rem; }
+        .note { background: #fdf3dc; border-radius: 14px; padding: 12px 14px; font-size: .92rem; color: #5b3d0a; }
+        h2 { font-family: Nunito, sans-serif; font-weight: 900; font-size: 1.05rem; margin: 0 0 8px; }
+        .call { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; border: 1px solid #ebe5da; text-decoration: none; color: inherit; margin-bottom: 8px; }
+        .call .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #e1f2ef; font-size: 1.2rem; }
+        .who { font-size: .76rem; color: #6b7280; font-weight: 600; }
+        input.name { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #ddd5c8; font-family: inherit; font-size: .95rem; }
+        a { color: #0f766e; }
+        .done-msg { display: none; text-align: center; padding: 10px; font-weight: 700; color: #0b5650; background: #e1f2ef; border-radius: 12px; margin-top: 8px; }
+        .complete .done-msg { display: block; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="head">
+        <div class="av" style="background:{{ pet.accent }}">{% if pet.photo_filename %}<img src="{{ url_for('static', filename='uploads/pets/' + pet.photo_filename) }}" alt="">{% else %}{{ pet.emoji }}{% endif %}</div>
+        <div>
+            <div class="sub">{{ _('Sitter checklist') }} · {{ today|longdate }}</div>
+            <h1>{{ _('Caring for %(name)s', name=pet.name) }}</h1>
+            <div class="sub">{{ pet.breed or pet.species }}{% if pet.age_label %} · {{ pet.age_label }}{% endif %}</div>
+        </div>
+    </div>
+
+    {% if allergies %}
+    <div class="alert">⚠️ <strong>{{ _('Allergic to:') }}</strong> {% for a in allergies %}{{ a.allergen_name }} ({{ _(a.severity) }}){{ ', ' if not loop.last }}{% endfor %}. {{ _("Please don't give any other food or medicine.") }}</div>
+    {% endif %}
+
+    <div class="card {{ 'complete' if plan.pct == 100 }}" id="listCard">
+        <div class="progress">
+            <div class="bar"><span id="bar" style="width:{{ plan.pct }}%"></span></div>
+            <strong id="count">{{ plan.done }}/{{ plan.total }}</strong>
+        </div>
+        <div style="margin-top:10px"><input class="name" id="who" placeholder="{{ _('Your name (shown to the owner)') }}" maxlength="40"></div>
+        {% for g in plan.groups %}
+        <div class="slot">{{ g.icon }} {{ _(g.label) }}</div>
+        {% for t in g.tasks %}
+        <button class="task {{ 'done' if t.done }}" data-key="{{ t.key }}">
+            <span class="tick">✓</span>
+            <span style="font-size:1.2rem">{{ t.icon }}</span>
+            <span><div class="t">{{ _(t.title) }}</div>{% if t.detail %}<div class="d">{{ _(t.detail) }}</div>{% endif %}</span>
+        </button>
+        {% endfor %}
+        {% endfor %}
+        <div class="done-msg">🎉 {{ _("All done for today — thank you! %(name)s's human can see it.", name=pet.name) }}</div>
+    </div>
+
+    {% if pet.quirks or pet.temperament %}
+    <div class="card">
+        <h2>{{ _('👋 Good to know') }}</h2>
+        {% if pet.temperament %}<div class="d" style="margin-bottom:8px;color:#3b4654"><strong>{{ _('Temperament:') }}</strong> {{ pet.temperament }}</div>{% endif %}
+        {% if pet.quirks %}<div class="note">{{ pet.quirks }}</div>{% endif %}
+    </div>
+    {% endif %}
+
+    <div class="card">
+        <h2>{{ _('📞 If something\'s wrong') }}</h2>
+        {% if pet.emergency_phone %}<a class="call" href="tel:{{ pet.emergency_phone|replace(' ', '') }}"><span class="ic" style="background:#fde8e2">🆘</span><span><div class="who">{{ pet.emergency_name or 'Owner' }}</div><strong>{{ pet.emergency_phone }}</strong></span></a>{% endif %}
+        {% if pet.vet_phone %}<a class="call" href="tel:{{ pet.vet_phone|replace(' ', '') }}"><span class="ic">🩺</span><span><div class="who">{{ pet.vet_name or 'Vet' }}{% if pet.vet_clinic %} · {{ pet.vet_clinic }}{% endif %}</div><strong>{{ pet.vet_phone }}</strong></span></a>{% endif %}
+        <a href="{{ url_for('care.safety', species=pet.species|lower) ~ ('' if pet.species in ('Dog', 'Cat') else '#triage') }}" style="font-size:.9rem;font-weight:600">{{ _('🛟 Ate something odd or seems unwell? Check the Safety Center →') }}</a>
+    </div>
+</div>
+<script>
+(function () {
+    const whoInput = document.getElementById('who');
+    whoInput.value = localStorage.getItem('pawpal-sitter-name') || '';
+    whoInput.addEventListener('change', () => localStorage.setItem('pawpal-sitter-name', whoInput.value));
+    document.querySelectorAll('.task').forEach(btn => btn.addEventListener('click', async () => {
+        const was = btn.classList.contains('done');
+        btn.classList.toggle('done', !was);
+        try {
+            const r = await fetch("{{ url_for('care.sitter_toggle', token=token) }}", { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ key: btn.dataset.key, done: !was, who: whoInput.value.trim() }) });
+            if (!r.ok) throw new Error();
+            const d = await r.json();
+            btn.classList.toggle('done', d.done);
+            document.getElementById('bar').style.width = d.pet_pct + '%';
+            document.getElementById('count').textContent = d.pet_done + '/' + d.pet_total;
+            document.getElementById('listCard').classList.toggle('complete', d.pet_pct === 100);
+        } catch (e) { btn.classList.toggle('done', was); alert({{ _('Could not save. Check your connection.')|tojson }}); }
+    }));
+})();
+</script>
+</body>
+</html>

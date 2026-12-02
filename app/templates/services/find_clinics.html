@@ -1,0 +1,381 @@
+{% extends "base.html" %}
+
+{% block title %}Find Pet Clinics · PawPal{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+    #map {
+        height: 500px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+    
+    .clinic-card {
+        border: none;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        margin-bottom: 20px;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .clinic-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .clinic-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 8px 8px 0 0;
+    }
+    
+    .clinic-name {
+        font-size: 1.3rem;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    .clinic-rating {
+        font-size: 0.95rem;
+    }
+    
+    .star {
+        color: #ffc107;
+    }
+    
+    .clinic-body {
+        padding: 20px;
+    }
+    
+    .clinic-info-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .clinic-info-row:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    
+    .clinic-icon {
+        width: 30px;
+        margin-right: 15px;
+        color: #667eea;
+        font-size: 1.1rem;
+    }
+    
+    .clinic-info-content {
+        flex: 1;
+    }
+    
+    .clinic-info-label {
+        font-size: 0.85rem;
+        color: #666;
+        text-transform: uppercase;
+    }
+    
+    .clinic-info-value {
+        font-size: 0.95rem;
+        color: #333;
+        font-weight: 500;
+    }
+    
+    .services-badges {
+        margin-top: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .service-badge {
+        display: inline-block;
+        background-color: #e8f1ff;
+        color: #667eea;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    
+    .distance-badge {
+        background-color: #fff3cd;
+        color: #856404;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 0.9rem;
+    }
+    
+    .clinic-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+    }
+    
+    .clinic-actions .btn {
+        flex: 1;
+        font-size: 0.9rem;
+    }
+    
+    .search-box {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+    
+    .no-results {
+        text-align: center;
+        padding: 40px 20px;
+        color: #666;
+    }
+    
+    .filters-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+    
+    .filters-row .form-control,
+    .filters-row .form-select {
+        flex: 1;
+        min-width: 200px;
+    }
+    
+    @media (max-width: 768px) {
+        #map {
+            height: 350px;
+        }
+        
+        .filters-row {
+            flex-direction: column;
+        }
+        
+        .filters-row .form-control,
+        .filters-row .form-select {
+            min-width: 100%;
+        }
+        
+        .clinic-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h1 class="mb-4">🏥 Find Pet Clinics Near You</h1>
+    
+    <!-- Search & Filter Box -->
+    <div class="search-box">
+        <form method="GET" id="searchForm">
+            <div class="filters-row">
+                <input type="text" class="form-control" name="q" placeholder="Search by clinic name or address..." value="{{ search_query }}">
+                <select class="form-select" name="service">
+                    <option value="">All Services</option>
+                    {% for service in all_services %}
+                    <option value="{{ service }}" {% if service_filter == service %}selected{% endif %}>{{ service }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-primary">🔍 Search</button>
+                {% if search_query or service_filter %}
+                <a href="{{ url_for('services.find_clinics') }}" class="btn btn-secondary">Clear Filters</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <!-- Map Display -->
+    <div id="map"></div>
+
+    <!-- Results Section -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            {% if clinics %}
+            <h3 class="mb-3">📍 {{ clinics|length }} Clinic{{ "s" if clinics|length != 1 else "" }} Found</h3>
+            
+            <div class="row">
+                {% for clinic in clinics %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="clinic-card" data-clinic-id="{{ clinic.id }}">
+                        <div class="clinic-header">
+                            <div class="clinic-name">{{ clinic.name }}</div>
+                            <div class="clinic-rating">
+                                <span class="star">{% for i in range(clinic.rating|int) %}★{% endfor %}</span>
+                                <span style="color: #ddd;">{% for i in range(5 - clinic.rating|int) %}★{% endfor %}</span>
+                                {{ "%.1f"|format(clinic.rating) }} ({{ clinic.reviews }} reviews)
+                            </div>
+                        </div>
+                        
+                        <div class="clinic-body">
+                            <!-- Address -->
+                            <div class="clinic-info-row">
+                                <div class="clinic-icon">📍</div>
+                                <div class="clinic-info-content">
+                                    <div class="clinic-info-label">Address</div>
+                                    <div class="clinic-info-value">{{ clinic.address }}</div>
+                                </div>
+                                <div class="distance-badge">{{ "%.1f"|format(clinic.distance_km) }} km</div>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="clinic-info-row">
+                                <div class="clinic-icon">📞</div>
+                                <div class="clinic-info-content">
+                                    <div class="clinic-info-label">Phone</div>
+                                    <div class="clinic-info-value">
+                                        <a href="tel:{{ clinic.phone }}" style="text-decoration: none; color: inherit;">{{ clinic.phone }}</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="clinic-info-row">
+                                <div class="clinic-icon">✉️</div>
+                                <div class="clinic-info-content">
+                                    <div class="clinic-info-label">Email</div>
+                                    <div class="clinic-info-value">
+                                        <a href="mailto:{{ clinic.email }}" style="text-decoration: none; color: inherit;">{{ clinic.email }}</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hours -->
+                            <div class="clinic-info-row">
+                                <div class="clinic-icon">🕐</div>
+                                <div class="clinic-info-content">
+                                    <div class="clinic-info-label">Hours</div>
+                                    <div class="clinic-info-value">{{ clinic.hours }}</div>
+                                </div>
+                            </div>
+
+                            <!-- Services -->
+                            <div class="services-badges">
+                                {% for service in clinic.services %}
+                                <span class="service-badge">{{ service }}</span>
+                                {% endfor %}
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="clinic-actions">
+                                <button type="button" class="btn btn-primary" data-clinic-id="{{ clinic.id }}" data-lat="{{ clinic.lat }}" data-lng="{{ clinic.lng }}" onclick="viewClinicOnMapBtn(this)">View on Map</button>
+                                <a href="tel:{{ clinic.phone }}" class="btn btn-success">📞 Call</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                <h5>No clinics found</h5>
+                <p>Try adjusting your search or filters to find nearby pet clinics.</p>
+                <a href="{{ url_for('services.find_clinics') }}" class="btn btn-primary mt-2">Clear Filters</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Info Window Template (hidden) -->
+<div id="infoWindowTemplate" style="display: none;">
+    <div style="padding: 10px; font-size: 0.9rem;">
+        <strong><span class="clinic-name-info"></span></strong><br>
+        📍 <span class="clinic-address-info"></span><br>
+        ⭐ <span class="clinic-rating-info"></span><br>
+        📞 <a href="tel:" class="clinic-phone-info" style="text-decoration: none;"></a>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    // Initialize map
+    let map = L.map('map').setView([40.7128, -74.0060], 13);
+    
+    // Add OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors',
+        maxZoom: 19
+    }).addTo(map);
+    
+    // Create markers for clinics
+    let markers = {};
+    let clinicMarkers = {};
+    
+    function initializeMarkers() {
+        fetch('{{ url_for("services.get_clinics_api") }}')
+            .then(response => response.json())
+            .then(clinics => {
+                clinics.forEach(clinic => {
+                    // Create marker
+                    let marker = L.marker([clinic.lat, clinic.lng])
+                        .addTo(map)
+                        .bindPopup(`
+                            <div style="min-width: 200px;">
+                                <strong>${clinic.name}</strong><br>
+                                📍 ${clinic.address}<br>
+                                ⭐ ${clinic.rating} (${clinic.distance_km} km)
+                            </div>
+                        `);
+                    
+                    clinicMarkers[clinic.id] = marker;
+                    
+                    // Add click event
+                    marker.on('click', function() {
+                        highlightClinic(clinic.id);
+                    });
+                });
+            });
+    }
+    
+    function highlightClinic(clinicId) {
+        // Scroll to clinic card
+        const card = document.querySelector(`[data-clinic-id="${clinicId}"]`);
+        if (card) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.style.borderLeft = '4px solid #667eea';
+        }
+        
+        // Open marker popup
+        if (clinicMarkers[clinicId]) {
+            clinicMarkers[clinicId].openPopup();
+        }
+    }
+    
+    function viewClinicOnMap(clinicId, lat, lng) {
+        map.setView([lat, lng], 15);
+        highlightClinic(clinicId);
+    }
+    
+    function viewClinicOnMapBtn(btn) {
+        const clinicId = btn.getAttribute('data-clinic-id');
+        const lat = parseFloat(btn.getAttribute('data-lat'));
+        const lng = parseFloat(btn.getAttribute('data-lng'));
+        viewClinicOnMap(clinicId, lat, lng);
+    }
+    
+    // Initialize markers on page load
+    document.addEventListener('DOMContentLoaded', initializeMarkers);
+    
+    // Click handlers for clinic cards
+    document.querySelectorAll('.clinic-card').forEach(card => {
+        card.addEventListener('click', function() {
+            const clinicId = this.getAttribute('data-clinic-id');
+            highlightClinic(clinicId);
+        });
+    });
+</script>
+{% endblock %}

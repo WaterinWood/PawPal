@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% from "care/_ui.html" import avatar %}
+{% block title %}{{ _('Ask PawPal') }} · {{ pet.name }}{% endblock %}
+{% block extra_css %}
+<style>
+    .ask-wrap { display: grid; grid-template-columns: 260px 1fr; gap: 20px; }
+    @media (max-width: 860px) { .ask-wrap { grid-template-columns: 1fr; } .pet-list { display: flex; gap: 8px; overflow-x: auto; } .pet-list a { flex: none; } }
+    .pet-list a { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 14px; color: var(--ink); margin-bottom: 4px; border: 1px solid transparent; }
+    .pet-list a:hover { background: var(--soft); }
+    .pet-list a.on { background: var(--card); border-color: var(--line); box-shadow: var(--shadow); font-weight: 700; }
+    .chat { background: var(--card); border: 1px solid var(--line); border-radius: 22px; display: flex; flex-direction: column; height: calc(100vh - 190px); min-height: 480px; box-shadow: var(--shadow); }
+    .chat-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+    .msgs { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .msg { max-width: 82%; padding: 11px 15px; border-radius: 18px; font-size: .94rem; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+    .msg.user { align-self: flex-end; background: var(--brand); color: #fff; border-bottom-right-radius: 6px; }
+    .msg.assistant { align-self: flex-start; background: var(--soft); border-bottom-left-radius: 6px; }
+    .msg.error { align-self: center; background: #fee2e2; color: #7f1d1d; font-size: .86rem; }
+    .typing span { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--faint); margin: 0 2px; animation: blink 1.2s infinite; }
+    .typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
+    @keyframes blink { 50% { opacity: .2; } }
+    .composer { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+    .composer textarea { flex: 1; resize: none; border-radius: 14px; min-height: 48px; max-height: 140px; }
+    .sugg { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .sugg button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 14px; font-size: .86rem; color: var(--ink-2); text-align: left; }
+    .sugg button:hover { border-color: var(--brand); color: var(--brand-ink); }
+    .welcome { text-align: center; margin: auto; max-width: 520px; padding: 10px; }
+    .disclaimer { font-size: .74rem; color: var(--faint); text-align: center; padding: 0 12px 10px; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="ask-wrap">
+    <aside>
+        <div class="eyebrow mb-2">{{ _('Ask about') }}</div>
+        <div class="pet-list">
+            {% for p in pets %}
+            <a href="{{ url_for('care.ask_page', pet=p.id) }}" class="{{ 'on' if p.id == pet.id }}">{{ avatar(p, 36) }} {{ p.name }}</a>
+            {% endfor %}
+        </div>
+        <div class="card mt-3 d-none d-lg-block" style="background:var(--sun-soft);border-color:#f4dfa8">
+            <div class="card-body" style="font-size:.82rem;color:#713f12">
+                <strong>✨ {{ _('It knows') }} {{ pet.name }}</strong><br>
+                {{ _('Answers use the records in PawPal: meds, allergies, weight trend, vaccines and the last two weeks of check-ins.') }}
+            </div>
+        </div>
+    </aside>
+
+    <section class="chat">
+        <div class="chat-head">
+            {{ avatar(pet, 42) }}
+            <div class="flex-grow-1">
+                <div style="font-weight:800;font-family:Nunito;font-size:1.1rem">{{ _('Ask PawPal about') }} {{ pet.name }}</div>
+                <div class="text-muted" style="font-size:.78rem">{{ _('AI assistant · not a vet · for emergencies call your clinic') }}</div>
+            </div>
+            {% if history %}
+            <form method="post" action="{{ url_for('care.ask_clear', pet_id=pet.id) }}" onsubmit="return confirm('{{ _('Clear this conversation?') }}')"><button class="btn btn-sm btn-ghost">{{ _('Clear') }}</button></form>
+            {% endif %}
+        </div>
+
+        <div class="msgs" id="msgs">
+            {% if demo_locked %}
+            <div class="welcome">
+                <div style="font-size:2.6rem">🔒</div>
+                <h3 style="font-size:1.3rem">{{ _('AI features are off in the shared demo') }}</h3>
+                <p class="text-muted" style="font-size:.9rem">{{ _('Create a free account to ask about your own pets.') }}</p>
+                <a class="btn btn-primary" href="{{ url_for('auth.register') }}">{{ _('Create account') }}</a>
+            </div>
+            {% elif not configured %}
+            <div class="welcome">
+                <div style="font-size:2.6rem">🔌</div>
+                <h3 style="font-size:1.3rem">{{ _('Ask PawPal needs an AI key') }}</h3>
+                <p class="text-muted" style="font-size:.9rem">{{ _('The assistant uses Anthropic\'s Claude. To switch it on, add your key to the') }} <code>{{ _('.env') }}</code> {{ _('file in the PawPal folder and restart the server:') }}</p>
+                <pre style="background:var(--soft);padding:10px 14px;border-radius:12px;text-align:left;font-size:.85rem">{{ _('ANTHROPIC_API_KEY=sk-ant-...') }}</pre>
+                <p class="text-muted" style="font-size:.82rem">{{ _("Keys are created at console.anthropic.com. Each question sends %(name)s's records and your message to the Claude API. Everything else in PawPal works without it.", name=pet.name) }}</p>
+                <a class="btn btn-primary" href="{{ url_for('care.safety') }}">🛟 {{ _('Open Safety Center meanwhile') }}</a>
+            </div>
+            {% else %}
+            {% for m in history %}<div class="msg {{ m.role }}">{{ m.content }}</div>{% endfor %}
+            <div class="welcome" id="welcome" {% if history %}style="display:none"{% endif %}>
+                <div style="font-size:2.6rem">✨{{ pet.emoji }}</div>
+                <h3 style="font-size:1.3rem">{{ _('What would you like to know about') }} {{ pet.name }}?</h3>
+                <p class="text-muted" style="font-size:.88rem">{{ _('Try one of these:') }}</p>
+                <div class="sugg">{% for s in suggestions %}<button type="button" class="js-sugg">{{ s }}</button>{% endfor %}</div>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if configured %}
+        <form class="composer" id="composer">
+            <textarea class="form-control" id="q" rows="1" maxlength="2000" placeholder="{{ _('Ask anything about') }} {{ pet.name }}…" aria-label="{{ _('Question') }}"></textarea>
+            <button class="btn btn-primary" id="send">{{ _('Send') }}</button>
+        </form>
+        <div class="disclaimer">{{ _('PawPal can make mistakes and is not a substitute for a vet.') }} <span id="remaining"></span></div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
+{% block extra_js %}
+{% if configured %}
+<script>
+(function () {
+    const msgs = document.getElementById('msgs'), q = document.getElementById('q'), form = document.getElementById('composer');
+    const sendUrl = "{{ url_for('care.ask_send', pet_id=pet.id) }}";
+    const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    // tiny, safe formatter: escape first, then **bold**
+    const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    document.querySelectorAll('.msg.assistant').forEach(el => el.innerHTML = fmt(el.textContent));
+    function add(role, html) {
+        const d = document.createElement('div'); d.className = 'msg ' + role; d.innerHTML = html;
+        msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d;
+    }
+    msgs.scrollTop = msgs.scrollHeight;
+    async function send(text) {
+        text = text.trim(); if (!text) return;
+        document.getElementById('welcome')?.style.setProperty('display', 'none');
+        add('user', esc(text)); q.value = ''; q.style.height = '';
+        const t = add('assistant', '<span class="typing"><span></span><span></span><span></span></span>');
+        document.getElementById('send').disabled = true;
+        try {
+            const r = await fetch(sendUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: text }) });
+            const d = await r.json();
+            if (!r.ok) { t.remove(); add('error', esc(d.error || 'Something went wrong.')); return; }
+            t.innerHTML = fmt(d.reply);
+            if (typeof d.remaining === 'number') document.getElementById('remaining').textContent = `· ${d.remaining} questions left today`;
+        } catch (e) { t.remove(); add('error', 'Could not reach PawPal. Check your connection.'); }
+        finally { document.getElementById('send').disabled = false; msgs.scrollTop = msgs.scrollHeight; q.focus(); }
+    }
+    form.addEventListener('submit', e => { e.preventDefault(); send(q.value); });
+    q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(q.value); } });
+    q.addEventListener('input', () => { q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 140) + 'px'; });
+    document.querySelectorAll('.js-sugg').forEach(b => b.addEventListener('click', () => send(b.textContent)));
+})();
+</script>
+{% endif %}
+{% endblock %}

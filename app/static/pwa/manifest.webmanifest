@@ -1,0 +1,21 @@
+{
+  "name": "PawPal — pet care, one tap a day",
+  "short_name": "PawPal",
+  "description": "Daily care checklist, wellness score, pet passport, lost-pet poster and safety center.",
+  "start_url": "/today?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#0f766e",
+  "orientation": "portrait",
+  "categories": ["lifestyle", "health"],
+  "icons": [
+    {"src": "/static/pwa/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/static/pwa/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/static/pwa/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Today", "url": "/today", "icons": [{"src": "/static/pwa/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Can my pet eat this?", "url": "/safety", "icons": [{"src": "/static/pwa/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

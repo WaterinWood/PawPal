@@ -1,0 +1,135 @@
+{# Self-contained share sheet (no Bootstrap needed). Open with:
+   PawShare.open({url, title, text, square, story, filename, unshare})
+   or put data-share-url / data-share-post on a button. #}
+<style>
+    .ps-back { position: fixed; inset: 0; background: rgba(28,37,48,.45); z-index: 3000; display: none; align-items: flex-end; justify-content: center; }
+    .ps-back.on { display: flex; animation: psfade .15s ease; }
+    @media (min-width: 700px) { .ps-back { align-items: center; } }
+    @keyframes psfade { from { opacity: 0; } }
+    .ps { background: #fff; width: 100%; max-width: 480px; border-radius: 24px 24px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); font-family: Inter, -apple-system, sans-serif; color: #1c2530; max-height: 92vh; overflow: auto; animation: psup .2s ease; }
+    @media (min-width: 700px) { .ps { border-radius: 24px; } }
+    @keyframes psup { from { transform: translateY(30px); } }
+    .ps h3 { font-family: Nunito, sans-serif; font-weight: 900; font-size: 1.2rem; margin: 0; }
+    .ps-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .ps-x { border: 0; background: #f3efe7; border-radius: 50%; width: 34px; height: 34px; font-size: 1rem; cursor: pointer; }
+    .ps-prev { display: flex; gap: 12px; align-items: center; background: #f7f4ee; border-radius: 16px; padding: 10px; margin-bottom: 14px; }
+    .ps-prev img { width: 76px; height: 76px; border-radius: 12px; object-fit: cover; background: #ebe5da; flex: none; }
+    .ps-prev .t { font-weight: 700; font-size: .92rem; } .ps-prev .d { font-size: .8rem; color: #6b7280; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .ps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .ps-app { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .74rem; font-weight: 600; color: #3b4654; text-decoration: none; background: none; border: 0; cursor: pointer; padding: 6px 0; border-radius: 12px; font-family: inherit; }
+    .ps-app:hover { background: #f7f4ee; }
+    .ps-app .ic { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 1.2rem; }
+    .ps-ig { margin-top: 14px; border-radius: 16px; padding: 14px; background: linear-gradient(135deg, #fdf2f8, #fef3c7); }
+    .ps-ig .h { font-weight: 800; font-size: .92rem; display: flex; align-items: center; gap: 8px; }
+    .ps-ig .s { font-size: .78rem; color: #6b7280; margin: 2px 0 10px; }
+    .ps-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ps-btn { border: 1px solid #ebe5da; background: #fff; border-radius: 12px; padding: 9px 12px; font-weight: 700; font-size: .84rem; color: #1c2530; text-decoration: none; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px; }
+    .ps-btn.grad { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); color: #fff; border: 0; }
+    .ps-link { display: flex; gap: 6px; margin-top: 14px; }
+    .ps-link input { flex: 1; border: 1px solid #ddd5c8; border-radius: 12px; padding: 9px 10px; font-size: .82rem; background: #f7f4ee; min-width: 0; font-family: inherit; }
+    .ps-note { font-size: .76rem; color: #6b7280; margin-top: 10px; }
+    .ps-note button { border: 0; background: none; color: #b91c1c; font-weight: 700; cursor: pointer; padding: 0; font-family: inherit; font-size: inherit; }
+</style>
+<div class="ps-back" id="psBack" aria-hidden="true">
+    <div class="ps" role="dialog" aria-modal="true" aria-labelledby="psTitle">
+        <div class="ps-top"><h3 id="psTitle">Share</h3><button class="ps-x" type="button" data-ps-close aria-label="Close">✕</button></div>
+        <div class="ps-prev"><img id="psImg" alt=""><div><div class="t" id="psT"></div><div class="d" id="psD"></div></div></div>
+        <div class="ps-grid" id="psApps"></div>
+        <div class="ps-ig" id="psIg">
+            <div class="h"><span class="ps-btn grad" style="padding:4px 8px;font-size:.8rem">IG</span> Instagram, TikTok & Stories</div>
+            <div class="s">These apps don't accept links from websites, so post a ready-made image instead.</div>
+            <div class="ps-row">
+                <button class="ps-btn grad" type="button" id="psNativeImg" style="display:none">📲 Share image…</button>
+                <a class="ps-btn" id="psStory" download>⬇ Story (9:16)</a>
+                <a class="ps-btn" id="psSquare" download>⬇ Square post</a>
+            </div>
+        </div>
+        <div class="ps-link"><input id="psUrl" readonly aria-label="Link"><button class="ps-btn" type="button" id="psCopy">Copy link</button></div>
+        <div class="ps-note" id="psNote"></div>
+    </div>
+</div>
+<script>
+window.PawShare = (function () {
+    const back = document.getElementById('psBack');
+    let cur = {};
+    const enc = encodeURIComponent;
+    const APPS = [
+        ['WhatsApp', '#25D366', 'W', d => `https://wa.me/?text=${enc(d.text + ' ' + d.url)}`],
+        ['Facebook', '#1877F2', 'f', d => `https://www.facebook.com/sharer/sharer.php?u=${enc(d.url)}`],
+        ['X', '#111', '𝕏', d => `https://twitter.com/intent/tweet?text=${enc(d.text)}&url=${enc(d.url)}`],
+        ['Telegram', '#229ED9', '➤', d => `https://t.me/share/url?url=${enc(d.url)}&text=${enc(d.text)}`],
+        ['LinkedIn', '#0A66C2', 'in', d => `https://www.linkedin.com/sharing/share-offsite/?url=${enc(d.url)}`],
+        ['Threads', '#000', '@', d => `https://www.threads.net/intent/post?text=${enc(d.text + ' ' + d.url)}`],
+        ['Email', '#6b7280', '✉', d => `mailto:?subject=${enc(d.title)}&body=${enc(d.text + '\n\n' + d.url)}`],
+    ];
+    function close() { back.classList.remove('on'); back.setAttribute('aria-hidden', 'true'); }
+    function dl(u) { return u + (u.includes('?') ? '&' : '?') + 'download=1'; }
+    async function fileFrom(url, name) {
+        const blob = await (await fetch(url)).blob();
+        return new File([blob], name + '.png', { type: 'image/png' });
+    }
+    function open(d) {
+        cur = Object.assign({ title: 'PawPal', text: '', filename: 'pawpal' }, d);
+        document.getElementById('psTitle').textContent = cur.heading || 'Share';
+        document.getElementById('psT').textContent = cur.title;
+        document.getElementById('psD').textContent = cur.text;
+        const img = document.getElementById('psImg');
+        img.style.display = cur.square ? '' : 'none';
+        if (cur.square) img.src = cur.square;
+        document.getElementById('psUrl').value = cur.url;
+        const apps = APPS.map(([n, c, l, f]) => `<a class="ps-app" target="_blank" rel="noopener" href="${f(cur)}"><span class="ic" style="background:${c}">${l}</span>${n}</a>`);
+        if (navigator.share) apps.unshift(`<button class="ps-app" type="button" id="psNative"><span class="ic" style="background:#0f766e">⋯</span>More apps</button>`);
+        document.getElementById('psApps').innerHTML = apps.join('');
+        const nb = document.getElementById('psNative');
+        if (nb) nb.onclick = () => navigator.share({ title: cur.title, text: cur.text, url: cur.url }).catch(() => {});
+        const ig = document.getElementById('psIg');
+        ig.style.display = cur.square ? '' : 'none';
+        if (cur.square) {
+            document.getElementById('psSquare').href = dl(cur.square);
+            document.getElementById('psStory').href = dl(cur.story || cur.square);
+            const ni = document.getElementById('psNativeImg');
+            ni.style.display = (navigator.canShare && navigator.share) ? '' : 'none';
+            ni.onclick = async () => {
+                try {
+                    const f = await fileFrom(cur.story || cur.square, cur.filename);
+                    if (navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: cur.title, text: cur.url });
+                } catch (e) {}
+            };
+        }
+        const note = document.getElementById('psNote');
+        if (cur.unshare) note.innerHTML = '🌐 Anyone with the link can see this post. <button type="button" id="psStop">Stop sharing</button>';
+        else note.textContent = cur.note || '';
+        const stop = document.getElementById('psStop');
+        if (stop) stop.onclick = async () => {
+            await fetch(cur.unshare, { method: 'POST' });
+            close();
+            if (cur.onUnshare) cur.onUnshare();
+        };
+        back.classList.add('on'); back.setAttribute('aria-hidden', 'false');
+    }
+    document.getElementById('psCopy').onclick = async (e) => {
+        try { await navigator.clipboard.writeText(cur.url); } catch (_) { const i = document.getElementById('psUrl'); i.select(); document.execCommand('copy'); }
+        e.target.textContent = 'Copied ✓'; setTimeout(() => e.target.textContent = 'Copy link', 1500);
+    };
+    back.addEventListener('click', e => { if (e.target === back || e.target.hasAttribute('data-ps-close')) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+    // Buttons: data-share-post="<id>" (fetches/creates public link) or data-share-url + data-share-* attributes
+    document.addEventListener('click', async e => {
+        const b = e.target.closest('[data-share-post],[data-share-url]');
+        if (!b) return;
+        e.preventDefault();
+        if (b.dataset.sharePost) {
+            const r = await fetch(`/social/${b.dataset.sharePost}/share`, { method: 'POST' });
+            if (!r.ok) { alert('Only the author can share this post.'); return; }
+            const d = await r.json();
+            open(Object.assign(d, { heading: 'Share this post', onUnshare: () => b.dispatchEvent(new CustomEvent('unshared', { bubbles: true })) }));
+        } else {
+            open({ url: b.dataset.shareUrl, title: b.dataset.shareTitle, text: b.dataset.shareText || '',
+                   square: b.dataset.shareSquare, story: b.dataset.shareStory, filename: b.dataset.shareFile,
+                   heading: b.dataset.shareHeading, note: b.dataset.shareNote });
+        }
+    });
+    return { open, close };
+})();
+</script>

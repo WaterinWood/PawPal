@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Post · PawPal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <!-- Post -->
+        <div class="card mb-4">
+            <!-- Post Header -->
+            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <div>
+                    <strong><a href="{{ url_for('social.user_profile', user_id=post.user_id) }}">{{ post.author.username }}</a></strong>
+                    {% if post.pet %}
+                    <span class="badge bg-info">{{ post.pet.name }}</span>
+                    {% endif %}
+                    <br>
+                    <small class="text-muted">{{ post.created_at.strftime('%B %d, %Y at %H:%M') }}</small>
+                    {% if post.updated_at != post.created_at %}
+                    <br>
+                    <small class="text-muted">(edited)</small>
+                    {% endif %}
+                </div>
+                {% if post.user_id == current_user.id %}
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-light" type="button" data-bs-toggle="dropdown">⋮</button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ url_for('social.edit_post', post_id=post.id) }}">Edit</a></li>
+                        <li><form method="POST" action="{{ url_for('social.delete_post', post_id=post.id) }}" style="display:inline;" onsubmit="return confirm('Delete this post?');"><button type="submit" class="dropdown-item text-danger">Delete</button></form></li>
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Post Content -->
+            <div class="card-body">
+                <p class="card-text" style="font-size: 1.1em;">{{ post.content }}</p>
+                {% if post.image_filename %}
+                <img src="{{ url_for('static', filename='uploads/posts/' + post.image_filename) }}" class="img-fluid rounded" alt="Post image" style="max-height: 500px;">
+                {% endif %}
+            </div>
+
+            <!-- Post Stats -->
+            <div class="card-footer bg-light">
+                <div class="row text-center">
+                    <div class="col">
+                        <button class="btn btn-sm btn-outline-primary like-btn" data-post-id="{{ post.id }}" {% set user_liked = post.likes|selectattr('user_id', 'equalto', current_user.id)|list %}{% if user_liked %}data-liked="true"{% endif %}>
+                            ❤️ <span class="like-count">{{ post.likes|length }}</span> Like{{ "s" if post.likes|length != 1 else "" }}
+                        </button>
+                    </div>
+                    <div class="col">
+                        <span class="btn btn-sm btn-light disabled">💬 {{ post.comments|length }} Comment{{ "s" if post.comments|length != 1 else "" }}</span>
+                    </div>
+                    {% if post.user_id == current_user.id or post.share_token %}
+                    <div class="col">
+                        <button type="button" class="btn btn-sm btn-outline-success" data-share-post="{{ post.id }}">📤 Share{% if post.share_token %} <span title="Public link is on">🌐</span>{% endif %}</button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Comments Section -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Comments</h5>
+            </div>
+            <div class="card-body">
+                <!-- Add Comment Form -->
+                <form method="POST" action="{{ url_for('social.add_comment', post_id=post.id) }}" class="mb-4">
+                    <div class="input-group">
+                        <input type="text" class="form-control" name="content" placeholder="Add a comment..." required>
+                        <button class="btn btn-primary" type="submit">Comment</button>
+                    </div>
+                </form>
+
+                <!-- Comments List -->
+                {% if post.comments %}
+                <div class="comments-list">
+                    {% for comment in post.comments|reverse %}
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <strong><a href="{{ url_for('social.user_profile', user_id=comment.user_id) }}">{{ comment.author.username }}</a></strong>
+                                    <br>
+                                    <small class="text-muted">{{ comment.created_at.strftime('%B %d, %Y at %H:%M') }}</small>
+                                </div>
+                                {% if comment.user_id == current_user.id or post.user_id == current_user.id %}
+                                <form method="POST" action="{{ url_for('social.delete_comment', comment_id=comment.id) }}" style="display:inline;" onsubmit="return confirm('Delete this comment?');"><button type="submit" class="btn btn-sm btn-outline-danger">🗑️</button></form>
+                                {% endif %}
+                            </div>
+                            <p class="card-text mt-2">{{ comment.content }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted">No comments yet. Be the first to comment!</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <a href="{{ url_for('social.feed') }}" class="btn btn-secondary">← Back to Feed</a>
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('.like-btn').forEach(btn => {
+    btn.addEventListener('click', async function() {
+        const postId = this.dataset.postId;
+        const response = await fetch(`{{ url_for('social.like_post', post_id=0) }}`.replace('0', postId), {
+            method: 'POST'
+        });
+        const data = await response.json();
+        
+        this.dataset.liked = data.liked ? 'true' : 'false';
+        this.querySelector('.like-count').textContent = data.like_count;
+        
+        if (data.liked) {
+            this.classList.remove('btn-outline-primary');
+            this.classList.add('btn-primary');
+        } else {
+            this.classList.remove('btn-primary');
+            this.classList.add('btn-outline-primary');
+        }
+    });
+    
+    if (btn.dataset.liked === 'true') {
+        btn.classList.remove('btn-outline-primary');
+        btn.classList.add('btn-primary');
+    }
+});
+</script>
+{% endblock %}

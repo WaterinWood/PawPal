@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% from "care/_ui.html" import avatar, ring, score_color %}
+{% block title %}{{ _('My Pets') }} · PawPal{% endblock %}
+
+{% block extra_css %}
+<style>
+    .pc { border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; height: 100%; color: var(--ink); }
+    .pc:hover { color: var(--ink); }
+    .pc .cover { height: 92px; position: relative; }
+    .pc .cover .pet-av { position: absolute; left: 18px; bottom: -36px; border: 4px solid #fff; box-shadow: 0 6px 16px rgba(0,0,0,.1); }
+    .pc .score { position: absolute; right: 14px; bottom: -28px; background: #fff; border-radius: 50%; padding: 3px; box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+    .pc .bd { padding: 44px 18px 16px; flex: 1; }
+    .pc .nm { font-family: 'Nunito'; font-weight: 900; font-size: 1.4rem; }
+    .pc .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .pc .ft { display: flex; gap: 6px; padding: 0 18px 16px; }
+    .pc .ft .btn { flex: 1; }
+    .add-tile { border: 2px dashed #d8cfc0; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 260px; color: var(--muted); font-weight: 600; height: 100%; transition: all .15s; }
+    .add-tile:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+    .add-tile .plus { font-size: 2.4rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-4">
+    <div>
+        <div class="eyebrow">{{ _('Your household') }}</div>
+        <h1 class="mb-0">{{ _('My Pets') }}</h1>
+    </div>
+    <a href="{{ url_for('pets.create_pet') }}" class="btn btn-primary">+ {{ _('Add a pet') }}</a>
+</div>
+
+<div class="row g-4">
+    {% for c in cards %}
+    {% set p = c.pet %}
+    <div class="col-md-6 col-xl-4">
+        <div class="card pc pet-card">
+            <a href="{{ url_for('care.hub', pet_id=p.id) }}" class="cover" style="background:linear-gradient(135deg, {{ p.accent }}, {{ p.accent }}cc)">
+                {{ avatar(p, 76) }}
+                <div class="score" title="{{ _('Wellness score') }}">{{ ring(c.well.score, 54, 6, color=score_color(c.well.score), inner='<span style="font-weight:800;font-size:.95rem;color:#1c2530">' ~ c.well.score ~ '</span>') }}</div>
+            </a>
+            <a href="{{ url_for('care.hub', pet_id=p.id) }}" class="bd" style="color:inherit">
+                <div class="nm">{{ p.name }} {% if p.lost_mode %}<span class="chip chip-bad">LOST</span>{% endif %}</div>
+                <div class="text-muted" style="font-size:.9rem">{{ p.breed or '' }} {{ p.species }}{% if p.age_label %} · {{ p.age_label }}{% endif %}</div>
+                <div class="chips">
+                    <span class="chip" style="background:transparent;border:1px solid var(--line)">{{ c.well.mood }} {{ _(c.well.grade) }}</span>
+                    {% if c.stage %}<span class="chip {{ 'chip-sun' if c.stage == 'Senior' else 'chip-brand' }}">{{ _(c.stage) }}</span>{% endif %}
+                    {% if c.human_age %}<span class="chip">≈ {{ c.human_age }} {{ _('human yrs') }}</span>{% endif %}
+                    {% for a in c.allergies %}<span class="chip chip-accent">⚠️ {{ a.allergen_name }}</span>{% endfor %}
+                </div>
+                {% if c.well.actions %}<div class="mt-3" style="font-size:.84rem;color:var(--ink-2)"><span class="text-muted">{{ _('Next:') }}</span> {{ c.well.actions[0][0] }} {{ _(c.well.actions[0][1]) }}</div>{% endif %}
+            </a>
+            <div class="ft">
+                <a href="{{ url_for('care.hub', pet_id=p.id) }}" class="btn btn-sm btn-primary">{{ _('Care Hub') }}</a>
+                <a href="{{ url_for('care.passport', token=p.share_token) if p.share_token else url_for('care.hub', pet_id=p.id, tab='passport') }}" target="_blank" class="btn btn-sm btn-secondary">🪪 {{ _('Passport') }}</a>
+                <a href="{{ url_for('appointments.pet_appointments', pet_id=p.id) }}" class="btn btn-sm btn-secondary" title="{{ _('Appointments') }}">📅</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    <div class="col-md-6 col-xl-4">
+        <a href="{{ url_for('pets.create_pet') }}" class="add-tile"><div class="plus">＋</div>{{ _('Add another pet') if cards else _('Add your first pet') }}</a>
+    </div>
+</div>
+{% endblock %}

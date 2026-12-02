@@ -1,0 +1,346 @@
+{% extends "base.html" %}
+{% from "care/_ui.html" import avatar, ring, score_color %}
+{% block title %}{{ _('Today') }} · PawPal{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; margin-bottom: 22px; }
+    .hero h1 { margin: 2px 0 4px; }
+    .hero-stats { display: flex; gap: 14px; align-items: center; }
+    .stat-tile { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px 16px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px; }
+    .stat-tile .n { font-family: 'Nunito'; font-weight: 900; font-size: 1.6rem; line-height: 1; }
+    .stat-tile .l { font-size: .76rem; color: var(--muted); font-weight: 600; }
+    .flame { font-size: 1.9rem; line-height: 1; }
+    .flame.cold { filter: grayscale(1); opacity: .45; }
+    @media (max-width: 767px) { .hero { grid-template-columns: 1fr; } .hero-stats { justify-content: flex-start; } }
+
+    .lost-banner { background: #b91c1c; color: #fff; border-radius: 18px; padding: 16px 20px; display: flex; gap: 16px; align-items: center; margin-bottom: 18px; box-shadow: 0 10px 30px rgba(185,28,28,.25); }
+    .lost-banner a.btn { background: #fff; color: #b91c1c; border: 0; }
+
+    .petcard { border-radius: 20px; overflow: hidden; }
+    .petcard-head { display: flex; align-items: center; gap: 14px; padding: 16px 18px 12px; }
+    .petcard-head .name { font-family: 'Nunito'; font-weight: 900; font-size: 1.3rem; line-height: 1.1; }
+    .petcard-head .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+    .bar { height: 6px; background: var(--soft); border-radius: 6px; overflow: hidden; margin: 0 18px; }
+    .bar > span { display: block; height: 100%; background: var(--brand); border-radius: 6px; transition: width .5s cubic-bezier(.4,0,.2,1); }
+    .slot { padding: 8px 10px 4px; }
+    .slot-label { font-size: .74rem; font-weight: 700; color: var(--faint); text-transform: uppercase; letter-spacing: .07em; padding: 6px 8px 4px; }
+    .task { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; border: 0; padding: 9px 8px; border-radius: 12px; color: var(--ink); cursor: pointer; transition: background .12s; }
+    .task:hover { background: var(--soft); }
+    .task .tick { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #cfc6b8; flex: none; display: grid; place-items: center; transition: all .18s; color: transparent; font-size: 14px; font-weight: 900; }
+    .task .ico { font-size: 1.15rem; width: 24px; text-align: center; flex: none; }
+    .task .t { font-weight: 600; font-size: .94rem; line-height: 1.25; }
+    .task .d { font-size: .8rem; color: var(--muted); line-height: 1.3; }
+    .task .by { margin-left: auto; font-size: .72rem; color: var(--faint); white-space: nowrap; padding-left: 8px; }
+    .task.done .tick { background: var(--brand); border-color: var(--brand); color: #fff; transform: scale(1.05); }
+    .task.done .t { color: var(--faint); text-decoration: line-through; text-decoration-color: #cfc6b8; }
+    .task.overdue .d { color: var(--bad); font-weight: 600; }
+    .task.pop .tick { animation: pop .35s ease; }
+    @keyframes pop { 50% { transform: scale(1.3); } }
+    .alldone { display: none; margin: 4px 18px 14px; padding: 10px 14px; border-radius: 12px; background: var(--brand-soft); color: var(--brand-ink); font-weight: 600; font-size: .9rem; }
+    .petcard.complete .alldone { display: block; }
+
+    .side .item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    .side .item:last-child { border-bottom: 0; }
+    .side .when { width: 64px; flex: none; font-size: .75rem; font-weight: 700; color: var(--muted); padding-top: 2px; }
+    .side .when.overdue { color: var(--bad); }
+    .action { display: flex; gap: 12px; padding: 10px; border-radius: 12px; color: var(--ink); align-items: flex-start; }
+    .action:hover { background: var(--soft); color: var(--ink); }
+    .action .ai { font-size: 1.2rem; flex: none; }
+    .safety-box { background: linear-gradient(160deg, #134e4a, #0f766e); color: #fff; border: 0; }
+    .safety-box .form-control { border: 0; }
+    .ci { margin: 4px 14px 14px; padding: 12px 12px 8px; border-radius: 14px; background: var(--soft); }
+    .ci-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: .9rem; margin-bottom: 6px; }
+    .ci-saved { font-size: .75rem; color: var(--brand); font-weight: 700; opacity: 0; transition: opacity .3s; }
+    .ci-saved.show { opacity: 1; }
+    .ci-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+    .ci-l { width: 66px; font-size: .74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+    .ci-b { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px; font-size: .8rem; font-weight: 600; color: var(--ink-2); transition: all .12s; }
+    .ci-b:hover { border-color: #cfc6b8; }
+    .ci-b.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .ci-b.on.badish { background: #c2410c; border-color: #c2410c; }
+    .pet-alert { margin: 0 14px 10px; padding: 10px 12px; border-radius: 12px; font-size: .84rem; display: flex; gap: 10px; }
+    .pet-alert.warn { background: #fff4e5; color: #7c2d12; border: 1px solid #fed7aa; }
+    .pet-alert.urgent { background: #fee2e2; color: #7f1d1d; border: 1px solid #fecaca; }
+    .pet-alert.watch { background: var(--sun-soft); color: #713f12; border: 1px solid #f4dfa8; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge-ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 1.15rem; background: var(--sun-soft); }
+    .badge-ic.locked { background: var(--soft); filter: grayscale(1); opacity: .4; }
+    .confetti { position: fixed; pointer-events: none; z-index: 2000; font-size: 20px; animation: fall 1.4s cubic-bezier(.2,.6,.4,1) forwards; }
+    @keyframes fall { to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <div class="eyebrow">{{ day|longdate }}</div>
+        <h1>{{ _(greeting) }}, {{ current_user.username }} 👋</h1>
+        <div class="text-muted" id="summaryLine">
+            {% if finished == total %}{{ _('Everything\'s done for today — your pets are lucky to have you.') }}
+            {% else %}{{ _('Care tasks done') }}: <strong id="sumDone">{{ finished }}</strong> / <strong>{{ total }}</strong> · {{ cards|length }} {{ _('pets') if cards|length != 1 else _('pet') }}{% endif %}
+        </div>
+    </div>
+    <div class="hero-stats">
+        <div class="stat-tile">
+            {{ ring(pct, 58, 7, inner='<span style="font-family:Nunito;font-weight:900;font-size:1rem" id="allPct">' ~ pct ~ '%</span>', cls='js-all-ring') }}
+            <div><div class="l">{{ _('Today') }}</div><div style="font-weight:700"><span id="allDone">{{ finished }}</span>/{{ total }} {{ _('done') }}</div></div>
+        </div>
+        <div class="stat-tile" title="{{ _('Days in a row with at least 80% of every pet\'s routine done') }}">
+            <div class="flame {{ 'cold' if streak == 0 }}" id="flame">🔥</div>
+            <div><div class="n" id="streakN">{{ streak }}</div><div class="l">{{ _('day streak') }}</div></div>
+        </div>
+    </div>
+</section>
+
+{% for p in lost %}
+<div class="lost-banner">
+    <div style="font-size:2rem">🚨</div>
+    <div class="flex-grow-1">
+        <div style="font-weight:800;font-size:1.05rem">{{ p.name }} · {{ _('marked as lost') }}</div>
+        <div style="opacity:.9;font-size:.9rem">{{ _('Since %(date)s', date=p.lost_since.strftime('%d %b, %H:%M')) if p.lost_since }}{% if p.lost_area %} · {{ _('Last seen near %(place)s', place=p.lost_area) }}{% endif %}. {{ _('Share the poster — anyone who scans it can call you.') }}</div>
+    </div>
+    <a class="btn btn-sm" href="{{ url_for('care.passport', token=p.share_token, poster=1) }}" target="_blank">{{ _('Open poster') }}</a>
+</div>
+{% endfor %}
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        {% for c in cards %}
+        {% set p = c.pet %}
+        <div class="card petcard {{ 'complete' if c.plan.pct == 100 }}" data-pet="{{ p.id }}" data-name="{{ p.name }}">
+            <div class="petcard-head">
+                {{ avatar(p, 54) }}
+                <div class="flex-grow-1 min-w-0">
+                    <div class="name">{{ p.name }}</div>
+                    <div class="meta">
+                        <span class="chip">{{ p.breed or p.species }}</span>
+                        {% if c.stage %}<span class="chip {{ 'chip-sun' if c.stage == 'Senior' else 'chip-brand' }}">{{ _(c.stage) }}</span>{% endif %}
+                        {% if c.human_age %}<span class="chip" title="{{ _('Approximate age in human years') }}">≈ {{ c.human_age }} {{ _('human yrs') }}</span>{% endif %}
+                    </div>
+                </div>
+                <a href="{{ url_for('care.hub', pet_id=p.id) }}" class="text-center" style="color:inherit" title="{{ _('Wellness score — open Care Hub') }}">
+                    {{ ring(c.well.score, 54, 6, color=score_color(c.well.score), inner='<span style="font-weight:800;font-size:.95rem">' ~ c.well.score ~ '</span>') }}
+                    <div style="font-size:.68rem;color:var(--muted);font-weight:600;margin-top:2px">{{ _('wellness') }}</div>
+                </a>
+            </div>
+            <div class="js-alerts">{% for al in c.alerts %}<div class="pet-alert {{ al.level }}"><span>{{ al.icon }}</span><span><strong>{{ _(al.title) }}</strong><br>{{ _(al.detail) }}</span></div>{% endfor %}</div>
+            <div class="bar"><span class="js-bar" style="width:{{ c.plan.pct }}%"></span></div>
+            <div class="d-flex justify-content-between px-3 pt-2" style="font-size:.78rem;color:var(--muted);font-weight:600">
+                <span><span class="js-pdone">{{ c.plan.done }}</span> / {{ c.plan.total }} {{ _('done') }}</span>
+                <a href="{{ url_for('care.hub', pet_id=p.id, tab='routine') }}">{{ _('Edit routine') }}</a>
+            </div>
+            {% for g in c.plan.groups %}
+            <div class="slot">
+                <div class="slot-label">{{ g.icon }} {{ _(g.label) }}</div>
+                {% for t in g.tasks %}
+                <button type="button" class="task {{ 'done' if t.done }} {{ 'overdue' if t.overdue }}" data-key="{{ t.key }}">
+                    <span class="tick">✓</span>
+                    <span class="ico">{{ t.icon }}</span>
+                    <span class="flex-grow-1">
+                        <div class="t">{{ _(t.title) }}</div>
+                        {% if t.detail %}<div class="d">{{ _(t.detail) }}</div>{% endif %}
+                    </span>
+                    <span class="by">{% if t.done and t.done_by and t.done_by != current_user.username %}{{ _('by') }} {{ t.done_by }}{% endif %}</span>
+                </button>
+                {% endfor %}
+            </div>
+            {% endfor %}
+            <div class="alldone">🎉 {{ p.name }}: {{ _('all done for today. Good human.') }}</div>
+            {% set ci = c.checkin %}
+            <div class="ci" data-url="{{ url_for('care.checkin', pet_id=p.id) }}">
+                <div class="ci-head"><span>🩺 {{ _('How\'s') }} {{ p.name }}? <span class="text-muted" style="font-weight:500;font-size:.76rem">{{ _('tap only what you saw') }}</span></span><span><span class="ci-saved">{{ _('Saved ✓') }}</span> <button type="button" class="btn btn-sm btn-ghost py-0 px-2 ci-clear" style="font-size:.74rem">{{ _('Clear') }}</button></span></div>
+                <div class="ci-row"><span class="ci-l">{{ _('Appetite') }}</span>{% for v, (e, l) in APPETITE.items() %}<button type="button" class="ci-b {{ 'on' if ci and ci.appetite == v }} {{ 'badish' if v == 1 }}" data-f="appetite" data-v="{{ v }}">{{ e }} {{ _(l) }}</button>{% endfor %}</div>
+                <div class="ci-row"><span class="ci-l">{{ _('Energy') }}</span>{% for v, (e, l) in ENERGY.items() %}<button type="button" class="ci-b {{ 'on' if ci and ci.energy == v }} {{ 'badish' if v == 1 }}" data-f="energy" data-v="{{ v }}">{{ e }} {{ _(l) }}</button>{% endfor %}</div>
+                <div class="ci-row"><span class="ci-l">{{ _('Poop') }}</span>{% for v, (e, l) in STOOL.items() %}<button type="button" class="ci-b {{ 'on' if ci and ci.stool == v }} {{ 'badish' if v != 'normal' }}" data-f="stool" data-v="{{ v }}">{{ e }} {{ _(l) }}</button>{% endfor %}
+                    <button type="button" class="ci-b badish {{ 'on' if ci and ci.vomited }}" data-f="vomited" data-v="toggle">🤢 {{ _('Vomited') }}</button></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="col-lg-4 side">
+        <div class="card safety-box">
+            <div class="card-body">
+                <div style="font-weight:800;font-family:Nunito;font-size:1.1rem">🛟 {{ _('Can my pet eat this?') }}</div>
+                <div style="opacity:.85;font-size:.85rem;margin-bottom:10px">{{ _('Instant answers for 60+ foods, plants & household items.') }}</div>
+                <form action="{{ url_for('care.safety') }}" method="get" class="d-flex gap-2">
+                    <input class="form-control" name="q" placeholder="{{ _('e.g. grapes, lilies, xylitol') }}" aria-label="{{ _('Search') }}">
+                    <button class="btn btn-warning">{{ _('Check') }}</button>
+                </form>
+                <a href="{{ url_for('care.safety') }}#triage" style="color:#fff;opacity:.9;font-size:.84rem;display:inline-block;margin-top:10px">{{ _('Is it an emergency? Symptom checker →') }}</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><h5>✨ {{ _('Next best actions') }}</h5></div>
+            <div class="card-body py-2">
+                {% set ns = namespace(any=false) %}
+                {% for c in cards %}{% for a in c.well.actions[:2] %}{% set ns.any = true %}
+                <a class="action" href="{{ url_for('care.hub', pet_id=c.pet.id, tab={'passport':'passport','weight':'weight','health':'health','today':'routine','routine':'routine','checkin':'checkins'}.get(a[3], 'overview')) }}">
+                    <span class="ai">{{ a[0] }}</span>
+                    <span><div style="font-weight:600;font-size:.92rem">{{ _(a[1]) }} <span class="text-muted" style="font-weight:500">· {{ c.pet.name }}</span></div><div class="text-muted" style="font-size:.8rem">{{ _(a[2]) }}</div></span>
+                </a>
+                {% endfor %}{% endfor %}
+                {% if not ns.any %}<div class="empty"><div class="big">🌟</div>{{ _('Nothing pressing. Enjoy your pets!') }}</div>{% endif %}
+            </div>
+        </div>
+
+        {% set earned = badges|selectattr('earned')|list %}
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center"><h5>🏅 {{ _('Achievements') }}</h5><a href="{{ url_for('care.achievements') }}" style="font-size:.82rem">{{ earned|length }}/{{ badges|length }} →</a></div>
+            <div class="card-body">
+                <div class="badges">{% for b in badges %}<div class="badge-ic {{ 'locked' if not b.earned }}" title="{{ _(b.name) }}: {{ _(b.desc) }}{{ '' if b.earned else ' (' ~ b.value ~ '/' ~ b.goal ~ ')' }}">{{ b.icon }}</div>{% endfor %}</div>
+                {% set nxt = badges|rejectattr('earned')|sort(attribute='progress', reverse=true)|first %}
+                {% if nxt %}<div class="text-muted mt-2" style="font-size:.8rem">{{ _('Next up:') }} <strong>{{ nxt.icon }} {{ _(nxt.name) }}</strong> — {{ _(nxt.desc) }} ({{ nxt.value }}/{{ nxt.goal }})</div>{% endif %}
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center"><h5>📆 {{ _('Coming up') }}</h5><a href="{{ url_for('care.calendar_settings') }}" style="font-size:.82rem">{{ _('Sync to calendar') }}</a></div>
+            <div class="card-body py-1">
+                {% for it in upcoming[:8] %}
+                <div class="item">
+                    <div class="when {{ 'overdue' if it.overdue }}">{{ it.date|relday }}{% if it.time %}<br><span style="font-weight:500">{{ it.time }}</span>{% endif %}</div>
+                    <div class="flex-grow-1">
+                        <div style="font-weight:600;font-size:.9rem">{{ it.icon }} {{ it.title }}</div>
+                        <div class="text-muted" style="font-size:.78rem">{{ it.pet.name }}{% if it.sub %} · {{ it.sub }}{% endif %}</div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty"><div class="big">🗓️</div>{{ _('Nothing in the next 3 weeks.') }}</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card" style="background:var(--sun-soft);border-color:#f4dfa8">
+            <div class="card-body">
+                <div style="font-weight:800">🧳 {{ _('Going away?') }}</div>
+                <div style="font-size:.86rem;color:#713f12">{{ _('Each pet has a private sitter link: your sitter sees the routine, allergies and vet details and can tick tasks off — you\'ll see it here live.') }}</div>
+                {% if cards %}<a href="{{ url_for('care.hub', pet_id=cards[0].pet.id, tab='passport') }}" class="btn btn-sm btn-warning mt-2">{{ _('Get sitter link') }}</a>{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    const toggleUrl = "{{ url_for('care.toggle') }}";
+    let allDone = {{ finished }}, allTotal = {{ total }};
+
+    function setRing(ringEl, pct) {
+        const fg = ringEl.querySelector('.ring-fg');
+        const c = parseFloat(fg.dataset.c);
+        fg.style.strokeDashoffset = c * (1 - pct / 100);
+    }
+
+    function confetti(x, y) {
+        const bits = ['🎉', '✨', '🐾', '💛', '⭐', '🦴'];
+        for (let i = 0; i < 18; i++) {
+            const s = document.createElement('span');
+            s.className = 'confetti';
+            s.textContent = bits[i % bits.length];
+            s.style.left = x + 'px'; s.style.top = y + 'px';
+            s.style.setProperty('--dx', (Math.random() * 300 - 150) + 'px');
+            s.style.setProperty('--dy', (Math.random() * 220 + 60) + 'px');
+            s.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+            document.body.appendChild(s);
+            setTimeout(() => s.remove(), 1500);
+        }
+    }
+
+    function renderAlerts(box, alerts) {
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        box.closest('.petcard').querySelector('.js-alerts').innerHTML = alerts.map(a => `<div class="pet-alert ${esc(a.level)}"><span>${esc(a.icon)}</span><span><strong>${esc(a.title)}</strong><br>${esc(a.detail)}</span></div>`).join('');
+    }
+    document.querySelectorAll('.ci-clear').forEach(btn => btn.addEventListener('click', async () => {
+        const box = btn.closest('.ci');
+        const r = await fetch(box.dataset.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ clear: true }) });
+        if (r.ok) { box.querySelectorAll('.ci-b').forEach(x => x.classList.remove('on')); renderAlerts(box, (await r.json()).alerts); }
+    }));
+    document.querySelectorAll('.ci').forEach(box => {
+        box.querySelectorAll('.ci-b').forEach(b => b.addEventListener('click', async () => {
+            const f = b.dataset.f;
+            let v = b.dataset.v;
+            if (f === 'vomited') { b.classList.toggle('on'); v = b.classList.contains('on'); }
+            else { box.querySelectorAll(`.ci-b[data-f="${f}"]`).forEach(x => x.classList.toggle('on', x === b)); }
+            try {
+                const r = await fetch(box.dataset.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ [f]: v }) });
+                if (!r.ok) throw new Error();
+                const d = await r.json();
+                const s = box.querySelector('.ci-saved'); s.classList.add('show'); setTimeout(() => s.classList.remove('show'), 1400);
+                renderAlerts(box, d.alerts);
+            } catch (e) { alert({{ _('Could not save the check-in. Try again.')|tojson }}); }
+        }));
+    });
+
+    // Pick up ticks made by a sitter or another household member without reloading.
+    async function refreshState() {
+        if (document.hidden) return;
+        try {
+            const r = await fetch("{{ url_for('care.today_state') }}");
+            if (!r.ok) return;
+            const d = await r.json();
+            let done = 0;
+            document.querySelectorAll('.petcard').forEach(card => {
+                const st = d.pets[card.dataset.pet];
+                if (!st) return;
+                card.querySelectorAll('.task').forEach(b => {
+                    const on = st.done_keys.includes(b.dataset.key);
+                    b.classList.toggle('done', on);
+                    const by = st.by[b.dataset.key];
+                    b.querySelector('.by').textContent = on && by && by !== {{ current_user.username|tojson }} ? by : '';
+                });
+                card.querySelector('.js-bar').style.width = st.pct + '%';
+                card.querySelector('.js-pdone').textContent = st.done;
+                card.classList.toggle('complete', st.pct === 100);
+                done += st.done;
+            });
+            allDone = done;
+            const pct = allTotal ? Math.round(100 * allDone / allTotal) : 100;
+            document.getElementById('allDone').textContent = allDone;
+            document.getElementById('allPct').textContent = pct + '%';
+            setRing(document.querySelector('.js-all-ring'), pct);
+        } catch (e) {}
+    }
+    setInterval(refreshState, 30000);
+    document.addEventListener('visibilitychange', refreshState);
+
+    document.querySelectorAll('.petcard').forEach(card => {
+        card.querySelectorAll('.task').forEach(btn => {
+            btn.addEventListener('click', async (ev) => {
+                const wasDone = btn.classList.contains('done');
+                btn.classList.toggle('done', !wasDone);       // optimistic
+                if (!wasDone) { btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
+                try {
+                    const r = await fetch(toggleUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ pet_id: card.dataset.pet, key: btn.dataset.key, done: !wasDone }) });
+                    if (!r.ok) throw new Error();
+                    const d = await r.json();
+                    btn.classList.toggle('done', d.done);
+                    btn.querySelector('.by').textContent = '';
+                    card.querySelector('.js-bar').style.width = d.pet_pct + '%';
+                    card.querySelector('.js-pdone').textContent = d.pet_done;
+                    const wasComplete = card.classList.contains('complete');
+                    card.classList.toggle('complete', d.pet_pct === 100);
+                    if (d.pet_pct === 100 && !wasComplete) confetti(ev.clientX, ev.clientY);
+                    allDone += d.done ? 1 : -1;
+                    const pct = allTotal ? Math.round(100 * allDone / allTotal) : 100;
+                    document.getElementById('allDone').textContent = allDone;
+                    document.getElementById('allPct').textContent = pct + '%';
+                    const sd = document.getElementById('sumDone'); if (sd) sd.textContent = allDone;
+                    setRing(document.querySelector('.js-all-ring'), pct);
+                    document.getElementById('streakN').textContent = d.streak;
+                    document.getElementById('flame').classList.toggle('cold', d.streak === 0);
+                } catch (e) {
+                    btn.classList.toggle('done', wasDone);     // roll back
+                    alert({{ _('Could not save — check your connection and try again.')|tojson }});
+                }
+            });
+        });
+    });
+})();
+</script>
+{% endblock %}

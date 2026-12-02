@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Create Reminder for {{ pet.name }} · PawPal{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <h2 class="mb-4">➕ Create Reminder for 🐾 {{ pet.name }}</h2>
+
+            <form method="POST">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="mb-3">Reminder Details</h5>
+                        
+                        <div class="mb-3">
+                            <label for="reminder_type" class="form-label">Reminder Type *</label>
+                            <select class="form-select" id="reminder_type" name="reminder_type" required>
+                                <option value="">Select Type</option>
+                                {% for type in reminder_types %}
+                                <option value="{{ type }}">{{ type.capitalize() }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Reminder Title *</label>
+                            <input type="text" class="form-control" id="title" name="title" required placeholder="e.g., Give medication">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" name="description" rows="3" placeholder="Additional details about this reminder..."></textarea>
+                        </div>
+
+                        <h5 class="mb-3 mt-4">Reminder Time</h5>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="reminder_date" class="form-label">Date *</label>
+                                    <input type="date" class="form-control" id="reminder_date" name="reminder_date" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="reminder_time" class="form-label">Time (Optional)</label>
+                                    <input type="time" class="form-control" id="reminder_time" name="reminder_time">
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="mb-3 mt-4">Priority & Notes</h5>
+
+                        <div class="mb-3">
+                            <label for="priority" class="form-label">Priority</label>
+                            <select class="form-select" id="priority" name="priority">
+                                {% for p in priorities %}
+                                <option value="{{ p }}" {% if p == 'normal' %}selected{% endif %}>{{ p.capitalize() }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">Additional Notes</label>
+                            <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Any special notes..."></textarea>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <p><strong>💡 Tip:</strong> Set reminders for important pet care tasks like medications, appointments, and feeding schedules.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <button type="submit" class="btn btn-primary">🔔 Create Reminder</button>
+                        <a href="{{ url_for('reminder.notifications') }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set today as default date
+    document.getElementById('reminder_date').valueAsDate = new Date();
+</script>
+{% endblock %}

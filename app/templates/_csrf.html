@@ -1,0 +1,28 @@
+{# CSRF protection for every form and same-origin fetch on the page (Flask-WTF checks it server-side). #}
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<script>
+(function () {
+    const token = document.querySelector('meta[name="csrf-token"]').content;
+    const origFetch = window.fetch.bind(window);
+    window.fetch = function (input, init) {
+        init = init || {};
+        const method = (init.method || (input && input.method) || 'GET').toUpperCase();
+        const url = typeof input === 'string' ? input : (input && input.url) || '';
+        const sameOrigin = !/^[a-z]+:\/\//i.test(url) || url.startsWith(location.origin);
+        if (sameOrigin && !['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+            const h = new Headers(init.headers || {});
+            h.set('X-CSRFToken', token);
+            init.headers = h;
+        }
+        return origFetch(input, init);
+    };
+    document.addEventListener('submit', e => {
+        const f = e.target;
+        if ((f.getAttribute('method') || '').toLowerCase() === 'post' && !f.querySelector('input[name="csrf_token"]')) {
+            const i = document.createElement('input');
+            i.type = 'hidden'; i.name = 'csrf_token'; i.value = token;
+            f.appendChild(i);
+        }
+    }, true);
+})();
+</script>

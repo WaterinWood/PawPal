@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Achievements') }} · PawPal{% endblock %}
+{% block extra_css %}
+<style>
+    .bd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .bd { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; position: relative; overflow: hidden; }
+    .bd .ic { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; font-size: 1.9rem; background: var(--sun-soft); margin-bottom: 10px; }
+    .bd.locked .ic { background: var(--soft); filter: grayscale(1); opacity: .5; }
+    .bd .nm { font-family: 'Nunito'; font-weight: 900; font-size: 1.1rem; }
+    .bd .ds { font-size: .85rem; color: var(--muted); }
+    .bd .pr { height: 6px; border-radius: 6px; background: var(--soft); margin-top: 12px; overflow: hidden; }
+    .bd .pr span { display: block; height: 100%; background: var(--sun); }
+    .bd.earned { border-color: #f4dfa8; background: linear-gradient(160deg, #fffdf7, #fdf3dc); }
+    .bd.earned::after { content: {{ ('✓ ' ~ _('Earned'))|tojson }}; position: absolute; top: 14px; right: 14px; font-size: .72rem; font-weight: 800; color: #854d0e; background: #fff; border-radius: 999px; padding: 3px 9px; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+    <div>
+        <div class="eyebrow">{{ _('Your progress') }}</div>
+        <h1 class="mb-0">{{ _('🏅 Achievements') }}</h1>
+        <div class="text-muted">{{ _('%(n)s of %(total)s earned · current streak %(days)s days', n=earned, total=badges|length, days=streak) }}</div>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('care.today') }}">{{ _('Go to Today') }}</a>
+</div>
+<div class="bd-grid">
+    {% for b in badges|sort(attribute='earned', reverse=true) %}
+    <div class="bd {{ 'earned' if b.earned else 'locked' }}">
+        <div class="ic">{{ b.icon }}</div>
+        <div class="nm">{{ _(b.name) }}</div>
+        <div class="ds">{{ _(b.desc) }}</div>
+        {% if not b.earned %}<div class="pr"><span style="width:{{ b.progress }}%"></span></div><div class="text-muted mt-1" style="font-size:.76rem">{{ b.value }} / {{ b.goal }}</div>{% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

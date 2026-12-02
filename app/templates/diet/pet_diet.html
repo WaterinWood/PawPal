@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pet.name }}'s Diet · PawPal{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="mb-4">
+                <a href="{{ url_for('pets.view_pet', pet_id=pet.id) }}" class="text-decoration-none">🐾 {{ pet.name }}</a> - Diet Tracking
+            </h1>
+
+            {% if suggestions %}
+            <div class="card card-info mb-4" style="border-left: 4px solid #3498db; background-color: #ecf0f1;">
+                <div class="card-header" style="background-color: #3498db; color: white;">
+                    <h5 class="mb-0">💡 Personalized Diet Recommendations</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Pet Profile:</strong></p>
+                            <ul class="list-unstyled">
+                                <li>🐾 <strong>Species:</strong> {{ suggestions.species }}</li>
+                                <li>📅 <strong>Age Group:</strong> {{ suggestions.age_range }}</li>
+                                <li>🏥 <strong>Health Condition:</strong> {{ suggestions.health_condition }}</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Nutritional Guidelines:</strong></p>
+                            <ul class="list-unstyled">
+                                <li>💪 <strong>Protein:</strong> {{ suggestions.recommended_protein }}</li>
+                                <li>🧈 <strong>Fat:</strong> {{ suggestions.recommended_fat }}</li>
+                                <li>🔥 <strong>Calories:</strong> {{ suggestions.recommended_calories }}</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>✅ Recommended Foods:</strong></p>
+                            <p class="text-success">{{ suggestions.suggested_foods }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>❌ Foods to Avoid:</strong></p>
+                            <p class="text-danger">{{ suggestions.foods_to_avoid }}</p>
+                        </div>
+                    </div>
+
+                    {% if suggestions.notes %}
+                    <hr>
+                    <p><strong>📝 Additional Notes:</strong></p>
+                    <p>{{ suggestions.notes }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <a href="{{ url_for('diet.add_diet', pet_id=pet.id) }}" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Diet Record
+                    </a>
+                    <a href="{{ url_for('pets.view_pet', pet_id=pet.id) }}" class="btn btn-secondary">
+                        Back to Pet Profile
+                    </a>
+                </div>
+            </div>
+
+            {% if diet_records %}
+            <div class="row">
+                <div class="col-md-12">
+                    <h3 class="mb-3">📋 Current Diet Records</h3>
+                    
+                    {% for diet in diet_records %}
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h5 class="mb-0">
+                                        {% if diet.is_main_food %}<span class="badge bg-success">Main Food</span>{% endif %}
+                                        {% if diet.is_supplement %}<span class="badge bg-info">Supplement</span>{% endif %}
+                                        {{ diet.food_name }}
+                                    </h5>
+                                    <small class="text-muted">{{ diet.brand if diet.brand else 'Unknown brand' }} • {{ diet.food_type }}</small>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <a href="{{ url_for('diet.edit_diet', diet_id=diet.id) }}" class="btn btn-sm btn-warning">Edit</a>
+                                    <form method="POST" action="{{ url_for('diet.delete_diet', diet_id=diet.id) }}" style="display:inline;" onsubmit="return confirm('Are you sure?');">
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Quantity & Frequency:</strong></p>
+                                    <ul class="list-unstyled">
+                                        <li>📊 <strong>Quantity per serving:</strong> {{ "%.0f"|format(diet.quantity_grams) }} grams</li>
+                                        <li>⏰ <strong>Meals per day:</strong> {{ diet.meals_per_day }}</li>
+                                        <li>📅 <strong>Frequency:</strong> {{ diet.frequency }}</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Nutritional Info:</strong></p>
+                                    <ul class="list-unstyled">
+                                        {% if diet.calories_per_serving %}<li>🔥 <strong>Calories:</strong> {{ "%.0f"|format(diet.calories_per_serving) }} kcal/serving</li>{% endif %}
+                                        {% if diet.protein_percent %}<li>💪 <strong>Protein:</strong> {{ "%.1f"|format(diet.protein_percent) }}%</li>{% endif %}
+                                        {% if diet.fat_percent %}<li>🧈 <strong>Fat:</strong> {{ "%.1f"|format(diet.fat_percent) }}%</li>{% endif %}
+                                        {% if diet.fiber_percent %}<li>🌾 <strong>Fiber:</strong> {{ "%.1f"|format(diet.fiber_percent) }}%</li>{% endif %}
+                                    </ul>
+                                </div>
+                            </div>
+
+                            {% if diet.notes %}
+                            <hr>
+                            <p><strong>Notes:</strong> {{ diet.notes }}</p>
+                            {% endif %}
+
+                            <small class="text-muted">Added: {{ diet.created_at.strftime('%B %d, %Y') }}</small>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                <p><strong>No diet records yet.</strong> Click "Add Diet Record" to start tracking your pet's diet.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Add Health Record for {{ pet.name }} · PawPal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h1 class="mb-4">Add Health Record for {{ pet.name }}</h1>
+        <div class="card">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="record_type" class="form-label">Record Type *</label>
+                        <select class="form-control" id="record_type" name="record_type" required>
+                            <option value="">Select type</option>
+                            <option value="Vaccination">Vaccination</option>
+                            <option value="Checkup">Checkup</option>
+                            <option value="Surgery">Surgery</option>
+                            <option value="Dental">Dental</option>
+                            <option value="Test">Test</option>
+                            <option value="Illness">Illness</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="date" class="form-label">Date *</label>
+                        <input type="date" class="form-control" id="date" name="date" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="veterinarian" class="form-label">Veterinarian Name</label>
+                            <input type="text" class="form-control" id="veterinarian" name="veterinarian">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="clinic_name" class="form-label">Clinic Name</label>
+                            <input type="text" class="form-control" id="clinic_name" name="clinic_name">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="2"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="notes" class="form-label">Additional Notes</label>
+                        <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Add Record</button>
+                        <a href="{{ url_for('health.pet_health', pet_id=pet.id) }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

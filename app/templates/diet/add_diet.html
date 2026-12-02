@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Add Diet Record for {{ pet.name }} · PawPal{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2 class="mb-4">➕ Add Diet Record for 🐾 {{ pet.name }}</h2>
+
+            <form method="POST">
+                <div class="card">
+                    <div class="card-body">
+                        <!-- Food Information -->
+                        <h5 class="mb-3">Food Information</h5>
+                        
+                        <div class="mb-3">
+                            <label for="food_name" class="form-label">Food Name *</label>
+                            <input type="text" class="form-control" id="food_name" name="food_name" required placeholder="e.g., Royal Canin Dog Food">
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="food_type" class="form-label">Food Type *</label>
+                                    <select class="form-select" id="food_type" name="food_type" required>
+                                        <option value="">Select Type</option>
+                                        <option value="Dry">Dry Kibble</option>
+                                        <option value="Wet">Wet/Canned</option>
+                                        <option value="Raw">Raw</option>
+                                        <option value="Homemade">Homemade</option>
+                                        <option value="Semi-moist">Semi-moist</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="brand" class="form-label">Brand</label>
+                                    <input type="text" class="form-control" id="brand" name="brand" placeholder="e.g., Royal Canin, Purina">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quantity & Frequency -->
+                        <h5 class="mb-3 mt-4">Quantity & Frequency</h5>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="quantity_grams" class="form-label">Quantity per Serving (grams) *</label>
+                                    <input type="number" class="form-control" id="quantity_grams" name="quantity_grams" step="0.1" required placeholder="e.g., 250">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="meals_per_day" class="form-label">Meals per Day *</label>
+                                    <input type="number" class="form-control" id="meals_per_day" name="meals_per_day" min="1" max="10" value="2" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="frequency" class="form-label">Feeding Frequency *</label>
+                            <select class="form-select" id="frequency" name="frequency" required>
+                                <option value="">Select Frequency</option>
+                                <option value="Daily">Daily</option>
+                                <option value="Weekly">Weekly</option>
+                                <option value="Monthly">Monthly</option>
+                                <option value="Occasionally">Occasionally</option>
+                            </select>
+                        </div>
+
+                        <!-- Nutritional Information -->
+                        <h5 class="mb-3 mt-4">Nutritional Information (Optional)</h5>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="calories_per_serving" class="form-label">Calories per Serving (kcal)</label>
+                                    <input type="number" class="form-control" id="calories_per_serving" name="calories_per_serving" step="0.1" placeholder="e.g., 300">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="protein_percent" class="form-label">Protein (%)</label>
+                                    <input type="number" class="form-control" id="protein_percent" name="protein_percent" step="0.1" min="0" max="100" placeholder="e.g., 25">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="fat_percent" class="form-label">Fat (%)</label>
+                                    <input type="number" class="form-control" id="fat_percent" name="fat_percent" step="0.1" min="0" max="100" placeholder="e.g., 12">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="fiber_percent" class="form-label">Fiber (%)</label>
+                                    <input type="number" class="form-control" id="fiber_percent" name="fiber_percent" step="0.1" min="0" max="100" placeholder="e.g., 4">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Food Classification -->
+                        <h5 class="mb-3 mt-4">Food Classification</h5>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="is_main_food" name="is_main_food">
+                            <label class="form-check-label" for="is_main_food">
+                                This is the main/primary diet
+                            </label>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="is_supplement" name="is_supplement">
+                            <label class="form-check-label" for="is_supplement">
+                                This is a supplement/treat
+                            </label>
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">Notes</label>
+                            <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Any additional notes about this food..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <button type="submit" class="btn btn-primary">💾 Add Diet Record</button>
+                        <a href="{{ url_for('diet.pet_diet', pet_id=pet.id) }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

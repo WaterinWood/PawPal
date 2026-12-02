@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}Advanced Features{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h1 class="mb-4">⭐ Advanced Pet Care Features</h1>
+    
+    <div class="row">
+        <!-- Health & Medical -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">💉 Health & Medical</h5>
+                </div>
+                <div class="card-body">
+                    <div class="feature-item mb-3">
+                        <h6>🔄 Vaccination Tracker</h6>
+                        <p>Schedule and track vaccinations with automatic booster reminders</p>
+                        {% if pets %}
+                        <a href="{{ url_for('advanced.vaccinations', pet_id=pets[0].id) }}" class="btn btn-sm btn-primary">Manage</a>
+                        {% endif %}
+                    </div>
+                    <div class="feature-item mb-3">
+                        <h6>📄 Medical Documents</h6>
+                        <p>Store and organize prescriptions, lab results, X-rays</p>
+                        {% if pets %}
+                        <a href="{{ url_for('advanced.documents', pet_id=pets[0].id) }}" class="btn btn-sm btn-primary">View</a>
+                        {% endif %}
+                    </div>
+                    <div class="feature-item mb-3">
+                        <h6>⚠️ Allergy Management</h6>
+                        <p>Track allergies and food/medication sensitivities</p>
+                        {% if pets %}
+                        <a href="{{ url_for('advanced.allergies', pet_id=pets[0].id) }}" class="btn btn-sm btn-primary">Add</a>
+                        {% endif %}
+                    </div>
+                    <div class="feature-item">
+                        <h6>🎥 Telemedicine</h6>
+                        <p>Schedule video consultations with veterinarians</p>
+                        {% if pets %}
+                        <a href="{{ url_for('advanced.telemedicine_consultations', pet_id=pets[0].id) }}" class="btn btn-sm btn-primary">Book</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Financial -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">💰 Financial Management</h5>
+                </div>
+                <div class="card-body">
+                    <div class="feature-item mb-3">
+                        <h6>💸 Expense Tracker</h6>
+                        <p>Log and categorize vet bills, grooming, food costs</p>
+                        <a href="{{ url_for('advanced.expenses') }}" class="btn btn-sm btn-success">Track Expenses</a>
+                    </div>
+                    <div class="feature-item mb-3">
+                        <h6>🛡️ Insurance Management</h6>
+                        <p>Manage pet insurance policies and claims</p>
+                        <a href="{{ url_for('advanced.insurance_policies') }}" class="btn btn-sm btn-success">View Policies</a>
+                    </div>
+                    <div class="feature-item">
+                        <h6>📊 Cost Analytics</h6>
+                        <p>View spending reports and monthly trends</p>
+                        <a href="{{ url_for('advanced.expenses') }}" class="btn btn-sm btn-success">View Analytics</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Activity & Fitness -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">🏃 Activity & Fitness</h5>
+                </div>
+                <div class="card-body">
+                    <div class="feature-item mb-3">
+                        <h6>🎯 Exercise Goals</h6>
+                        <p>Set and track daily activity targets</p>
+                        {% if pets %}
+                        <a href="{{ url_for('advanced.exercise_goals', pet_id=pets[0].id) }}" class="btn btn-sm btn-info">Set Goals</a>
+                        {% endif %}
+                    </div>
+                    <div class="feature-item">
+                        <h6>📈 Activity Analytics</h6>
+                        <p>View activity trends and fitness insights</p>
+                        {% if pets %}
+                        <a href="{{ url_for('advanced.exercise_goals', pet_id=pets[0].id) }}" class="btn btn-sm btn-info">View Stats</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Documents & Records -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-warning text-white">
+                    <h5 class="mb-0">📚 Documents & Records</h5>
+                </div>
+                <div class="card-body">
+                    <div class="feature-item mb-3">
+                        <h6>📸 Photo Timeline</h6>
+                        <p>Create pet memory gallery with milestones</p>
+                        {% if pets %}
+                        <a href="{{ url_for('advanced.photo_timeline', pet_id=pets[0].id) }}" class="btn btn-sm btn-warning">View Photos</a>
+                        {% endif %}
+                    </div>
+                    <div class="feature-item mb-3">
+                        <h6>💇 Grooming Schedule</h6>
+                        <p>Book and track grooming appointments</p>
+                        {% if pets %}
+                        <a href="{{ url_for('advanced.grooming_schedule', pet_id=pets[0].id) }}" class="btn btn-sm btn-warning">Schedule</a>
+                        {% endif %}
+                    </div>
+                    <div class="feature-item">
+                        <h6>🎓 Breeding Records</h6>
+                        <p>Track offspring and family tree (for breeders)</p>
+                        <a href="{{ url_for('advanced.breeding_records') }}" class="btn btn-sm btn-warning">View Records</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Advanced Features -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">🔬 Advanced Features</h5>
+                </div>
+                <div class="card-body">
+                    <div class="feature-item mb-3">
+                        <h6>🐾 Behavioral Tracking</h6>
+                        <p>Monitor and detect behavior changes over time</p>
+                        {% if pets %}
+                        <a href="{{ url_for('advanced.behavior_tracking', pet_id=pets[0].id) }}" class="btn btn-sm btn-secondary">Track Behavior</a>
+                        {% endif %}
+                    </div>
+                    <div class="feature-item">
+                        <h6>⭐ Multi-Pet Analytics</h6>
+                        <p>Compare health metrics across all pets</p>
+                        <a href="{{ url_for('advanced.expenses') }}" class="btn btn-sm btn-secondary">Compare Pets</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Social & Community -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">🤝 Community</h5>
+                </div>
+                <div class="card-body">
+                    <div class="feature-item mb-3">
+                        <h6>⭐ Vet Reviews</h6>
+                        <p>Rate and review veterinary services</p>
+                        <a href="{{ url_for('advanced.vet_reviews') }}" class="btn btn-sm btn-primary">View Reviews</a>
+                    </div>
+                    <div class="feature-item">
+                        <h6>🎉 Pet Events</h6>
+                        <p>Find pet shows, festivals, training classes</p>
+                        <a href="{{ url_for('advanced.pet_events') }}" class="btn btn-sm btn-primary">Explore Events</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Stats -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">📊 Your Pet Care Summary</h5>
+                </div>
+                <div class="card-body">
+                    {% if pets %}
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <h4 style="color: #FF6B9D;">{{ pets|length }}</h4>
+                            <p>Pets Registered</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 style="color: #6BCB77;">✓</h4>
+                            <p>Features Available</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 style="color: #4D96FF;">20+</h4>
+                            <p>Advanced Tools</p>
+                        </div>
+                        <div class="col-md-3">
+                            <h4 style="color: #FFD93D;">🏆</h4>
+                            <p>Complete Pet Care</p>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p class="text-center text-muted">Add a pet to get started with advanced features!</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .feature-item {
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .feature-item:last-child {
+        border-bottom: none;
+    }
+    
+    .feature-item h6 {
+        margin-bottom: 5px;
+        font-weight: 600;
+    }
+    
+    .feature-item p {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 8px;
+    }
+</style>
+{% endblock %}

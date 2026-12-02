@@ -1,0 +1,184 @@
+{% from "care/_ui.html" import avatar %}
+<!DOCTYPE html>
+<html lang="{{ 'zh-CN' if CURRENT_LANG == 'zh' else 'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>{% if pet.lost_mode %}{{ _('LOST: %(name)s', name=pet.name) }}{% else %}{{ _("%(name)s's Pet Passport", name=pet.name) }}{% endif %} · PawPal</title>
+    <meta property="og:title" content="{% if pet.lost_mode %}LOST {{ pet.species|upper }}: {{ pet.name }} — please help{% else %}{{ pet.name }}'s Pet Passport{% endif %}">
+    <meta property="og:description" content="{% if pet.lost_mode %}Last seen near {{ pet.lost_area or 'unknown' }}. Tap to call the owner.{% else %}{{ pet.breed or pet.species }} · care info, allergies & contacts{% endif %}">
+    <meta property="og:image" content="{{ card_url }}">
+    <meta property="og:url" content="{{ passport_url }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Inter, -apple-system, sans-serif; background: #f7f4ee; color: #1c2530; -webkit-font-smoothing: antialiased; }
+        .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+        .sheet { background: #fff; border-radius: 26px; border: 1px solid #ebe5da; box-shadow: 0 10px 40px rgba(28,37,48,.08); overflow: hidden; }
+        .band { background: {{ pet.accent }}; color: #fff; padding: 22px 24px 70px; position: relative; }
+        .band .kicker { font-size: .74rem; letter-spacing: .14em; font-weight: 700; text-transform: uppercase; opacity: .85; }
+        .band .paws { position: absolute; right: 20px; top: 16px; font-size: 2rem; opacity: .25; }
+        .id { display: flex; gap: 18px; align-items: flex-end; margin: -58px 24px 0; position: relative; }
+        .id .pet-av { width: 116px; height: 116px; border-radius: 30%; display: grid; place-items: center; font-size: 60px; overflow: hidden; border: 5px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,.12); flex: none; }
+        .id .pet-av img { width: 100%; height: 100%; object-fit: cover; }
+        h1 { font-family: Nunito, sans-serif; font-weight: 900; font-size: 2.3rem; margin: 0 0 4px; line-height: 1; }
+        .sub { color: #6b7280; font-size: .95rem; padding-bottom: 6px; }
+        .body { padding: 20px 24px 26px; }
+        .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 6px 0 18px; }
+        .fact { background: #f7f4ee; border-radius: 14px; padding: 10px 12px; }
+        .fact .k { font-size: .7rem; font-weight: 700; color: #9aa1ab; text-transform: uppercase; letter-spacing: .08em; }
+        .fact .v { font-weight: 600; font-size: .95rem; margin-top: 2px; word-break: break-word; }
+        .alert { background: #fee2e2; color: #7f1d1d; border-radius: 16px; padding: 14px 16px; margin-bottom: 16px; border: 1px solid #fecaca; }
+        .alert strong { color: #b91c1c; }
+        h2 { font-family: Nunito, sans-serif; font-weight: 900; font-size: 1.1rem; margin: 22px 0 8px; }
+        .list { border: 1px solid #ebe5da; border-radius: 14px; overflow: hidden; }
+        .list .li { padding: 10px 14px; border-bottom: 1px solid #ebe5da; display: flex; gap: 10px; font-size: .92rem; }
+        .list .li:last-child { border-bottom: 0; }
+        .list .li .m { color: #6b7280; font-size: .82rem; }
+        .quote { background: #fdf3dc; border-radius: 14px; padding: 12px 14px; font-size: .92rem; color: #5b3d0a; }
+        .contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 540px) { .contacts { grid-template-columns: 1fr; } }
+        .call { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; text-decoration: none; color: #1c2530; border: 1px solid #ebe5da; background: #fff; }
+        .call .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 1.3rem; background: #e1f2ef; flex: none; }
+        .call .who { font-size: .76rem; color: #6b7280; font-weight: 600; }
+        .call .num { font-weight: 700; }
+        .foot { text-align: center; color: #9aa1ab; font-size: .8rem; margin-top: 18px; }
+        .foot a { color: #0f766e; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border-radius: 14px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 1rem; font-family: inherit; }
+        .toolbar { display: flex; gap: 8px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+        .btn-ghost { background: #fff; color: #1c2530; border: 1px solid #ebe5da; }
+
+        /* --------- LOST mode --------- */
+        .lost .band { background: #b91c1c; padding-bottom: 80px; }
+        .lost-title { font-family: Nunito, sans-serif; font-weight: 900; font-size: clamp(2.6rem, 10vw, 4.4rem); line-height: .95; letter-spacing: -.02em; }
+        .bigcall { display: flex; align-items: center; justify-content: center; gap: 10px; background: #b91c1c; color: #fff; text-decoration: none; padding: 18px; border-radius: 18px; font-size: 1.3rem; font-weight: 800; margin: 4px 0 14px; box-shadow: 0 10px 24px rgba(185,28,28,.3); }
+        .poster-qr { display: flex; gap: 16px; align-items: center; background: #f7f4ee; border-radius: 16px; padding: 14px; }
+        .poster-qr img { width: 120px; height: 120px; background: #fff; border-radius: 10px; padding: 4px; }
+        @media print {
+            body { background: #fff; }
+            .wrap { padding: 0; max-width: none; }
+            .sheet { box-shadow: none; border: 0; border-radius: 0; }
+            .toolbar, .foot .noprint { display: none; }
+            .band, .lost .band, .bigcall { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body class="{{ 'lost' if pet.lost_mode }}">
+<div class="wrap">
+    <div class="sheet">
+        <div class="band">
+            <div class="paws">🐾🐾</div>
+            {% if pet.lost_mode %}
+            <div class="kicker">{{ _('Please help') }} · {{ _(pet.species) }}</div>
+            <div class="lost-title">LOST {{ pet.species|upper }}</div>
+            <div style="opacity:.95;margin-top:6px;font-weight:600">{{ _('Missing since %(date)s', date=pet.lost_since.strftime('%d %b, %H:%M')) if pet.lost_since }}{% if pet.lost_area %}<br>{{ _('Last seen near %(place)s', place=pet.lost_area) }}{% endif %}</div>
+            {% else %}
+            <div class="kicker">{{ _('PawPal · Pet Passport') }}</div>
+            {% endif %}
+        </div>
+        <div class="id">
+            <div class="pet-av" style="background:{{ pet.accent }}">{% if pet.photo_filename %}<img src="{{ url_for('static', filename='uploads/pets/' + pet.photo_filename) }}" alt="{{ pet.name }}">{% else %}{{ pet.emoji }}{% endif %}</div>
+            <div>
+                <h1>{{ pet.name }}</h1>
+                <div class="sub">{{ pet.breed or '' }} {{ _(pet.species) }}{% if pet.sex %} · {{ _(pet.sex) }}{% endif %}{% if pet.age_label %} · {{ pet.age_label }}{% endif %}</div>
+            </div>
+        </div>
+
+        <div class="body">
+            {% if pet.lost_mode %}
+                {% if pet.emergency_phone %}
+                <a class="bigcall" href="tel:{{ pet.emergency_phone|replace(' ', '') }}">📞 {{ _('Call %(who)s', who=pet.emergency_name or _('the owner')) }} · {{ pet.emergency_phone }}</a>
+                {% endif %}
+                {% if pet.lost_note %}<div class="quote" style="background:#fee2e2;color:#7f1d1d;margin-bottom:14px">💬 {{ pet.lost_note }}</div>{% endif %}
+                <div class="facts">
+                    {% if pet.color_markings %}<div class="fact" style="grid-column:1/-1"><div class="k">{{ _('Looks like') }}</div><div class="v">{{ pet.color_markings }}</div></div>{% endif %}
+                    {% if pet.temperament %}<div class="fact" style="grid-column:1/-1"><div class="k">{{ _('Temperament') }}</div><div class="v">{{ pet.temperament }}</div></div>{% endif %}
+                    {% if pet.microchip_id %}<div class="fact"><div class="k">{{ _('Microchipped') }}</div><div class="v">{{ pet.microchip_id if pet.public_microchip else _('Yes — any vet can scan it') }}</div></div>{% endif %}
+                    {% if pet.weight %}<div class="fact"><div class="k">{{ _('Weight') }}</div><div class="v">{{ pet.weight|round(1) }} kg</div></div>{% endif %}
+                </div>
+                {% for a in allergies if (a.severity or '')|lower == 'severe' %}
+                {% if loop.first %}<div class="alert"><strong>{{ _('Medical:') }}</strong> {% endif %}{{ _('%(allergen)s allergy', allergen=a.allergen_name) }}{{ ', ' if not loop.last }}{% if loop.last %}. {{ _("Please don't feed unknown treats.") }}</div>{% endif %}
+                {% endfor %}
+                {% if meds %}<div class="alert" style="background:#fdf3dc;border-color:#f4dfa8;color:#5b3d0a"><strong style="color:#92400e">{{ _('Needs regular medication') }}</strong> ({{ meds|map(attribute='name')|join(', ') }}). Please call as soon as possible.</div>{% endif %}
+                <div class="poster-qr">
+                    <img src="{{ url_for('care.passport_qr', token=pet.share_token) }}" alt="{{ _('QR code') }}">
+                    <div style="font-size:.9rem"><strong>{{ _('Found %(name)s?', name=pet.name) }}</strong><br>{{ _('Scan to see this page with the latest info and a one-tap call button. Check for a microchip at any vet — it\'s free.') }}</div>
+                </div>
+            {% else %}
+                {% if allergies %}
+                <div class="alert">⚠️ <strong>{{ _('Allergies:') }}</strong>
+                    {% for a in allergies %}{{ a.allergen_name }} <span style="opacity:.8">({{ _(a.severity) }}{% if a.allergen_type %}, {{ _(a.allergen_type) }}{% endif %})</span>{{ ', ' if not loop.last }}{% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="facts">
+                    {% if pet.birthdate %}<div class="fact"><div class="k">{{ _('Born') }}</div><div class="v">{{ pet.birthdate.strftime('%d %b %Y') }}</div></div>{% endif %}
+                    {% if human_age %}<div class="fact"><div class="k">{{ _('Human years') }}</div><div class="v">≈ {{ human_age }}</div></div>{% endif %}
+                    {% if pet.weight %}<div class="fact"><div class="k">{{ _('Weight') }}</div><div class="v">{{ pet.weight|round(1) }} kg</div></div>{% endif %}
+                    {% if pet.neutered is not none %}<div class="fact"><div class="k">{{ _('Desexed') }}</div><div class="v">{{ _('Yes') if pet.neutered else _('No') }}</div></div>{% endif %}
+                    {% if pet.microchip_id %}<div class="fact"><div class="k">{{ _('Microchip') }}</div><div class="v">{{ pet.microchip_id if pet.public_microchip else _('Yes') }}</div></div>{% endif %}
+                    {% if pet.color_markings %}<div class="fact" style="grid-column:1/-1"><div class="k">{{ _('Markings') }}</div><div class="v">{{ pet.color_markings }}</div></div>{% endif %}
+                </div>
+
+                {% if pet.temperament or (pet.quirks and pet.public_quirks) %}
+                <h2>👋 {{ _('Getting to know %(name)s', name=pet.name) }}</h2>
+                {% if pet.temperament %}<div class="quote mb-2" style="margin-bottom:8px"><strong>{{ _('Temperament:') }}</strong> {{ pet.temperament }}</div>{% endif %}
+                {% if pet.quirks and pet.public_quirks %}<div class="quote" style="background:#f7f4ee;color:#3b4654">{{ pet.quirks }}</div>{% endif %}
+                {% endif %}
+
+                {% if feedings %}
+                <h2>{{ _('🍽️ Feeding') }}</h2>
+                <div class="list">
+                    {% for f in feedings %}<div class="li"><span>🍽️</span><div><div><strong>{{ f.amount }}</strong> {{ f.food_name }}</div><div class="m">{{ [f.time_1, f.time_2, f.time_3]|select|join(' · ') or 'Any time' }}{% if f.dietary_restrictions %} · {{ f.dietary_restrictions }}{% endif %}</div></div></div>{% endfor %}
+                </div>
+                {% endif %}
+
+                {% if meds %}
+                <h2>{{ _('💊 Current medication') }}</h2>
+                <div class="list">
+                    {% for m in meds %}<div class="li"><span>💊</span><div><div><strong>{{ m.name }}</strong> {{ m.dosage }}</div><div class="m">{{ m.frequency }}{% if m.reason and pet.public_med_reasons %} · {{ m.reason }}{% endif %}</div></div></div>{% endfor %}
+                </div>
+                {% endif %}
+
+                {% if vaccs %}
+                <h2>{{ _('💉 Vaccinations') }}</h2>
+                <div class="list">
+                    {% set seen = [] %}
+                    {% for v in vaccs if v.vaccine_name|lower not in seen %}{% set _ignored = seen.append(v.vaccine_name|lower) %}
+                    <div class="li"><span>💉</span><div style="flex:1"><strong>{{ v.vaccine_name }}</strong> <span class="m">{{ _('given %(date)s', date=v.administered_date.strftime('%d %b %Y')) }}</span></div>
+                        {% if v.next_booster_date %}<span class="m" style="{{ 'color:#b91c1c;font-weight:700' if v.next_booster_date < today }}">{{ _('overdue') if v.next_booster_date < today else _('valid to') }} {{ v.next_booster_date.strftime('%b %Y') }}</span>{% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            {% endif %}
+
+            <h2>{{ _('📞 Contacts') }}</h2>
+            <div class="contacts">
+                {% if pet.emergency_phone %}
+                <a class="call" href="tel:{{ pet.emergency_phone|replace(' ', '') }}"><span class="ic" style="background:#fde8e2">🆘</span><span><div class="who">{{ pet.emergency_name or 'Emergency contact' }}</div><div class="num">{{ pet.emergency_phone }}</div></span></a>
+                {% endif %}
+                {% if pet.vet_phone %}
+                <a class="call" href="tel:{{ pet.vet_phone|replace(' ', '') }}"><span class="ic">🩺</span><span><div class="who">{{ pet.vet_name or 'Vet' }}{% if pet.vet_clinic %} · {{ pet.vet_clinic }}{% endif %}</div><div class="num">{{ pet.vet_phone }}</div></span></a>
+                {% endif %}
+                {% if not pet.emergency_phone and not pet.vet_phone %}<div class="m" style="color:#6b7280">{{ _('No contacts added yet.') }}</div>{% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="toolbar">
+        <button class="btn btn-ghost" style="background:#0f766e;color:#fff;border-color:#0f766e" data-share-url="{{ passport_url }}" data-share-heading="{{ 'Spread the word' if pet.lost_mode else 'Share' }}" data-share-title="{{ ('LOST ' ~ pet.species|upper ~ ': ' ~ pet.name) if pet.lost_mode else pet.name ~ '\'s Pet Passport' }}" data-share-text="{{ ('LOST ' ~ pet.species|upper ~ ': ' ~ pet.name ~ (' near ' ~ pet.lost_area if pet.lost_area else '') ~ '. Please share and call if seen:') if pet.lost_mode else 'Meet ' ~ pet.name ~ '!' }}" data-share-square="{{ url_for('share.passport_card', token=pet.share_token) }}" data-share-story="{{ url_for('share.passport_card', token=pet.share_token, fmt='story') }}" data-share-file="{{ pet.name|lower }}">{{ _('📤 Share') }}</button>
+        <button class="btn btn-ghost" onclick="window.print()">🖨️ {{ _('Print poster') if pet.lost_mode else _('Print / save PDF') }}</button>
+        {% if pet.lost_mode %}
+        <a class="btn btn-ghost" href="https://wa.me/?text={{ ('LOST ' ~ pet.species ~ ': ' ~ pet.name ~ (' near ' ~ pet.lost_area if pet.lost_area else '') ~ '. Please share & call if seen: ' ~ passport_url)|urlencode }}" target="_blank">{{ _('Share on WhatsApp') }}</a>
+        {% endif %}
+        <a class="btn btn-ghost" href="{{ url_for('care.safety') }}">{{ _('🛟 Pet emergency guide') }}</a>
+    </div>
+    <div class="foot">{{ _('Made with') }} <a href="/">PawPal</a> · {{ _('updated %(date)s', date=pet.updated_at.strftime('%d %b %Y')) if pet.updated_at }}</div>
+</div>
+{% include "share/_sheet.html" %}
+{% if poster and pet.lost_mode %}<script>window.addEventListener('load', () => setTimeout(() => window.print(), 400));</script>{% endif %}
+</body>
+</html>

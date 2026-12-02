@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Activity · PawPal{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2 class="mb-4">✏️ Edit Activity for 🐾 {{ pet.name }}</h2>
+
+            <form method="POST">
+                <div class="card">
+                    <div class="card-body">
+                        <!-- Activity Type -->
+                        <h5 class="mb-3">Activity Details</h5>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="activity_type" class="form-label">Activity Type *</label>
+                                    <select class="form-select" id="activity_type" name="activity_type" required>
+                                        {% for type in activity_types %}
+                                        <option value="{{ type }}" {% if type == activity.activity_type %}selected{% endif %}>{{ type }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="activity_date" class="form-label">Date *</label>
+                                    <input type="date" class="form-control" id="activity_date" name="activity_date" required value="{{ activity.activity_date.strftime('%Y-%m-%d') }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Activity Title *</label>
+                            <input type="text" class="form-control" id="title" name="title" required value="{{ activity.title }}">
+                        </div>
+
+                        <!-- Duration & Distance -->
+                        <h5 class="mb-3 mt-4">Duration & Distance</h5>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="duration_minutes" class="form-label">Duration (minutes)</label>
+                                    <input type="number" class="form-control" id="duration_minutes" name="duration_minutes" min="0" value="{{ activity.duration_minutes or '' }}">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="distance_km" class="form-label">Distance (km)</label>
+                                    <input type="number" class="form-control" id="distance_km" name="distance_km" step="0.1" min="0" value="{{ activity.distance_km or '' }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pet Condition During Activity -->
+                        <h5 class="mb-3 mt-4">Pet's Condition</h5>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="mood" class="form-label">Mood</label>
+                                    <select class="form-select" id="mood" name="mood">
+                                        <option value="">Select Mood</option>
+                                        {% for mood in moods %}
+                                        <option value="{{ mood }}" {% if mood == activity.mood %}selected{% endif %}>{{ mood }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="intensity" class="form-label">Intensity</label>
+                                    <select class="form-select" id="intensity" name="intensity">
+                                        <option value="">Select Intensity</option>
+                                        {% for intensity in intensities %}
+                                        <option value="{{ intensity }}" {% if intensity == activity.intensity %}selected{% endif %}>{{ intensity }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="energy_level" class="form-label">Energy Level (1-10)</label>
+                                    <input type="range" class="form-range" id="energy_level" name="energy_level" min="1" max="10" value="{{ activity.energy_level or 5 }}">
+                                    <small class="text-muted">Current: <span id="energyValue">{{ activity.energy_level or 5 }}</span>/10</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="appetite_level" class="form-label">Appetite Level (1-10)</label>
+                                    <input type="range" class="form-range" id="appetite_level" name="appetite_level" min="1" max="10" value="{{ activity.appetite_level or 5 }}">
+                                    <small class="text-muted">Current: <span id="appetiteValue">{{ activity.appetite_level or 5 }}</span>/10</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location & Tags -->
+                        <h5 class="mb-3 mt-4">Additional Information</h5>
+
+                        <div class="mb-3">
+                            <label for="location" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="location" name="location" value="{{ activity.location or '' }}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="tags" class="form-label">Tags (comma-separated)</label>
+                            <input type="text" class="form-control" id="tags" name="tags" value="{{ activity.tags or '' }}">
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="mb-3">
+                            <label for="behavior_notes" class="form-label">Behavior & Observations</label>
+                            <textarea class="form-control" id="behavior_notes" name="behavior_notes" rows="3">{{ activity.behavior_notes or '' }}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">Additional Notes</label>
+                            <textarea class="form-control" id="notes" name="notes" rows="2">{{ activity.notes or '' }}</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <button type="submit" class="btn btn-primary">💾 Update Activity</button>
+                        <a href="{{ url_for('activity.pet_activities', pet_id=pet.id) }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('energy_level').addEventListener('input', function() {
+        document.getElementById('energyValue').textContent = this.value;
+    });
+    
+    document.getElementById('appetite_level').addEventListener('input', function() {
+        document.getElementById('appetiteValue').textContent = this.value;
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,333 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications & Reminders · PawPal{% endblock %}
+
+{% block extra_css %}
+<style>
+    .notification-card {
+        border-left: 4px solid #667eea;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        margin-bottom: 15px;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .notification-card:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .notification-card.unread {
+        background-color: #f8f9ff;
+        border-left-color: #667eea;
+    }
+    
+    .notification-card.completed {
+        opacity: 0.7;
+        border-left-color: #28a745;
+    }
+    
+    .notification-card.overdue {
+        border-left-color: #dc3545;
+        background-color: #fff5f5;
+    }
+    
+    .notification-header {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .notification-emoji {
+        font-size: 1.8rem;
+        margin-right: 15px;
+    }
+    
+    .notification-title-info {
+        flex: 1;
+    }
+    
+    .notification-title {
+        font-size: 1.1rem;
+        font-weight: bold;
+        margin: 0;
+    }
+    
+    .notification-pet {
+        color: #999;
+        font-size: 0.9rem;
+        margin-top: 3px;
+    }
+    
+    .notification-body {
+        padding: 15px;
+    }
+    
+    .priority-badge {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-left: 10px;
+    }
+    
+    .priority-urgent {
+        background-color: #dc3545;
+        color: white;
+    }
+    
+    .priority-high {
+        background-color: #fd7e14;
+        color: white;
+    }
+    
+    .priority-normal {
+        background-color: #0dcaf0;
+        color: white;
+    }
+    
+    .priority-low {
+        background-color: #6c757d;
+        color: white;
+    }
+    
+    .reminder-details {
+        background-color: #f8f9fa;
+        padding: 12px;
+        border-radius: 5px;
+        margin: 10px 0;
+    }
+    
+    .reminder-date {
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+    
+    .reminder-date-icon {
+        font-size: 1.2rem;
+        margin-right: 10px;
+    }
+    
+    .reminder-date-text {
+        flex: 1;
+    }
+    
+    .reminder-date-label {
+        font-size: 0.85rem;
+        color: #999;
+        text-transform: uppercase;
+    }
+    
+    .reminder-date-value {
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .notification-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+    }
+    
+    .notification-actions .btn {
+        flex: 1;
+        font-size: 0.9rem;
+    }
+    
+    .filter-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .filter-tabs .btn {
+        flex: 0 1 auto;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+    
+    .empty-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+    }
+    
+    @media (max-width: 768px) {
+        .notification-actions {
+            flex-direction: column;
+        }
+        
+        .filter-tabs {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>🔔 Notifications & Reminders</h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <div>
+                <span class="badge bg-danger" id="unreadBadge">{{ unread_count }} New</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+        <a href="{{ url_for('reminder.notifications', type='all') }}" class="btn {% if filter_type == 'all' %}btn-primary active{% else %}btn-outline-primary{% endif %}">All</a>
+        <a href="{{ url_for('reminder.notifications', type='pending') }}" class="btn {% if filter_type == 'pending' %}btn-primary active{% else %}btn-outline-primary{% endif %}">⏳ Pending</a>
+        <a href="{{ url_for('reminder.notifications', type='overdue') }}" class="btn {% if filter_type == 'overdue' %}btn-danger active{% else %}btn-outline-danger{% endif %}">⚠️ Overdue</a>
+        <a href="{{ url_for('reminder.notifications', type='completed') }}" class="btn {% if filter_type == 'completed' %}btn-success active{% else %}btn-outline-success{% endif %}">✅ Completed</a>
+    </div>
+
+    <!-- Reminders List -->
+    {% if reminders.items %}
+    <div>
+        {% for reminder in reminders.items %}
+        <div class="notification-card {% if reminder.is_overdue %}overdue{% elif not reminder.is_read %}unread{% elif reminder.is_completed %}completed{% endif %}">
+            <div class="notification-header">
+                <div class="notification-emoji">{{ reminder.get_emoji }}</div>
+                <div class="notification-title-info">
+                    <p class="notification-title">
+                        {{ reminder.title }}
+                        <span class="priority-badge priority-{{ reminder.priority }}">{{ reminder.priority.upper() }}</span>
+                    </p>
+                    <p class="notification-pet">{{ reminder.pet.name }}</p>
+                </div>
+            </div>
+
+            <div class="notification-body">
+                {% if reminder.description %}
+                <p>{{ reminder.description }}</p>
+                {% endif %}
+
+                <div class="reminder-details">
+                    <div class="reminder-date">
+                        <div class="reminder-date-icon">📅</div>
+                        <div class="reminder-date-text">
+                            <div class="reminder-date-label">Reminder Date</div>
+                            <div class="reminder-date-value">
+                                {{ reminder.reminder_date.strftime('%B %d, %Y') }}
+                                {% if reminder.reminder_time %}
+                                at {{ reminder.reminder_time.strftime('%H:%M') }}
+                                {% endif %}
+                                {% if reminder.is_overdue %}
+                                <span class="badge bg-danger">OVERDUE</span>
+                                {% elif reminder.is_today %}
+                                <span class="badge bg-warning">TODAY</span>
+                                {% elif reminder.is_upcoming %}
+                                <span class="badge bg-info">UPCOMING</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {% if reminder.notes %}
+                <div style="background-color: #f8f9fa; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                    <strong>📝 Notes:</strong> {{ reminder.notes }}
+                </div>
+                {% endif %}
+
+                <div class="notification-actions">
+                    {% if not reminder.is_completed %}
+                    <form method="POST" action="{{ url_for('reminder.complete_reminder', reminder_id=reminder.id) }}" style="flex: 1;">
+                        <button type="submit" class="btn btn-success w-100">✅ Mark Complete</button>
+                    </form>
+                    {% endif %}
+                    
+                    <form method="POST" action="{{ url_for('reminder.delete_reminder', reminder_id=reminder.id) }}" style="flex: 1;" onsubmit="return confirm('Delete this reminder?');">
+                        <button type="submit" class="btn btn-outline-danger w-100">🗑️ Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if reminders.pages > 1 %}
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if reminders.has_prev %}
+            <li class="page-item">
+                <a class="page-link" href="?page=1&type={{ filter_type }}">First</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ reminders.prev_num }}&type={{ filter_type }}">Previous</a>
+            </li>
+            {% endif %}
+
+            {% for page_num in reminders.iter_pages() %}
+                {% if page_num %}
+                <li class="page-item {% if page_num == reminders.page %}active{% endif %}">
+                    <a class="page-link" href="?page={{ page_num }}&type={{ filter_type }}">{{ page_num }}</a>
+                </li>
+                {% endif %}
+            {% endfor %}
+
+            {% if reminders.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ reminders.next_num }}&type={{ filter_type }}">Next</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ reminders.pages }}&type={{ filter_type }}">Last</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">🎉</div>
+        <h3>No reminders</h3>
+        <p class="text-muted">You're all caught up! No reminders to show.</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Show/hide unread badge
+    document.addEventListener('DOMContentLoaded', function() {
+        const badge = document.getElementById('unreadBadge');
+        if (badge) {
+            const count = parseInt(badge.textContent);
+            if (count === 0) {
+                badge.style.display = 'none';
+            }
+        }
+    });
+    
+    // Update unread badge periodically
+    setInterval(function() {
+        fetch('{{ url_for("reminder.pending_count") }}')
+            .then(response => response.json())
+            .then(data => {
+                const badge = document.getElementById('unreadBadge');
+                if (badge) {
+                    if (data.unread > 0) {
+                        badge.style.display = 'inline';
+                        badge.textContent = data.unread + ' New';
+                    } else {
+                        badge.style.display = 'none';
+                    }
+                }
+            });
+    }, 30000); // Update every 30 seconds
+</script>
+{% endblock %}

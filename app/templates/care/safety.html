@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Safety Center') }} · PawPal{% endblock %}
+
+{% block extra_css %}
+<style>
+    .s-hero { background: linear-gradient(150deg, #134e4a 0%, #0f766e 60%, #14917f 100%); color: #fff; border-radius: 26px; padding: 28px; margin-bottom: 22px; position: relative; overflow: hidden; }
+    .s-hero::after { content: '🛟'; position: absolute; right: 24px; top: 10px; font-size: 7rem; opacity: .12; }
+    .s-hero h1 { margin: 0 0 6px; }
+    .s-hero p { opacity: .88; max-width: 560px; margin-bottom: 18px; }
+    .searchbar { display: flex; gap: 10px; max-width: 640px; flex-wrap: wrap; }
+    .searchbar input { flex: 1; min-width: 220px; border: 0; border-radius: 14px; padding: 14px 16px; font-size: 1.05rem; box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+    .seg { display: inline-flex; background: rgba(255,255,255,.15); border-radius: 14px; padding: 4px; }
+    .seg button { border: 0; background: none; color: #fff; padding: 9px 16px; border-radius: 10px; font-weight: 700; }
+    .seg button.on { background: #fff; color: #0b5650; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .filters button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 13px; font-size: .84rem; font-weight: 600; color: var(--ink-2); }
+    .filters button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; cursor: pointer; transition: box-shadow .15s, transform .15s; border-left-width: 5px; }
+    .item:hover { box-shadow: 0 8px 22px rgba(28,37,48,.08); }
+    .item .top { display: flex; align-items: center; gap: 10px; }
+    .item .em { font-size: 1.6rem; }
+    .item .nm { font-weight: 700; flex: 1; line-height: 1.2; }
+    .verdict { font-size: .74rem; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .item .more { display: none; margin-top: 10px; font-size: .86rem; color: var(--ink-2); }
+    .item.open .more { display: block; }
+    .item .todo { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--soft); font-weight: 600; }
+    .item .cat { font-size: .72rem; color: var(--faint); font-weight: 600; }
+    .noresult { padding: 30px; text-align: center; color: var(--muted); grid-column: 1/-1; }
+    .sym-group { margin-bottom: 14px; }
+    .sym-group .gl { font-size: .74rem; font-weight: 700; color: var(--faint); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 6px; }
+    .sym { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 10px; cursor: pointer; font-size: .9rem; margin: 0; }
+    .sym:hover { background: var(--soft); }
+    .sym input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--brand); flex: none; }
+    .result { border-radius: 18px; padding: 18px; position: sticky; top: 84px; transition: background .2s; }
+    .result h3 { margin: 0 0 6px; font-size: 1.5rem; }
+    .result ol { padding-left: 18px; margin: 10px 0 0; }
+    .result li { margin-bottom: 6px; font-size: .92rem; }
+    .lines a { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 8px; color: var(--ink); }
+    .lines a:hover { background: var(--soft); }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="s-hero">
+    <div class="eyebrow" style="color:rgba(255,255,255,.7)">{{ _('Safety Center') }}</div>
+    <h1>{{ _('Can my pet eat this?') }} 🤔</h1>
+    <p>{{ _('Instant answers for 60+ foods, plants, medicines and household items — plus a symptom checker for "do I need the emergency vet right now?"') }}</p>
+    <div class="searchbar">
+        <input id="q" type="search" placeholder="{{ _('Try “grapes”, “lily”, “xylitol”, “paracetamol”…') }}" value="{{ q }}" autocomplete="off" aria-label="{{ _('Search foods and items') }}">
+        <div class="seg" role="group" aria-label="{{ _('Species') }}">
+            <button type="button" data-sp="dog" class="{{ 'on' if species == 'dog' }}">🐕 {{ _('Dog') }}</button>
+            <button type="button" data-sp="cat" class="{{ 'on' if species == 'cat' }}">🐈 {{ _('Cat') }}</button>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4">
+    <div class="col-xl-8">
+        <div class="filters" id="catFilters">
+            {% for c in ['All', 'Food', 'Plant', 'Household', 'Medicine'] %}<button type="button" data-cat="{{ c }}" class="{{ 'on' if c == 'All' }}">{{ _(c) }}</button>{% endfor %}
+            <span style="width:10px"></span>
+            {% for k, v in levels.items() %}<button type="button" data-lvl="{{ k }}">{{ v.icon }} {{ v.label }}</button>{% endfor %}
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="alert alert-info mt-3 py-2" style="font-size:.84rem">🐇 {{ _('Verdicts here are for dogs and cats. Rabbits, guinea pigs and birds react differently to many foods — use the symptom checker below and ask your vet.') }}</div>
+        <div class="text-muted mt-3" style="font-size:.8rem">{{ _('General guidance compiled from published veterinary sources such as ASPCA Animal Poison Control and Pet Poison Helpline. Amount, size and health all matter — when in doubt, call your vet.') }}</div>
+    </div>
+    <div class="col-xl-4">
+        <div class="card">
+            <div class="card-header"><h5>🚑 {{ _('Emergency contacts') }}</h5></div>
+            <div class="card-body lines">
+                {% for p in pets if p.vet_phone %}{% if loop.first %}<div class="eyebrow mb-2">{{ _('Your vet') }}</div>{% endif %}
+                {% if p.vet_phone not in (pets[:loop.index0]|map(attribute='vet_phone')|list) %}
+                <a href="tel:{{ p.vet_phone|replace(' ', '') }}"><span><strong>{{ p.vet_clinic or p.vet_name or 'Vet' }}</strong><br><span class="text-muted" style="font-size:.8rem">{{ p.vet_name or '' }}</span></span><span>📞 {{ p.vet_phone }}</span></a>
+                {% endif %}{% endfor %}
+                <div class="eyebrow mb-2 mt-2">{{ _('Animal poison lines') }}</div>
+                {% for l in poison_lines %}
+                <a href="tel:{{ l.phone|replace(' ', '') }}"><span><strong style="font-size:.88rem">{{ l.name }}</strong><br><span class="text-muted" style="font-size:.76rem">{{ l.note }}</span></span><span style="white-space:nowrap;font-size:.85rem">📞</span></a>
+                {% endfor %}
+                <a href="{{ url_for('services.find_clinics') }}" style="background:var(--brand-soft);border-color:var(--brand-soft)"><strong>🏥 {{ _('Find the nearest clinic') }}</strong><span>→</span></a>
+                <div class="text-muted mt-2" style="font-size:.78rem">{{ _('The poison lines above are in the USA and may charge a fee. Elsewhere, call your own vet or the nearest 24-hour emergency clinic first.') }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section id="triage" class="mt-4">
+    <div class="section-title" style="font-size:1.5rem">🩺 {{ _('Symptom checker') }} <span class="chip ms-2">{{ _('Is this an emergency?') }}</span></div>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row g-2 mb-3">
+                        <div class="col-6"><label class="form-label">{{ _('Pet') }}</label>
+                            <select class="form-select" id="tSpecies">
+                                {% for v in ['Dog', 'Cat', 'Rabbit', 'Guinea Pig', 'Other'] %}<option value="{{ v }}" {{ 'selected' if triage_species == v }}>{{ _(v) }}</option>{% endfor %}
+                            </select></div>
+                        <div class="col-6"><label class="form-label">{{ _('Age') }}</label>
+                            <select class="form-select" id="tAge"><option value="young">{{ _('Under 6 months') }}</option><option value="adult" selected>{{ _('Adult') }}</option><option value="senior">{{ _('Senior') }}</option></select></div>
+                    </div>
+                    <div class="text-muted mb-2" style="font-size:.85rem">{{ _('Tick everything you\'re seeing:') }}</div>
+                    <div id="symptoms"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="result card" id="result" style="background:var(--soft)">
+                <div class="text-muted" id="resultEmpty"><div style="font-size:2rem">👈</div>{{ _('Tick the signs you\'re seeing and you\'ll get a clear next step.') }}</div>
+                <div id="resultBody" style="display:none"></div>
+                <div class="text-muted mt-3" style="font-size:.76rem">{{ _('This is triage guidance, not a diagnosis. If you are worried, call your vet — that\'s what they\'re there for.') }}</div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    const ITEMS = {{ items|safe }};
+    const LEVELS = {{ levels|tojson }};
+    const I18N = {{ i18n|tojson }};
+    const SYMPTOMS = {{ symptoms_json|safe }};
+    const ADVICE = {{ advice_json|safe }};
+    let species = "{{ species }}", cat = 'All', lvl = null;
+    const q = document.getElementById('q'), grid = document.getElementById('grid');
+    const order = { emergency: 0, toxic: 1, caution: 2, safe: 3 };
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function render() {
+        const term = q.value.trim().toLowerCase();
+        let list = ITEMS.filter(i => (cat === 'All' || i.category === cat) && (!lvl || i[species] === lvl)
+            && (!term || (i.name + ' ' + i.aliases).toLowerCase().includes(term)));
+        list.sort((a, b) => order[a[species]] - order[b[species]] || a.name.localeCompare(b.name));
+        if (!list.length) {
+            grid.innerHTML = `<div class="noresult"><div style="font-size:2rem">🔎</div>${I18N.nothing} “${esc(q.value)}”.<br>${I18N.unsure}</div>`;
+            return;
+        }
+        grid.innerHTML = list.map(i => {
+            const L = LEVELS[i[species]];
+            return `<div class="item ${list.length === 1 || (term && list.length <= 2) ? 'open' : ''}" style="border-left-color:${L.color}">
+                <div class="top"><span class="em">${i.emoji}</span><div class="nm">${esc(i.name)}<div class="cat">${I18N.cats[i.category] || i.category}</div></div>
+                <span class="verdict" style="background:${L.bg};color:${L.color}">${L.icon} ${L.label}</span></div>
+                <div class="more">${esc(i.why)}${i.todo ? `<div class="todo">👉 ${esc(i.todo)}</div>` : ''}</div></div>`;
+        }).join('');
+        grid.querySelectorAll('.item').forEach(el => el.addEventListener('click', () => el.classList.toggle('open')));
+    }
+    q.addEventListener('input', render);
+    document.querySelectorAll('[data-sp]').forEach(b => b.addEventListener('click', () => {
+        species = b.dataset.sp;
+        document.querySelectorAll('[data-sp]').forEach(x => x.classList.toggle('on', x === b));
+        document.getElementById('tSpecies').value = species === 'cat' ? 'Cat' : 'Dog';
+        render(); triage();
+    }));
+    document.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+        cat = b.dataset.cat; document.querySelectorAll('[data-cat]').forEach(x => x.classList.toggle('on', x === b)); render();
+    }));
+    document.querySelectorAll('[data-lvl]').forEach(b => b.addEventListener('click', () => {
+        lvl = lvl === b.dataset.lvl ? null : b.dataset.lvl;
+        document.querySelectorAll('[data-lvl]').forEach(x => x.classList.toggle('on', x.dataset.lvl === lvl)); render();
+    }));
+    render();
+
+    // ---------------- triage ----------------
+    const box = document.getElementById('symptoms');
+    const groups = {};
+    SYMPTOMS.forEach(s => (groups[s.group] = groups[s.group] || []).push(s));
+    box.innerHTML = Object.entries(groups).map(([g, list]) => `<div class="sym-group"><div class="gl">${g}</div>` +
+        list.map(s => `<label class="sym"><input type="checkbox" value="${s.id}"><span>${esc(s.label)}</span></label>`).join('') + '</div>').join('');
+
+    function levelFor(s, sp) { return (s.overrides && s.overrides[sp]) || s.level; }
+
+    function triage() {
+        const sp = document.getElementById('tSpecies').value, age = document.getElementById('tAge').value;
+        const picked = [...box.querySelectorAll('input:checked')].map(i => SYMPTOMS.find(s => s.id === i.value));
+        const res = document.getElementById('result'), body = document.getElementById('resultBody');
+        document.getElementById('resultEmpty').style.display = picked.length ? 'none' : '';
+        body.style.display = picked.length ? '' : 'none';
+        if (!picked.length) { res.style.background = 'var(--soft)'; return; }
+        const levels = picked.map(s => levelFor(s, sp));
+        let level = Math.max(...levels);
+        const why = [];
+        const count2 = levels.filter(l => l === 2).length;
+        if (level === 2 && count2 >= 3) { level = 3; why.push(I18N.why['Several significant signs together']); }
+        if (level === 1 && picked.length >= 2 && age !== 'adult') { level = 2; why.push(age === 'young' ? I18N.why['Very young pets dehydrate and decline quickly'] : I18N.why['Seniors hide illness well']); }
+        if (level === 1 && picked.length >= 3) { level = 2; why.push(I18N.why['Several signs at once']); }
+        if (sp === 'Rabbit' || sp === 'Guinea Pig') { if (picked.some(s => ['not_eating', 'no_poop', 'skipped_meal'].includes(s.id)) && level >= 2) why.push(I18N.why['Small herbivores can develop GI stasis within hours']); }
+        const A = ADVICE[level];
+        res.style.background = A.bg;
+        const top = picked.filter(s => levelFor(s, sp) === Math.max(...levels));
+        body.innerHTML = `<div style="font-size:2.2rem;line-height:1">${A.icon}</div><h3 style="color:${A.color}">${A.title}</h3>
+            <div style="font-size:.86rem;color:var(--ink-2)">${I18N.because}: ${top.map(s => esc(s.label.toLowerCase())).join('; ')}${why.length ? ' · ' + why.join(' · ') : ''}</div>
+            <ol>${A.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+            ${level === 3 ? `<a class="btn btn-danger mt-2 w-100" href="{{ url_for('services.find_clinics') }}">🏥 ${I18N.clinic}</a>` : ''}`;
+    }
+    box.addEventListener('change', triage);
+    document.getElementById('tSpecies').addEventListener('change', triage);
+    document.getElementById('tAge').addEventListener('change', triage);
+})();
+</script>
+{% endblock %}

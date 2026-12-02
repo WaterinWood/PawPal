@@ -1,0 +1,358 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pet.name }}'s Activities · PawPal{% endblock %}
+
+{% block extra_css %}
+<style>
+    .activity-card {
+        border-left: 4px solid #667eea;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        margin-bottom: 15px;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .activity-card:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .activity-header {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .activity-emoji {
+        font-size: 2rem;
+        margin-right: 15px;
+    }
+    
+    .activity-title-info {
+        flex: 1;
+    }
+    
+    .activity-title {
+        font-size: 1.1rem;
+        font-weight: bold;
+        margin: 0;
+    }
+    
+    .activity-type-badge {
+        display: inline-block;
+        background-color: #667eea;
+        color: white;
+        padding: 3px 8px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        margin-top: 5px;
+    }
+    
+    .activity-date {
+        color: #999;
+        font-size: 0.9rem;
+    }
+    
+    .activity-body {
+        padding: 15px;
+    }
+    
+    .activity-detail {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+    
+    .activity-detail-item {
+        display: flex;
+        align-items: center;
+    }
+    
+    .activity-detail-icon {
+        font-size: 1.3rem;
+        margin-right: 10px;
+        min-width: 30px;
+    }
+    
+    .activity-detail-text {
+        flex: 1;
+    }
+    
+    .activity-detail-label {
+        font-size: 0.85rem;
+        color: #999;
+        text-transform: uppercase;
+    }
+    
+    .activity-detail-value {
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .mood-badge {
+        display: inline-block;
+        background-color: #e8f1ff;
+        color: #667eea;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+    }
+    
+    .activity-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+    }
+    
+    .stats-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+    
+    .stat-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+    }
+    
+    .stat-value {
+        font-size: 2rem;
+        font-weight: bold;
+    }
+    
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+    
+    @media (max-width: 768px) {
+        .activity-detail {
+            grid-template-columns: 1fr;
+        }
+        
+        .stats-row {
+            grid-template-columns: 1fr;
+        }
+        
+        .activity-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.querySelectorAll('.progress-bar').forEach(bar => {
+        const progress = bar.getAttribute('data-progress');
+        bar.style.width = progress + '%';
+    });
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>
+                <a href="{{ url_for('pets.view_pet', pet_id=pet.id) }}" class="text-decoration-none">🐾 {{ pet.name }}</a> - Activity Tracking
+            </h1>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ url_for('activity.log_activity', pet_id=pet.id) }}" class="btn btn-primary">➕ Log Activity</a>
+            <a href="{{ url_for('activity.activity_goals', pet_id=pet.id) }}" class="btn btn-info">🎯 Goals</a>
+        </div>
+    </div>
+
+    <!-- Weekly Statistics -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.total_activities }}</div>
+            <div class="stat-label">Activities This Week</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.total_exercise_minutes }}</div>
+            <div class="stat-label">Minutes Exercised</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ "%.1f"|format(stats.total_distance_km) }}</div>
+            <div class="stat-label">Km Walked/Run</div>
+        </div>
+    </div>
+
+    <!-- Activity Goals Summary -->
+    {% if goals %}
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5 class="mb-0">🎯 Active Goals</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                {% for goal in goals %}
+                <div class="col-md-6 mb-3">
+                    <div class="mb-2">
+                        <strong>{{ goal.goal_type }}</strong>
+                        <span class="badge bg-primary">{{ goal.target_value }} {{ goal.unit }}</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-success" role="progressbar" 
+                             data-progress="{{ goal.progress_percentage }}"
+                             aria-valuenow="{{ goal.progress_percentage }}" 
+                             aria-valuemin="0" 
+                             aria-valuemax="100">
+                            {{ goal.progress_percentage }}%
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Activity List -->
+    <h3 class="mb-3">📋 Activity History</h3>
+    
+    {% if activities.items %}
+    <div>
+        {% for activity in activities.items %}
+        <div class="activity-card">
+            <div class="activity-header">
+                <div class="activity-emoji">{{ activity.get_emoji }}</div>
+                <div class="activity-title-info">
+                    <p class="activity-title">{{ activity.title }}</p>
+                    <span class="activity-type-badge">{{ activity.activity_type }}</span>
+                    <p class="activity-date">{{ activity.activity_date.strftime('%B %d, %Y') }}</p>
+                </div>
+            </div>
+
+            <div class="activity-body">
+                <div class="activity-detail">
+                    {% if activity.location %}
+                    <div class="activity-detail-item">
+                        <div class="activity-detail-icon">📍</div>
+                        <div class="activity-detail-text">
+                            <div class="activity-detail-label">Location</div>
+                            <div class="activity-detail-value">{{ activity.location }}</div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if activity.mood %}
+                    <div class="activity-detail-item">
+                        <div class="activity-detail-icon">😊</div>
+                        <div class="activity-detail-text">
+                            <div class="activity-detail-label">Mood</div>
+                            <div class="activity-detail-value mood-badge">{{ activity.mood }}</div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if activity.duration_minutes %}
+                    <div class="activity-detail-item">
+                        <div class="activity-detail-icon">⏱️</div>
+                        <div class="activity-detail-text">
+                            <div class="activity-detail-label">Duration</div>
+                            <div class="activity-detail-value">{{ activity.duration_minutes }} minutes</div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if activity.intensity %}
+                    <div class="activity-detail-item">
+                        <div class="activity-detail-icon">💪</div>
+                        <div class="activity-detail-text">
+                            <div class="activity-detail-label">Intensity</div>
+                            <div class="activity-detail-value">{{ activity.intensity }}</div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if activity.distance_km %}
+                    <div class="activity-detail-item">
+                        <div class="activity-detail-icon">🛣️</div>
+                        <div class="activity-detail-text">
+                            <div class="activity-detail-label">Distance</div>
+                            <div class="activity-detail-value">{{ "%.2f"|format(activity.distance_km) }} km</div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if activity.energy_level %}
+                    <div class="activity-detail-item">
+                        <div class="activity-detail-icon">⚡</div>
+                        <div class="activity-detail-text">
+                            <div class="activity-detail-label">Energy Level</div>
+                            <div class="activity-detail-value">{{ activity.energy_level }}/10</div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {% if activity.behavior_notes %}
+                <div style="background-color: #f8f9fa; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+                    <strong>📝 Notes:</strong> {{ activity.behavior_notes }}
+                </div>
+                {% endif %}
+
+                <div class="activity-actions">
+                    <a href="{{ url_for('activity.edit_activity', activity_id=activity.id) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <form method="POST" action="{{ url_for('activity.delete_activity', activity_id=activity.id) }}" style="display:inline;" onsubmit="return confirm('Delete this activity?');">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if activities.pages > 1 %}
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if activities.has_prev %}
+            <li class="page-item">
+                <a class="page-link" href="?page=1">First</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ activities.prev_num }}">Previous</a>
+            </li>
+            {% endif %}
+
+            {% for page_num in activities.iter_pages() %}
+                {% if page_num %}
+                <li class="page-item {% if page_num == activities.page %}active{% endif %}">
+                    <a class="page-link" href="?page={{ page_num }}">{{ page_num }}</a>
+                </li>
+                {% endif %}
+            {% endfor %}
+
+            {% if activities.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ activities.next_num }}">Next</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ activities.pages }}">Last</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+    {% else %}
+    <div class="alert alert-info">
+        <p><strong>No activities logged yet.</strong> Click "Log Activity" to start tracking your pet's activities.</p>
+    </div>
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="{{ url_for('pets.view_pet', pet_id=pet.id) }}" class="btn btn-secondary">← Back to Pet Profile</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{# Shared UI macros #}
+
+{% macro avatar(pet, size=56, radius=None) -%}
+<div class="pet-av" style="width:{{ size }}px;height:{{ size }}px;background:{{ pet.accent }};font-size:{{ (size*0.52)|int }}px;{% if radius %}border-radius:{{ radius }};{% endif %}">
+    {%- if pet.photo_filename -%}
+    <img src="{{ url_for('static', filename='uploads/pets/' + pet.photo_filename) }}" alt="{{ pet.name }}">
+    {%- else -%}{{ pet.emoji }}{%- endif -%}
+</div>
+{%- endmacro %}
+
+{% macro ring(pct, size=64, stroke=7, color='var(--brand)', track='var(--soft)', inner='', sub='', cls='') -%}
+{% set r = (size - stroke) / 2 %}
+{% set c = 2 * 3.14159 * r %}
+<div class="ring {{ cls }}" style="width:{{ size }}px;height:{{ size }}px" data-pct="{{ pct }}">
+    <svg width="{{ size }}" height="{{ size }}" viewBox="0 0 {{ size }} {{ size }}">
+        <circle cx="{{ size/2 }}" cy="{{ size/2 }}" r="{{ r }}" fill="none" stroke="{{ track }}" stroke-width="{{ stroke }}"/>
+        <circle class="ring-fg" cx="{{ size/2 }}" cy="{{ size/2 }}" r="{{ r }}" fill="none" stroke="{{ color }}" stroke-width="{{ stroke }}"
+                stroke-linecap="round" stroke-dasharray="{{ c }}" stroke-dashoffset="{{ c * (1 - (pct/100)) }}"
+                data-c="{{ c }}" style="transition: stroke-dashoffset .6s cubic-bezier(.4,0,.2,1)"/>
+    </svg>
+    <div class="label"><div><div class="ring-inner">{{ inner|safe }}</div>{% if sub %}<div style="font-size:.66rem;color:var(--muted);font-weight:600">{{ sub }}</div>{% endif %}</div></div>
+</div>
+{%- endmacro %}
+
+{% macro score_color(score) -%}
+{%- if score >= 85 -%}#15803d{%- elif score >= 70 -%}#0f766e{%- elif score >= 50 -%}#d97706{%- else -%}#dc2626{%- endif -%}
+{%- endmacro %}

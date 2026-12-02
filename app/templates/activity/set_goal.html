@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Set Activity Goal for {{ pet.name }} · PawPal{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2 class="mb-4">🎯 Set Activity Goal for 🐾 {{ pet.name }}</h2>
+
+            <form method="POST">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="goal_type" class="form-label">Goal Type *</label>
+                            <input type="text" class="form-control" id="goal_type" name="goal_type" required placeholder="e.g., Daily walk time, Weekly exercise">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="target_value" class="form-label">Target Value *</label>
+                            <input type="number" class="form-control" id="target_value" name="target_value" step="0.1" min="0" required placeholder="e.g., 60">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="unit" class="form-label">Unit *</label>
+                            <select class="form-select" id="unit" name="unit" required>
+                                <option value="">Select Unit</option>
+                                <option value="minutes">Minutes</option>
+                                <option value="km">Kilometers</option>
+                                <option value="times">Times per week</option>
+                                <option value="hours">Hours</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">Notes (Optional)</label>
+                            <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Why this goal? Any specific notes..."></textarea>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <p><strong>📝 Tip:</strong> Set realistic goals for your pet based on their age, breed, and health condition. Monitor progress weekly.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <button type="submit" class="btn btn-primary">✅ Set Goal</button>
+                        <a href="{{ url_for('activity.activity_goals', pet_id=pet.id) }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

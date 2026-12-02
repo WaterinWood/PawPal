@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Appointment · PawPal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h1 class="mb-4">Edit Appointment</h1>
+        <div class="card">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Appointment Title *</label>
+                        <input type="text" class="form-control" id="title" name="title" value="{{ appointment.title }}" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="date" class="form-label">Date & Time *</label>
+                            <input type="datetime-local" class="form-control" id="date" name="date" value="{{ appointment.date.strftime('%Y-%m-%dT%H:%M') if appointment.date else '' }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="duration" class="form-label">Duration (minutes)</label>
+                            <input type="number" class="form-control" id="duration" name="duration" value="{{ appointment.duration or '' }}">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="status" class="form-label">Status</label>
+                        <select class="form-control" id="status" name="status">
+                            <option value="scheduled" {% if appointment.status == 'scheduled' %}selected{% endif %}>Scheduled</option>
+                            <option value="completed" {% if appointment.status == 'completed' %}selected{% endif %}>Completed</option>
+                            <option value="cancelled" {% if appointment.status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="appointment_type" class="form-label">Appointment Type</label>
+                        <select class="form-control" id="appointment_type" name="appointment_type">
+                            <option value="">Select type</option>
+                            <option value="Checkup" {% if appointment.appointment_type == 'Checkup' %}selected{% endif %}>Checkup</option>
+                            <option value="Vaccination" {% if appointment.appointment_type == 'Vaccination' %}selected{% endif %}>Vaccination</option>
+                            <option value="Grooming" {% if appointment.appointment_type == 'Grooming' %}selected{% endif %}>Grooming</option>
+                            <option value="Dental" {% if appointment.appointment_type == 'Dental' %}selected{% endif %}>Dental</option>
+                            <option value="Surgery" {% if appointment.appointment_type == 'Surgery' %}selected{% endif %}>Surgery</option>
+                            <option value="Other" {% if appointment.appointment_type == 'Other' %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="clinic_select" class="form-label">📍 Select Clinic</label>
+                        <select class="form-select" id="clinic_select" name="clinic_select">
+                            <option value="">-- Manual Entry --</option>
+                            {% for clinic in clinics %}
+                            <option value="{{ clinic.id }}">{{ clinic.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <small class="form-text text-muted">Select a clinic to auto-fill clinic details</small>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="veterinarian" class="form-label">Veterinarian Name</label>
+                            <input type="text" class="form-control" id="veterinarian" name="veterinarian" value="{{ appointment.veterinarian or '' }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="clinic_name" class="form-label">Clinic Name</label>
+                            <input type="text" class="form-control" id="clinic_name" name="clinic_name" value="{{ appointment.clinic_name or '' }}">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="clinic_phone" class="form-label">Clinic Phone</label>
+                            <input type="tel" class="form-control" id="clinic_phone" name="clinic_phone" value="{{ appointment.clinic_phone or '' }}">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="clinic_address" class="form-label">Clinic Address</label>
+                        <input type="text" class="form-control" id="clinic_address" name="clinic_address" value="{{ appointment.clinic_address or '' }}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="2">{{ appointment.description or '' }}</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="notes" class="form-label">Additional Notes</label>
+                        <textarea class="form-control" id="notes" name="notes" rows="3">{{ appointment.notes or '' }}</textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <a href="{{ url_for('appointments.pet_appointments', pet_id=pet.id) }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Handle clinic selection
+    document.getElementById('clinic_select').addEventListener('change', function() {
+        const clinicId = this.value;
+        
+        if (!clinicId) {
+            // Clear fields if manual entry selected
+            document.getElementById('clinic_name').value = '';
+            document.getElementById('clinic_phone').value = '';
+            document.getElementById('clinic_address').value = '';
+            return;
+        }
+        
+        // Fetch clinic details
+        fetch('{{ url_for("appointments.get_clinic", clinic_id=999999) }}'.replace('999999', clinicId))
+            .then(response => response.json())
+            .then(clinic => {
+                document.getElementById('clinic_name').value = clinic.name;
+                document.getElementById('clinic_phone').value = clinic.phone;
+                document.getElementById('clinic_address').value = clinic.address;
+            })
+            .catch(error => console.log('Error fetching clinic details:', error));
+    });
+</script>
+{% endblock %}

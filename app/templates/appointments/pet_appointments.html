@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pet.name }} Appointments · PawPal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1>{{ pet.name }} - Appointments</h1>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('appointments.add_appointment', pet_id=pet.id) }}" class="btn btn-primary">+ Add Appointment</a>
+    </div>
+</div>
+
+{% if appointments %}
+<div class="row">
+    {% for appointment in appointments %}
+    <div class="col-md-6 mb-3">
+        <div class="card {% if appointment.status == 'cancelled' %}opacity-50{% endif %}">
+            <div class="card-body">
+                <h5 class="card-title">{{ appointment.title }}</h5>
+                <p class="card-text">
+                    <strong>Date:</strong> {{ appointment.date.strftime('%Y-%m-%d %H:%M') if appointment.date else 'N/A' }}<br>
+                    {% if appointment.duration %}<strong>Duration:</strong> {{ appointment.duration }} minutes<br>{% endif %}
+                    {% if appointment.appointment_type %}<strong>Type:</strong> {{ appointment.appointment_type }}<br>{% endif %}
+                    {% if appointment.veterinarian %}<strong>Veterinarian:</strong> {{ appointment.veterinarian }}<br>{% endif %}
+                    {% if appointment.clinic_name %}<strong>Clinic:</strong> {{ appointment.clinic_name }}<br>{% endif %}
+                    {% if appointment.clinic_phone %}<strong>Phone:</strong> {{ appointment.clinic_phone }}<br>{% endif %}
+                    <strong>Status:</strong> <span class="badge bg-{% if appointment.status == 'scheduled' %}info{% elif appointment.status == 'completed' %}success{% else %}danger{% endif %}">{{ appointment.status.capitalize() }}</span>
+                </p>
+                <div class="btn-group btn-group-sm" role="group">
+                    <a href="{{ url_for('appointments.edit_appointment', appointment_id=appointment.id) }}" class="btn btn-warning">Edit</a>
+                    <form method="POST" action="{{ url_for('appointments.delete_appointment', appointment_id=appointment.id) }}" style="display:inline;" onsubmit="return confirm('Are you sure?');">
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    No appointments yet. <a href="{{ url_for('appointments.add_appointment', pet_id=pet.id) }}">Schedule one</a>!
+</div>
+{% endif %}
+
+<div class="mt-4">
+    <a href="{{ url_for('pets.view_pet', pet_id=pet.id) }}" class="btn btn-secondary">← Back to Pet</a>
+</div>
+{% endblock %}
