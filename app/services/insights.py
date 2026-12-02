@@ -88,32 +88,39 @@ def checkin_alerts(pet, today=None):
     small_herbivore = pet.species in ('Rabbit', 'Guinea Pig')
     alerts = []
 
-    def add(level, icon, title, detail):
-        alerts.append({'level': level, 'icon': icon, 'title': title, 'detail': detail})
+    def add(level, icon, title, detail, key=None, rows=()):
+        # key + since identify the episode, so the owner can record what happened afterwards
+        alerts.append({'level': level, 'icon': icon, 'title': title, 'detail': detail, 'key': key,
+                       'since': min((c.checkin_date for c in rows), default=None)})
 
     # Small herbivores: any recent day (today or yesterday) of not eating / no droppings is urgent.
     latest = last2[0] if last2 else None
     if small_herbivore and latest and (latest.appetite == 1 or latest.stool == 'none'):
         when = _t('today') if latest.checkin_date == today else _t('yesterday')
         add('urgent', '🚨', _t('%(name)s was eating less or not pooping %(when)s', name=pet.name, when=when),
-            _t('In rabbits and guinea pigs this can mean GI stasis, which gets serious within hours. Call your vet today.'))
+            _t('In rabbits and guinea pigs this can mean GI stasis, which gets serious within hours. Call your vet today.'),
+            'herbivore', [latest])
     if not noisy:
         low_app = [c for c in last3 if c.appetite == 1]
         if len(low_app) >= 2 and not small_herbivore:
             add('warn', '🍽️', _t("%(name)s's appetite has been low %(n)s of the last 3 days", name=pet.name, n=len(low_app)),
-                _t('A dip that lasts more than a day or two is worth a call to your vet, especially with any other change.'))
+                _t('A dip that lasts more than a day or two is worth a call to your vet, especially with any other change.'),
+                'appetite', low_app)
         low_en = [c for c in last5 if c.energy == 1]
         if len(low_en) >= 3:
             add('warn', '😴', _t('Low energy on %(n)s of the last 5 days', n=len(low_en)),
-                _t('Persistent tiredness can be pain, fever or something internal. Note anything else unusual and check with your vet.'))
+                _t('Persistent tiredness can be pain, fever or something internal. Note anything else unusual and check with your vet.'),
+                'energy', low_en)
     loose = [c for c in last3 if c.stool == 'diarrhoea']
     if len(loose) >= 2:
         add('warn', '💩', _t('Diarrhoea for 2+ days'),
-            _t('Keep water available and see a vet if it continues, contains blood, or comes with vomiting or lethargy.'))
+            _t('Keep water available and see a vet if it continues, contains blood, or comes with vomiting or lethargy.'),
+            'stool', loose)
     vom = [c for c in recent if c.vomited]
     if len(vom) >= 2:
         add('warn', '🤢', _t('Vomited on %(n)s days this week', n=len(vom)),
-            _t('Repeated vomiting is a reason to book a check-up. Write down timing and what came up.'))
+            _t('Repeated vomiting is a reason to book a check-up. Write down timing and what came up.'),
+            'vomit', vom)
     if noisy:
         add('watch', '🤔', _t('Mixed signals this week'),
             _t("%(name)s's appetite and energy answers swing between extremes day to day, so PawPal isn't reading "

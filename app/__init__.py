@@ -160,6 +160,12 @@ def create_app():
         seed_demo(user)
         print('Demo data ready. Open /demo in the browser to log in as the demo user.')
 
+    @app.cli.command('signals-report')
+    def signals_report_cmd():
+        """How often alerts fire and what owners said happened afterwards."""
+        from app.services.baseline import report
+        print('\n'.join(report()))
+
     return app
 
 

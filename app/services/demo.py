@@ -9,7 +9,7 @@ from datetime import date, datetime, timedelta, time
 from app import db
 from app.models.user import User
 from app.models.pet import Pet
-from app.models.care import CareLog, WeightLog, HealthCheckin, VetQuestion, AssistantMessage
+from app.models.care import CareLog, WeightLog, HealthCheckin, VetQuestion, AssistantMessage, AlertOutcome
 from app.models.medication import Medication, FeedingSchedule
 from app.models.vaccination import Vaccination
 from app.models.allergy import Allergy
@@ -241,18 +241,32 @@ def seed_demo(user):
                  reminder_date=today + timedelta(days=3), priority='low'),
     ])
 
-    # ---- daily check-ins (last 14 days, not today — leave today for the visitor to try)
-    for d in range(1, 15):
+    # ---- daily check-ins (last 8 weeks, not today: leave today for the visitor to try).
+    # Eight weeks lets PawPal learn each pet's own normal (see services/baseline.py):
+    # Mochi is usually bouncy but has been flatter this week; Luna's appetite has dipped
+    # (and she is losing weight); Biscuit is steady.
+    for d in range(1, 57):
         day = today - timedelta(days=d)
-        db.session.add(HealthCheckin(pet_id=mochi.id, checkin_date=day, appetite=3 if d % 5 == 0 else 2, energy=2 if d % 4 else 3,
-                                     stool='normal', vomited=False,
-                                     note='Scratching ears again' if d == 9 else None))
+        if d <= 7:
+            mochi_energy = 3 if d == 4 else 2
+        else:
+            mochi_energy = 2 if d % 6 == 0 else 3
+        db.session.add(HealthCheckin(pet_id=mochi.id, checkin_date=day, appetite=3 if d % 5 == 0 else 2, energy=mochi_energy,
+                                     stool='diarrhoea' if d in (41, 42) else 'normal', vomited=False,
+                                     note='Scratching ears again' if d == 9 else ('Bit quieter on walks' if d == 2 else None)))
         luna_low = d in (1, 2, 6)
         db.session.add(HealthCheckin(pet_id=luna.id, checkin_date=day, appetite=1 if luna_low else 2,
-                                     energy=2, stool='normal' if d != 6 else 'soft', vomited=(d == 6),
-                                     note='Left half her dinner' if d == 1 else ('Hairball?' if d == 6 else None)))
+                                     energy=2, stool='normal' if d not in (6, 33) else 'soft', vomited=(d in (6, 30, 31)),
+                                     note='Left half her dinner' if d == 1 else ('Hairball?' if d in (6, 30) else None)))
         if d % 3:   # Biscuit gets checked most days
             db.session.add(HealthCheckin(pet_id=biscuit.id, checkin_date=day, appetite=2, energy=3 if d % 2 else 2, stool='normal'))
+    # What happened after earlier alerts (the owner's answers to "What happened?")
+    db.session.add_all([
+        AlertOutcome(pet_id=mochi.id, source='rule', signal='stool', since=today - timedelta(days=42),
+                     outcome='vet_clear', note='New treats; back to normal in 3 days', species='Dog'),
+        AlertOutcome(pet_id=luna.id, source='rule', signal='vomit', since=today - timedelta(days=31),
+                     outcome='resolved', note='Hairballs; added a hairball paste', species='Cat'),
+    ])
     db.session.add_all([
         VetQuestion(pet_id=luna.id, text='Could her weight loss mean the methimazole dose needs adjusting?'),
         VetQuestion(pet_id=luna.id, text='Is she due for a dental check?'),

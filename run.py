@@ -2,9 +2,6 @@ import os
 import socket
 from dotenv import load_dotenv
 from app import create_app
-from flask.cli import with_appcontext
-import click
-from app.services.health_ml import train_and_save_model_with_info
 
 load_dotenv()
 
@@ -36,25 +33,3 @@ if __name__ == '__main__':
     print()
     # use_debugger=False when on the network: the Werkzeug debugger allows running code.
     app.run(debug=debug, host=host, port=port, use_debugger=debug and not on_network)
-
-
-@click.command('train-health-ml')
-@with_appcontext
-def train_health_ml_cmd():
-    """CLI: Train the health ML prototype and save the model."""
-    try:
-        info = train_and_save_model_with_info(allow_synthetic_fallback=True)
-        click.echo(
-            'Model trained and saved successfully. '
-            f"used_synthetic={info['used_synthetic']}, sample_count={info['sample_count']}, model_path={info['model_path']}"
-        )
-    except Exception as e:
-        click.echo(f'Error training model: {e}')
-
-
-def register_cli(app):
-    app.cli.add_command(train_health_ml_cmd)
-
-
-# Register CLI commands when module is imported
-app.cli.add_command(train_health_ml_cmd)

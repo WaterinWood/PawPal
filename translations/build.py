@@ -18,6 +18,7 @@ from babel.messages.pofile import write_po  # noqa: E402
 from zh_strings import ZH as _UI  # noqa: E402
 from safety_zh import SAFETY_ZH  # noqa: E402
 from zh_more import ZH_MORE  # noqa: E402
+from zh_signals import ZH_SIGNALS  # noqa: E402
 
 
 def _merged():
@@ -25,6 +26,7 @@ def _merged():
     from app.services.safety_data import ITEMS
     out = dict(_UI)
     out.update(ZH_MORE)
+    out.update(ZH_SIGNALS)
     for item in ITEMS:
         if item['name'] not in SAFETY_ZH:
             continue

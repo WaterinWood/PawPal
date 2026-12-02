@@ -15,7 +15,7 @@ from flask_babel import gettext as _t
 from app import db
 from app.security import safe_back, safe_next
 from app.models.pet import Pet
-from app.models.care import CareLog, WeightLog, HealthCheckin, VetQuestion, AssistantMessage
+from app.models.care import CareLog, WeightLog, HealthCheckin, VetQuestion, AssistantMessage, AlertOutcome
 from app.models.user import User
 from app.models.medication import Medication, FeedingSchedule
 from app.models.vaccination import Vaccination
@@ -25,6 +25,7 @@ from app.models.appointment import Appointment
 from app.services import care_engine as ce
 from app.services import safety_data as sd
 from app.services import insights as ins
+from app.services import baseline as bl
 from app.timeutil import local_today, local_now  # noqa: F401
 
 care_bp = Blueprint('care', __name__)
@@ -160,7 +161,7 @@ def today():
         well = ce.wellness(p, day)
         cards.append({'pet': p, 'plan': plan, 'well': well, 'human_age': ce.human_age(p),
                       'stage': ce.life_stage(p), 'checkin': ins.checkin_today(p, day),
-                      'alerts': ins.checkin_alerts(p, day)})
+                      'alerts': bl.alerts_for_today(p, day)})
         total += plan['total']
         finished += plan['done']
     lost = [p for p in pets if p.lost_mode]
@@ -240,6 +241,8 @@ def hub(pet_id):
         sitter_url=_public_url('care.sitter', token=pet.sitter_token),
         today=local_today(),
         grid=ins.checkin_grid(pet, 28), checkin=ins.checkin_today(pet), alerts=ins.checkin_alerts(pet),
+        base=bl.for_pet(pet), outcome_history=bl.history(pet), OUTCOMES=bl.outcome_labels(),
+        SIGNAL_NAMES=bl.SIGNAL_NAMES, rule_outcomes=bl.outcomes_for(pet),
         checkin_streak=ins.checkin_streak(pet), tone=ins.cell_tone,
         APPETITE=ins.APPETITE, ENERGY=ins.ENERGY, STOOL=ins.STOOL,
         questions=VetQuestion.query.filter_by(pet_id=pet.id).order_by(VetQuestion.is_done, VetQuestion.created_at.desc()).all(),
@@ -559,7 +562,7 @@ def checkin(pet_id):
             db.session.delete(c)
             db.session.commit()
         if request.is_json:
-            return jsonify({'ok': True, 'cleared': True, 'tone': 'empty', 'alerts': ins.checkin_alerts(pet),
+            return jsonify({'ok': True, 'cleared': True, 'tone': 'empty', 'alerts': bl.alerts_for_today(pet),
                             'streak': ins.checkin_streak(pet)})
         flash(_t('Check-in cleared.'), 'success')
         return redirect(safe_back(url_for('care.hub', pet_id=pet.id, tab='checkins')))
@@ -589,19 +592,43 @@ def checkin(pet_id):
             db.session.expunge(c)
         db.session.commit()
         if request.is_json:
-            return jsonify({'ok': True, 'cleared': True, 'tone': 'empty', 'alerts': ins.checkin_alerts(pet),
+            return jsonify({'ok': True, 'cleared': True, 'tone': 'empty', 'alerts': bl.alerts_for_today(pet),
                             'streak': ins.checkin_streak(pet)})
         flash(_t('Nothing to save — tap at least one thing you saw.'), 'info')
         return redirect(safe_back(url_for('care.hub', pet_id=pet.id, tab='checkins')))
     db.session.commit()
     if request.is_json:
         return jsonify({'ok': True, 'tone': ins.cell_tone(c),
-                        'alerts': ins.checkin_alerts(pet), 'streak': ins.checkin_streak(pet)})
+                        'alerts': bl.alerts_for_today(pet), 'streak': ins.checkin_streak(pet)})
     flash(_t('Check-in saved.'), 'success')
     return redirect(safe_back(url_for('care.hub', pet_id=pet.id, tab='checkins')))
 
 
 # ---------------------------------------------------------------- Vet questions & report
+
+@care_bp.route('/care/pet/<int:pet_id>/outcome', methods=['POST'])
+@login_required
+def record_outcome(pet_id):
+    """The owner's answer to "What happened?" after an alert. This is PawPal's ground truth:
+    it tells us which alerts were real (see `flask signals-report`)."""
+    pet = _own_pet_or_404(pet_id)
+    source = request.form.get('source')
+    signal = request.form.get('signal', '')
+    outcome = request.form.get('outcome')
+    since = _parse_date(request.form.get('since'), None)
+    if (source not in ('normal', 'rule') or signal not in bl.SIGNAL_NAMES
+            or outcome not in AlertOutcome.OUTCOMES or since is None or since > local_today()):
+        abort(400)
+    note = (request.form.get('note') or '').strip()[:200] or None
+    row = AlertOutcome.query.filter_by(pet_id=pet.id, source=source, signal=signal, since=since).first()
+    if not row:
+        row = AlertOutcome(pet_id=pet.id, source=source, signal=signal, since=since)
+        db.session.add(row)
+    row.outcome, row.note, row.species = outcome, note, pet.species
+    db.session.commit()
+    flash(_t('Thanks. This helps PawPal learn which alerts matter.'), 'success')
+    return redirect(safe_back(url_for('care.hub', pet_id=pet.id, tab='checkins')))
+
 
 @care_bp.route('/care/pet/<int:pet_id>/question', methods=['POST'])
 @login_required
@@ -653,6 +680,7 @@ def vet_report(pet_id):
         vaccs=Vaccination.query.filter_by(pet_id=pet.id).order_by(Vaccination.administered_date.desc()).all(),
         weights=ce.weight_series(pet)[-8:], trend=ce.weight_trend(pet), chart=ce.weight_chart(pet, 520, 150, 24),
         grid=ins.checkin_grid(pet, 30), summary=summary, notes=notes, alerts=ins.checkin_alerts(pet),
+        base=bl.for_pet(pet), outcome_history=bl.history(pet), SIGNAL_NAMES=bl.SIGNAL_NAMES,
         questions=VetQuestion.query.filter_by(pet_id=pet.id, is_done=False).order_by(VetQuestion.created_at).all(),
         records=HealthRecord.query.filter_by(pet_id=pet.id).order_by(HealthRecord.date.desc()).limit(5).all(),
         activity_minutes=sum(a.duration_minutes or 0 for a in acts), nutrition=ins.nutrition(pet),

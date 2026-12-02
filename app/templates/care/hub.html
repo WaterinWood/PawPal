@@ -43,6 +43,15 @@
     .copyrow input { font-size: .82rem; background: var(--soft); }
     .lost-card { border: 2px solid #fca5a5; background: #fff7f7; }
     .lost-card.on { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+    .normal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .nchip { display: flex; gap: 8px; align-items: flex-start; background: var(--soft); border-radius: 12px; padding: 8px 10px; font-size: .84rem; }
+    .nchip .k { font-weight: 700; } .nchip .v { color: var(--muted, #5b6b7b); }
+    .sig { background: var(--sun-soft, #fff8e1); border: 1px solid #f4dfa8; color: #713f12; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+    .sig .why { font-size: .86rem; font-weight: 600; margin: 2px 0; }
+    .lbl { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--faint); }
+    .hist { font-size: .84rem; padding: 3px 0; }
+    details.outcome summary { cursor: pointer; font-size: .8rem; font-weight: 700; margin-top: 6px; }
+    details.outcome .form-select, details.outcome .form-control { font-size: .82rem; padding: 4px 8px; }
     .heat { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .heat .cell { aspect-ratio: 1; border-radius: 9px; display: grid; place-items: center; font-size: .7rem; font-weight: 700; color: rgba(28,37,48,.55); position: relative; }
     .heat .good { background: #bbe5d4; } .heat .partial { background: #dbe7f3; } .heat .meh { background: #fde68a; } .heat .bad { background: #fca5a5; } .heat .empty { background: var(--soft); color: var(--faint); }
@@ -63,6 +72,19 @@
 {% endblock %}
 
 {% block content %}
+{% macro outcome_form(source, signal, since, current=None, note=None) -%}
+<details class="outcome" {{ 'open' if current and current not in ('vet_clear', 'resolved', 'mistap') }}>
+    <summary>{{ _('What happened?') }}{% if current %} · {{ OUTCOMES[current] }}{% endif %}</summary>
+    <form method="post" action="{{ url_for('care.record_outcome', pet_id=pet.id) }}" class="d-flex flex-wrap gap-2 mt-2">
+        <input type="hidden" name="source" value="{{ source }}"><input type="hidden" name="signal" value="{{ signal }}"><input type="hidden" name="since" value="{{ since.isoformat() }}">
+        <select class="form-select" name="outcome" style="max-width:220px" required>
+            {% for k, label in OUTCOMES.items() %}<option value="{{ k }}" {{ 'selected' if k == current }}>{{ label }}</option>{% endfor %}
+        </select>
+        <input class="form-control" name="note" maxlength="200" style="max-width:240px" placeholder="{{ _('Optional: what the vet said') }}" value="{{ note or '' }}">
+        <button class="btn btn-sm btn-primary">{{ _('Save') }}</button>
+    </form>
+</details>
+{%- endmacro %}
 <div class="mb-2"><a href="{{ url_for('pets.dashboard') }}" class="text-muted" style="font-size:.88rem">← {{ _('All pets') }}</a></div>
 
 <section class="profile">
@@ -184,8 +206,54 @@
     <div class="row g-4">
         <div class="col-lg-7">
             {% for al in alerts %}
-            <div class="alert {{ 'alert-danger' if al.level == 'urgent' else 'alert-warning' }} d-flex gap-2"><span style="font-size:1.2rem">{{ al.icon }}</span><div><strong>{{ _(al.title) }}</strong><div style="font-size:.88rem">{{ _(al.detail) }}</div></div></div>
+            {% set rec = rule_outcomes.get(('rule', al.key, al.since)) if al.key and al.since else None %}
+            <div class="alert {{ 'alert-danger' if al.level == 'urgent' else 'alert-warning' }} d-flex gap-2"><span style="font-size:1.2rem">{{ al.icon }}</span><div class="flex-grow-1"><strong>{{ _(al.title) }}</strong><div style="font-size:.88rem">{{ _(al.detail) }}</div>
+                {% if al.key and al.since %}{{ outcome_form('rule', al.key, al.since, rec.outcome if rec else None, rec.note if rec else None) }}{% endif %}</div></div>
             {% endfor %}
+            {% set b = base %}
+            <div class="card normal-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5>🧭 {{ _("What's normal for %(name)s", name=pet.name) }}</h5>
+                    <span class="chip {{ 'chip-brand' if b.ready }}">{{ _('Learned') if b.ready else _('Learning') }}</span>
+                </div>
+                <div class="card-body">
+                    {% if not b.ready %}
+                    <div class="mb-2" style="font-size:.9rem">{{ _("PawPal is learning %(name)s's own normal from daily check-ins: %(n)s of %(need)s days so far. Until then, only the general rules are used.", name=pet.name, n=b.answered, need=b.need) }}</div>
+                    <div class="progress mb-3" style="height:8px"><div class="progress-bar" style="width: {{ [100, (100 * b.answered / b.need)|round|int]|min }}%"></div></div>
+                    {% endif %}
+                    {% if b.normal %}
+                    <div class="normal-grid">
+                        {% if b.normal.appetite %}<div class="nchip"><span>🍽️</span><div><div class="k">{{ _('Appetite') }}</div><div class="v">{{ _('usually %(word)s (on %(share)s of every 100 days)', word=b.normal.appetite.word, share=b.normal.appetite.share) }}</div></div></div>{% endif %}
+                        {% if b.normal.energy %}<div class="nchip"><span>⚡</span><div><div class="k">{{ _('Energy') }}</div><div class="v">{{ _('usually %(word)s (on %(share)s of every 100 days)', word=b.normal.energy.word, share=b.normal.energy.share) }}</div></div></div>{% endif %}
+                        {% if b.normal.stool %}<div class="nchip"><span>💩</span><div><div class="k">{{ _('Poop') }}</div><div class="v">{{ _('off about 1 day in %(every)s', every=b.normal.stool.every) if b.normal.stool.hits else _('normal every day logged') }}</div></div></div>{% endif %}
+                        {% if b.normal.vomit %}<div class="nchip"><span>🤢</span><div><div class="k">{{ _('Vomiting') }}</div><div class="v">{{ _('about 1 day in %(every)s', every=b.normal.vomit.every) if b.normal.vomit.hits else _('not once in %(n)s days', n=b.normal.vomit.n) }}</div></div></div>{% endif %}
+                        {% if b.normal.weight %}<div class="nchip"><span>⚖️</span><div><div class="k">{{ _('Weight') }}</div><div class="v">{{ _('about %(kg)s kg', kg='%g' % b.normal.weight.usual) }}</div></div></div>{% endif %}
+                    </div>
+                    {% endif %}
+                    {% for s in b.signals %}
+                    <div class="sig">
+                        <div class="d-flex gap-2"><span style="font-size:1.2rem">{{ s.icon }}</span><div class="flex-grow-1">
+                            <strong>{{ s.title }}</strong>
+                            <div class="why">{{ s.why }}</div>
+                            <div style="font-size:.82rem;opacity:.85">{{ s.detail }}</div>
+                            {{ outcome_form('normal', s.key, s.since, s.outcome, s.note) }}
+                        </div></div>
+                    </div>
+                    {% else %}{% if b.ready %}
+                    <div class="text-muted" style="font-size:.88rem">{{ _("Nothing unusual compared with %(name)s's own normal this week. This only covers what you logged. If something worries you, trust your instincts and call your vet.", name=pet.name) }}</div>
+                    {% endif %}{% endfor %}
+                    {% if b.ready and b.noisy %}<div class="text-muted mt-2" style="font-size:.82rem">🤔 {{ _("This week's appetite and energy answers swing a lot, so they are not compared with the usual.") }}</div>{% endif %}
+                    {% if b.handled %}
+                    <div class="lbl mt-3">{{ _('Handled') }}</div>
+                    {% for s in b.handled %}<div class="hist">{{ s.icon }} {{ s.title }} · <strong>{{ s.outcome_label }}</strong>{{ ' · ' ~ s.note if s.note }}</div>{% endfor %}
+                    {% endif %}
+                    {% if outcome_history %}
+                    <div class="lbl mt-3">{{ _('What happened after earlier alerts') }}</div>
+                    {% for h in outcome_history %}<div class="hist"><span class="text-muted">{{ h.since.strftime('%d %b') }}</span> · {{ _(SIGNAL_NAMES[h.signal]) }} · <strong>{{ h.label }}</strong>{{ ' · ' ~ h.note if h.note }}</div>{% endfor %}
+                    {% endif %}
+                    <div class="text-muted mt-3" style="font-size:.78rem">{{ _("Learned only from %(name)s's own check-ins and weigh-ins, comparing this week with %(start)s to %(end)s. Nothing is compared with or shared with other users. This is not a diagnosis.", name=pet.name, start=b.learn_from.strftime('%d %b'), end=b.learn_to.strftime('%d %b')) }}</div>
+                </div>
+            </div>
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h5>🩺 {{ _('Last 4 weeks') }}</h5>

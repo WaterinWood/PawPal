@@ -16,7 +16,6 @@ from app.models.pet_event import PetEvent
 from app.models.breeding import BreedingRecord
 from app import db
 from datetime import datetime, timedelta
-from app.services.health_ml import train_and_save_model_with_info, predict_pet_risk
 
 advanced_bp = Blueprint('advanced', __name__, url_prefix='/advanced')
 
@@ -252,41 +251,3 @@ def breeding_records():
     breedings = BreedingRecord.query.filter_by(breeder_id=current_user.id).order_by(BreedingRecord.breed_date.desc()).all()
     
     return render_template('advanced/breeding.html', breedings=breedings)
-
-
-# ==================== ML PROTOTYPE ROUTES ====================
-@advanced_bp.route('/ml/train', methods=['POST'])
-@login_required
-def ml_train():
-    """Trigger training of the simple health ML prototype.
-
-    Returns JSON status. Training requires sufficient historical data and
-    should be protected behind authentication.
-    """
-    try:
-        # Training runs inside the app context since this is a request handler.
-        # Allow fallback so endpoint is always usable for demos.
-        info = train_and_save_model_with_info(allow_synthetic_fallback=True)
-        return jsonify({
-            'status': 'trained',
-            'used_synthetic': info['used_synthetic'],
-            'sample_count': info['sample_count'],
-            'model_path': info['model_path']
-        }), 200
-    except Exception as e:
-        return jsonify({'error': str(e)}), 500
-
-
-@advanced_bp.route('/ml/predict/<int:pet_id>')
-@login_required
-def ml_predict(pet_id):
-    """Return a risk probability for the given pet using the trained model."""
-    pet = Pet.query.get_or_404(pet_id)
-    if pet.owner_id != current_user.id:
-        return jsonify({'error': 'Permission denied'}), 403
-
-    try:
-        prob = predict_pet_risk(pet_id)
-        return jsonify({'pet_id': pet_id, 'risk_probability': prob}), 200
-    except Exception as e:
-        return jsonify({'error': str(e)}), 500

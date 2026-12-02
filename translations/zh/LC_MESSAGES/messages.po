@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PawPal VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-01 17:06+0800\n"
+"POT-Creation-Date: 2026-12-02 10:44+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh\n"
@@ -3040,6 +3040,148 @@ msgstr "请输入 0 到 10,000 之间的剂数。"
 #, python-format
 msgid "This food contains something %(name)s is allergic to or that is toxic. Tick \"Add anyway\" only after checking with your vet."
 msgstr "这种食物含有 %(name)s 过敏或有毒的东西。请先咨询兽医，确认后再勾选“仍然添加”。"
+
+msgid "What happened?"
+msgstr "后来怎么样了？"
+
+msgid "Optional: what the vet said"
+msgstr "可选：兽医怎么说"
+
+#, python-format
+msgid "What's normal for %(name)s"
+msgstr "%(name)s 的日常状态"
+
+msgid "Learned"
+msgstr "已学会"
+
+msgid "Learning"
+msgstr "学习中"
+
+#, python-format
+msgid "PawPal is learning %(name)s's own normal from daily check-ins: %(n)s of %(need)s days so far. Until then, only the general rules are used."
+msgstr "PawPal 正在通过每日打卡学习 %(name)s 自己的日常状态：目前已有 %(n)s/%(need)s 天。在此之前只使用通用规则。"
+
+#, python-format
+msgid "usually %(word)s (on %(share)s of every 100 days)"
+msgstr "通常为“%(word)s”（每 100 天中约 %(share)s 天）"
+
+#, python-format
+msgid "off about 1 day in %(every)s"
+msgstr "约每 %(every)s 天有 1 天异常"
+
+msgid "normal every day logged"
+msgstr "记录的每一天都正常"
+
+msgid "Vomiting"
+msgstr "呕吐"
+
+#, python-format
+msgid "about 1 day in %(every)s"
+msgstr "约每 %(every)s 天 1 次"
+
+#, python-format
+msgid "not once in %(n)s days"
+msgstr "%(n)s 天内一次也没有"
+
+#, python-format
+msgid "about %(kg)s kg"
+msgstr "约 %(kg)s 公斤"
+
+#, python-format
+msgid "Nothing unusual compared with %(name)s's own normal this week. This only covers what you logged. If something worries you, trust your instincts and call your vet."
+msgstr "与 %(name)s 自己的日常状态相比，本周没有发现异常。这只涵盖你记录的内容。如果有什么让你担心，请相信直觉并联系兽医。"
+
+msgid "This week's appetite and energy answers swing a lot, so they are not compared with the usual."
+msgstr "本周的食欲和精神记录波动很大，因此不与平时比较。"
+
+msgid "Handled"
+msgstr "已处理"
+
+msgid "What happened after earlier alerts"
+msgstr "以前的提醒后来怎么样了"
+
+#, python-format
+msgid "Learned only from %(name)s's own check-ins and weigh-ins, comparing this week with %(start)s to %(end)s. Nothing is compared with or shared with other users. This is not a diagnosis."
+msgstr "只根据 %(name)s 自己的打卡和体重记录学习，把本周与 %(start)s 至 %(end)s 进行比较。不会与其他用户比较或共享。这不是诊断。"
+
+#, python-format
+msgid "Usual for %(name)s"
+msgstr "%(name)s 的平时状态"
+
+#, python-format
+msgid "learned from %(start)s to %(end)s"
+msgstr "根据 %(start)s 至 %(end)s 的记录"
+
+msgid "Earlier alerts and what happened"
+msgstr "以前的提醒及结果"
+
+msgid "Thanks. This helps PawPal learn which alerts matter."
+msgstr "谢谢。这能帮助 PawPal 了解哪些提醒真正重要。"
+
+msgid "Vet found a problem"
+msgstr "兽医发现了问题"
+
+msgid "Vet said nothing serious"
+msgstr "兽医说没有大碍"
+
+msgid "Got better on its own"
+msgstr "自己好了"
+
+msgid "Not real: I tapped wrong"
+msgstr "不是真的：我点错了"
+
+msgid "Still watching"
+msgstr "还在观察"
+
+#, python-format
+msgid "Normally about 1 day in %(every)s; this week %(k)s of %(m)s days."
+msgstr "平时约每 %(every)s 天 1 天；本周 %(m)s 天中有 %(k)s 天。"
+
+#, python-format
+msgid "Not once in the %(n)s days PawPal learned from; this week %(k)s of %(m)s days."
+msgstr "在 PawPal 学习的 %(n)s 天里一次也没有；本周 %(m)s 天中有 %(k)s 天。"
+
+#, python-format
+msgid "%(name)s weighs less than usual"
+msgstr "%(name)s 的体重比平时轻"
+
+#, python-format
+msgid "%(name)s weighs more than usual"
+msgstr "%(name)s 的体重比平时重"
+
+#, python-format
+msgid "%(name)s's poop is off more often than usual"
+msgstr "%(name)s 的便便异常比平时多"
+
+#, python-format
+msgid "%(name)s is vomiting more often than usual"
+msgstr "%(name)s 比平时更常呕吐"
+
+#, python-format
+msgid "Compared with %(name)s's own normal, not with other pets. If it continues or comes with other changes, call your vet."
+msgstr "这是与 %(name)s 自己的日常状态比较，而不是与其他宠物比较。如果持续或伴有其他变化，请联系兽医。"
+
+msgid "A steady change of 5 per cent or more is worth mentioning to your vet, especially in older pets."
+msgstr "体重持续变化 5% 或以上值得告诉兽医，老年宠物尤其如此。"
+
+#, python-format
+msgid "%(name)s is eating less than usual"
+msgstr "%(name)s 吃得比平时少"
+
+#, python-format
+msgid "%(name)s has less energy than usual"
+msgstr "%(name)s 的精神比平时差"
+
+#, python-format
+msgid "Usually about %(usual)s kg (normally within ±%(spread)s kg); %(latest)s kg on %(date)s, %(pct)s."
+msgstr "平时约 %(usual)s 公斤（通常在 ±%(spread)s 公斤内波动）；%(date)s 为 %(latest)s 公斤，%(pct)s。"
+
+#, python-format
+msgid "Usually about %(usual)s kg; %(latest)s kg on %(date)s, %(pct)s."
+msgstr "平时约 %(usual)s 公斤；%(date)s 为 %(latest)s 公斤，%(pct)s。"
+
+msgid "Not eating / no droppings"
+msgstr "不吃东西 / 没有粪便"
 
 msgid "Chocolate"
 msgstr "巧克力"

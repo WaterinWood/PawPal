@@ -186,6 +186,22 @@ def pet_context(pet, today=None):
     alerts = ins.checkin_alerts(pet, today)
     if alerts:
         lines.append('Current app alerts: ' + '; '.join(a['title'] for a in alerts))
+    from app.services import baseline as bl
+    base = bl.for_pet(pet, today)
+    if base['normal']:
+        usual = []
+        for f in ('appetite', 'energy'):
+            if f in base['normal']:
+                n = base['normal'][f]
+                usual.append(f"{f} usually {bl.LEVEL_WORD[f][n['typical']].lower()} ({n['share']}% of days)")
+        if 'weight' in base['normal']:
+            usual.append(f"weight usually about {base['normal']['weight']['usual']} kg")
+        if usual:
+            lines.append("This pet's own normal (learned from its earlier check-ins): " + '; '.join(usual))
+    for s in base['signals']:
+        lines.append(f"Unusual for this pet: {s['title']} ({s['why']})")
+    for s in base['handled']:
+        lines.append(f"Earlier signal already handled by owner: {s['title']} -> {s['outcome_label']}")
     well = ce.wellness(pet, today)
     lines.append(f'PawPal wellness score: {well["score"]}/100 ({well["grade"]}); '
                  + '; '.join(f'{p["label"]}: {p["note"]}' for p in well['parts']))

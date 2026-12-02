@@ -37,6 +37,7 @@
         .toolbar { max-width: 820px; margin: 0 auto 30px; display: flex; gap: 8px; justify-content: center; }
         .btn { background: #fff; border: 1px solid #ebe5da; border-radius: 12px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-family: inherit; color: #1c2530; text-decoration: none; }
         .btn.primary { background: #0f766e; color: #fff; border-color: #0f766e; }
+        .usual { font-size: .85rem; background: #f6f8fa; border-radius: 8px; padding: 6px 10px; margin: 6px 0; }
         @media print { body { background: #fff; font-size: 12px; } .page { border: 0; margin: 0; padding: 0; max-width: none; } .toolbar { display: none; } .cell, .alert, .stat { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
     </style>
 </head>
@@ -54,6 +55,16 @@
 
     {% if allergies %}<div class="alert">⚠️ <strong>{{ _('Allergies:') }}</strong> {% for a in allergies %}{{ a.allergen_name }} ({{ a.severity|lower }}{% if a.symptoms %}: {{ a.symptoms }}{% endif %}){{ '; ' if not loop.last }}{% endfor %}</div>{% endif %}
     {% for al in alerts %}<div class="alert warn">{{ al.icon }} <strong>{{ al.title }}</strong></div>{% endfor %}
+    {% for s in base.signals %}<div class="alert warn">{{ s.icon }} <strong>{{ s.title }}</strong> · {{ s.why }}</div>{% endfor %}
+    {% if base.normal %}
+    <div class="usual"><strong>{{ _("Usual for %(name)s", name=pet.name) }}</strong> <span style="color:#6b7280">({{ _('learned from %(start)s to %(end)s', start=base.learn_from.strftime('%d %b'), end=base.learn_to.strftime('%d %b')) }})</span>:
+        {% if base.normal.appetite %}{{ _('Appetite') }} {{ base.normal.appetite.word|lower }} ({{ base.normal.appetite.share }}/100) · {% endif %}
+        {% if base.normal.energy %}{{ _('Energy') }} {{ base.normal.energy.word|lower }} ({{ base.normal.energy.share }}/100) · {% endif %}
+        {% if base.normal.stool %}{{ _('Poop') }}: {{ _('off about 1 day in %(every)s', every=base.normal.stool.every) if base.normal.stool.hits else _('normal every day logged') }} · {% endif %}
+        {% if base.normal.weight %}{{ _('Weight') }} {{ _('about %(kg)s kg', kg='%g' % base.normal.weight.usual) }}{% endif %}
+    </div>
+    {% endif %}
+    {% if outcome_history %}<div class="usual"><strong>{{ _('Earlier alerts and what happened') }}:</strong> {% for h in outcome_history %}{{ h.since.strftime('%d %b') }} {{ _(SIGNAL_NAMES[h.signal]) }} → {{ h.label }}{{ ' (' ~ h.note ~ ')' if h.note }}{{ '; ' if not loop.last }}{% endfor %}</div>{% endif %}
 
     <h2>{{ _('📝 Owner\'s questions') }}</h2>
     {% for q in questions %}<div class="q"><span class="box"></span><span>{{ q.text }}</span></div>

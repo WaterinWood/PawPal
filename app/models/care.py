@@ -99,3 +99,28 @@ class LoginFailure(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     key = db.Column(db.String(200), nullable=False, index=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+
+
+class AlertOutcome(db.Model):
+    """What actually happened after an alert: the owner's answer to "What happened?".
+
+    This is PawPal's ground truth. Without it nobody can tell whether alerts help or just
+    add noise. One row per pet, signal and episode (`since` = the first unusual day)."""
+    __tablename__ = 'alert_outcomes'
+
+    OUTCOMES = ('vet_problem', 'vet_clear', 'resolved', 'mistap', 'watching')
+
+    id = db.Column(db.Integer, primary_key=True)
+    pet_id = db.Column(db.Integer, db.ForeignKey('pets.id'), nullable=False, index=True)
+    source = db.Column(db.String(10), nullable=False)       # 'normal' (pet's own baseline) or 'rule'
+    signal = db.Column(db.String(20), nullable=False)       # appetite, energy, stool, vomit, weight, ...
+    since = db.Column(db.Date, nullable=False)              # first unusual day of this episode
+    outcome = db.Column(db.String(12), nullable=False)
+    note = db.Column(db.String(200))
+    species = db.Column(db.String(30))                      # copied for reporting
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    pet = db.relationship('Pet', backref=db.backref('alert_outcomes', lazy=True, cascade='all, delete-orphan'))
+
+    __table_args__ = (db.UniqueConstraint('pet_id', 'source', 'signal', 'since', name='uq_alert_outcome'),)

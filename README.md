@@ -26,6 +26,7 @@ household with Mochi the Shiba Inu, Luna the senior cat (on thyroid meds and los
 | | Feature | What it does |
 |---|---|---|
 | 🩺 | **10-second daily check-in** | Three taps on Today (appetite, energy, poop) build a 4-week heatmap. Alerts appear only for *repeated* patterns ("appetite low 2 of the last 3 days"; a rabbit not eating is urgent straight away). One odd answer never alarms anyone. Answers that swing wildly day to day are treated as unreliable and get a "tap only what you saw" note instead of health alerts. |
+| 🧭 | **Each pet's own normal** | After two weeks of check-ins PawPal learns what is normal for *this* pet (a bouncy Shiba's normal is not a senior cat's) and flags a week that is unusual for them, with the numbers behind it ("Normally about 1 day in 6; this week 5 of 6 days"). Weight is compared with the pet's own usual wobble. Each alert asks **What happened?** (vet found a problem, nothing serious, got better, I tapped wrong), so over time you can see which alerts were real. No risk scores, nothing shared between users, and emergency rules always run first. |
 | 🖨️ | **Vet visit report** | A one-page printable summary: 30 days of check-ins, weight chart, meds, allergies, vaccines, history and your **questions for the vet**. |
 | 💊 | **Refill tracker** | Enter how many doses you have (one dose = what you give each time) and PawPal works out when they run out, following the real schedule. It warns you on Today, in Coming up and in your calendar. |
 | 🥣 | **Nutrition calculator** | Daily calories from the standard formula (RER × life-stage factor) and body-condition score, a treat budget, and grams or cups per meal from your food's calories. |
@@ -65,6 +66,12 @@ FLASK_APP=run.py flask seed-demo
 ```
 
 The demo refreshes itself every day anyway, so dates like "booster due in 20 days" stay current.
+
+To see how often alerts fire and what owners said happened afterwards:
+
+```bash
+FLASK_APP=run.py flask signals-report
+```
 
 ### Sharing passports and sitter links
 
@@ -120,7 +127,7 @@ Environment variables for production:
 
 Flask, SQLAlchemy (SQLite), Jinja2 and Bootstrap 5, with a custom design system in `base.html`. QR codes are
 rendered server-side with `segno`. All the "smart" parts (routine generation, streaks, wellness score, triage)
-are plain, rule-based Python in `app/services/`. They work offline and are easy to read and change.
+are plain, rule-based Python in `app/services/`, with simple statistics for each pet's own normal. They work offline and are easy to read and change.
 
 ```
 app/
@@ -129,6 +136,7 @@ app/
   services/safety_data.py   the toxic-items list and symptom-triage rules
   services/demo.py          date-relative demo household
   services/insights.py      check-in patterns, refills, nutrition, achievements, ICS calendar feed
+  services/baseline.py      each pet's own normal, unusual-week signals, outcome report
   services/assistant.py     Ask PawPal (Claude) — pet-records context, safety rules, refusal handling
   services/food_scan.py     photo → structured label data (Claude) → allergy/toxin/portion analysis (Python)
   services/share_cards.py   Instagram story / square PNG cards (Pillow)
